@@ -2,7 +2,7 @@
   "status": "partial",
   "model": "gfs",
   "cycle": "2026-11-28T18:00:00+00:00",
-  "updated": "2026-11-29T00:36:37.790656+00:00",
+  "updated": "2026-11-29T03:13:01.896412+00:00",
   "record_count": 15,
   "errors": [
     "f030: No valid dBZ values in requested region",
