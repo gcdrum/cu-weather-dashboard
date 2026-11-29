@@ -1,10 +1,14 @@
 {
   "status": "partial",
   "model": "gfs",
-  "cycle": "2026-11-28T18:00:00+00:00",
-  "updated": "2026-11-29T03:13:01.896412+00:00",
+  "cycle": "2026-11-29T06:00:00+00:00",
+  "updated": "2026-11-29T15:59:35.448214+00:00",
   "record_count": 15,
   "errors": [
+    "f018: No valid dBZ values in requested region",
+    "f021: No valid dBZ values in requested region",
+    "f024: No valid dBZ values in requested region",
+    "f027: No valid dBZ values in requested region",
     "f030: No valid dBZ values in requested region",
     "f033: No valid dBZ values in requested region",
     "f036: No valid dBZ values in requested region",
@@ -26,10 +30,6 @@
     "f084: No valid dBZ values in requested region",
     "f087: No valid dBZ values in requested region",
     "f090: No valid dBZ values in requested region",
-    "f093: No valid dBZ values in requested region",
-    "f096: No valid dBZ values in requested region",
-    "f099: No valid dBZ values in requested region",
-    "f102: No valid dBZ values in requested region",
-    "f105: No valid dBZ values in requested region"
+    "f093: No valid dBZ values in requested region"
   ]
 }
