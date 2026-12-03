@@ -1,10 +1,10 @@
 {
-  "cycle": "2026-12-02T20:00:00+00:00",
-  "updated": "2026-12-02T21:48:16.525549+00:00",
+  "cycle": "2026-12-03T12:00:00+00:00",
+  "updated": "2026-12-03T13:21:27.298037+00:00",
   "records": [
     {
       "model": "hrrr",
-      "time": "2026-12-02T20:00:00+00:00",
+      "time": "2026-12-03T12:00:00+00:00",
       "dbz": 0.0,
       "zone": "regional",
       "zones": {
@@ -31,23 +31,23 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
+      "cycle": "2026-12-03T12:00:00+00:00",
       "lead": 0
     },
     {
       "model": "hrrr",
-      "time": "2026-12-02T21:00:00+00:00",
-      "dbz": 0.0,
+      "time": "2026-12-03T13:00:00+00:00",
+      "dbz": 6.2,
       "zone": "regional",
       "zones": {
-        "upstream_west": 0.0,
+        "upstream_west": 3.4,
         "approach_west": 0.0,
         "springfield_area": 0.0,
-        "downstream_east": 0.0
+        "downstream_east": 0.1
       },
       "peak": {
-        "lat": 35.513,
-        "lon": -95.487
+        "lat": 35.653,
+        "lon": -93.625
       },
       "site_dbz": [
         -10.0,
@@ -63,23 +63,23 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
+      "cycle": "2026-12-03T12:00:00+00:00",
       "lead": 1
     },
     {
       "model": "hrrr",
-      "time": "2026-12-02T22:00:00+00:00",
-      "dbz": 0.0,
+      "time": "2026-12-03T14:00:00+00:00",
+      "dbz": 22.0,
       "zone": "regional",
       "zones": {
-        "upstream_west": 0.0,
+        "upstream_west": 22.0,
         "approach_west": 0.0,
         "springfield_area": 0.0,
-        "downstream_east": 0.0
+        "downstream_east": 10.6
       },
       "peak": {
-        "lat": 35.513,
-        "lon": -95.487
+        "lat": 38.516,
+        "lon": -94.609
       },
       "site_dbz": [
         -10.0,
@@ -95,375 +95,23 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
+      "cycle": "2026-12-03T12:00:00+00:00",
       "lead": 2
     },
     {
       "model": "hrrr",
-      "time": "2026-12-02T23:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.513,
-        "lon": -95.487
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 3
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T00:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 38.992,
-        "lon": -95.458
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 4
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T01:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.513,
-        "lon": -95.487
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 5
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T02:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.513,
-        "lon": -95.487
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 6
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T03:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.507,
-        "lon": -91.511
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 7
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T04:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.638,
-        "lon": -91.966
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 8
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T05:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.513,
-        "lon": -95.487
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 9
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T06:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.513,
-        "lon": -95.487
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 10
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T07:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.513,
-        "lon": -95.487
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 11
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T08:00:00+00:00",
-      "dbz": 0.0,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 0.0,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 38.849,
-        "lon": -95.046
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 12
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T09:00:00+00:00",
-      "dbz": 19.1,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 19.1,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.0
-      },
-      "peak": {
-        "lat": 35.998,
-        "lon": -95.473
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 13
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T10:00:00+00:00",
-      "dbz": 19.0,
+      "time": "2026-12-03T15:00:00+00:00",
+      "dbz": 21.8,
       "zone": "regional",
       "zones": {
         "upstream_west": 19.0,
         "approach_west": 0.0,
         "springfield_area": 0.0,
-        "downstream_east": 0.0
+        "downstream_east": 18.3
       },
       "peak": {
-        "lat": 35.64,
-        "lon": -95.085
+        "lat": 35.526,
+        "lon": -93.101
       },
       "site_dbz": [
         -10.0,
@@ -479,55 +127,23 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 14
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 3
     },
     {
       "model": "hrrr",
-      "time": "2026-12-03T11:00:00+00:00",
-      "dbz": 22.5,
+      "time": "2026-12-03T16:00:00+00:00",
+      "dbz": 46.2,
       "zone": "regional",
       "zones": {
-        "upstream_west": 22.5,
-        "approach_west": 1.0,
-        "springfield_area": 0.0,
-        "downstream_east": 0.1
-      },
-      "peak": {
-        "lat": 35.76,
-        "lon": -94.483
-      },
-      "site_dbz": [
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0,
-        -10.0
-      ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 15
-    },
-    {
-      "model": "hrrr",
-      "time": "2026-12-03T12:00:00+00:00",
-      "dbz": 21.8,
-      "zone": "regional",
-      "zones": {
-        "upstream_west": 21.8,
+        "upstream_west": 46.2,
         "approach_west": 0.0,
         "springfield_area": 0.0,
-        "downstream_east": 8.1
+        "downstream_east": 34.3
       },
       "peak": {
-        "lat": 38.395,
-        "lon": -95.268
+        "lat": 37.751,
+        "lon": -95.459
       },
       "site_dbz": [
         -10.0,
@@ -543,23 +159,23 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 16
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 4
     },
     {
       "model": "hrrr",
-      "time": "2026-12-03T13:00:00+00:00",
-      "dbz": 25.6,
+      "time": "2026-12-03T17:00:00+00:00",
+      "dbz": 57.2,
       "zone": "regional",
       "zones": {
-        "upstream_west": 25.6,
-        "approach_west": 0.0,
+        "upstream_west": 57.2,
+        "approach_west": 11.2,
         "springfield_area": 0.0,
-        "downstream_east": 14.0
+        "downstream_east": 34.3
       },
       "peak": {
-        "lat": 38.769,
-        "lon": -95.049
+        "lat": 37.148,
+        "lon": -94.968
       },
       "site_dbz": [
         -10.0,
@@ -575,23 +191,183 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 17
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 5
     },
     {
       "model": "hrrr",
-      "time": "2026-12-03T14:00:00+00:00",
-      "dbz": 23.7,
+      "time": "2026-12-03T18:00:00+00:00",
+      "dbz": 51.5,
       "zone": "regional",
       "zones": {
-        "upstream_west": 23.7,
-        "approach_west": 0.0,
-        "springfield_area": 0.0,
-        "downstream_east": 4.2
+        "upstream_west": 51.5,
+        "approach_west": 30.7,
+        "springfield_area": 23.7,
+        "downstream_east": 40.4
       },
       "peak": {
-        "lat": 37.559,
-        "lon": -95.294
+        "lat": 37.838,
+        "lon": -94.499
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -1.31,
+        -10.0,
+        -0.69,
+        6.44
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 6
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-03T19:00:00+00:00",
+      "dbz": 53.2,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 51.1,
+        "approach_west": 41.2,
+        "springfield_area": 35.2,
+        "downstream_east": 44.9
+      },
+      "peak": {
+        "lat": 36.026,
+        "lon": -93.472
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        10.75,
+        -10.0,
+        -10.0,
+        5.94,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 7
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-03T20:00:00+00:00",
+      "dbz": 57.8,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 57.8,
+        "approach_west": 46.8,
+        "springfield_area": 43.9,
+        "downstream_east": 47.4
+      },
+      "peak": {
+        "lat": 36.043,
+        "lon": -95.005
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -3.19,
+        -10.0,
+        -10.0,
+        -4.88,
+        -10.0,
+        -10.0,
+        -6.88,
+        -10.0,
+        -9.62,
+        8.25
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 8
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-03T21:00:00+00:00",
+      "dbz": 59.4,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 59.4,
+        "approach_west": 44.4,
+        "springfield_area": 44.4,
+        "downstream_east": 50.2
+      },
+      "peak": {
+        "lat": 37.135,
+        "lon": -94.46
+      },
+      "site_dbz": [
+        26.0,
+        -2.06,
+        14.31,
+        -2.12,
+        0.75,
+        18.19,
+        -3.0,
+        5.12,
+        22.94,
+        27.56,
+        5.56,
+        19.94
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 9
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-03T22:00:00+00:00",
+      "dbz": 56.2,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 56.2,
+        "approach_west": 55.9,
+        "springfield_area": 45.4,
+        "downstream_east": 53.1
+      },
+      "peak": {
+        "lat": 35.832,
+        "lon": -94.148
+      },
+      "site_dbz": [
+        27.5,
+        -9.94,
+        20.19,
+        36.44,
+        38.56,
+        26.0,
+        39.94,
+        35.56,
+        16.0,
+        29.62,
+        22.69,
+        1.12
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 10
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T07:00:00+00:00",
+      "dbz": 43.6,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 40.9,
+        "approach_west": 43.6,
+        "springfield_area": 21.7,
+        "downstream_east": 37.1
+      },
+      "peak": {
+        "lat": 38.253,
+        "lon": -93.898
       },
       "site_dbz": [
         -10.0,
@@ -607,8 +383,232 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-02T20:00:00+00:00",
-      "lead": 18
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 19
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T08:00:00+00:00",
+      "dbz": 41.1,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 10.6,
+        "approach_west": 36.2,
+        "springfield_area": 27.1,
+        "downstream_east": 23.0
+      },
+      "peak": {
+        "lat": 38.804,
+        "lon": -93.42
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -7.56,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 20
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T09:00:00+00:00",
+      "dbz": 29.8,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 2.8,
+        "approach_west": 0.0,
+        "springfield_area": 0.0,
+        "downstream_east": 29.8
+      },
+      "peak": {
+        "lat": 38.401,
+        "lon": -92.753
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 21
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T10:00:00+00:00",
+      "dbz": 37.5,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 37.5,
+        "approach_west": 0.0,
+        "springfield_area": 0.0,
+        "downstream_east": 25.4
+      },
+      "peak": {
+        "lat": 38.947,
+        "lon": -94.592
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 22
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T11:00:00+00:00",
+      "dbz": 35.4,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 35.4,
+        "approach_west": 0.0,
+        "springfield_area": 0.0,
+        "downstream_east": 10.0
+      },
+      "peak": {
+        "lat": 38.957,
+        "lon": -95.043
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 23
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T12:00:00+00:00",
+      "dbz": 28.6,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 16.1,
+        "approach_west": 0.1,
+        "springfield_area": 0.0,
+        "downstream_east": 7.5
+      },
+      "peak": {
+        "lat": 38.977,
+        "lon": -93.722
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 24
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T13:00:00+00:00",
+      "dbz": 24.4,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 16.1,
+        "approach_west": 3.1,
+        "springfield_area": 0.0,
+        "downstream_east": 10.9
+      },
+      "peak": {
+        "lat": 38.791,
+        "lon": -93.039
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 25
+    },
+    {
+      "model": "hrrr",
+      "time": "2026-12-04T14:00:00+00:00",
+      "dbz": 19.4,
+      "zone": "regional",
+      "zones": {
+        "upstream_west": 19.4,
+        "approach_west": 6.6,
+        "springfield_area": 0.0,
+        "downstream_east": 3.5
+      },
+      "peak": {
+        "lat": 38.841,
+        "lon": -94.665
+      },
+      "site_dbz": [
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0,
+        -10.0
+      ],
+      "cycle": "2026-12-03T12:00:00+00:00",
+      "lead": 26
     }
   ]
 }
