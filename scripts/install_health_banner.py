@@ -1409,7 +1409,7 @@ lightning_guard=r"""
 <script id="cu-lightning-source-integrity">
 (()=>{
  const parse=t=>{const s=String(t||'');return Date.parse(/(?:Z|[+-]\d\d:\d\d)$/i.test(s)?s:s+'Z')};
- const fmt=ms=>new Date(ms).toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+ const fmt=ms=>Math.max(0,Math.ceil((ms-Date.now())/3600000))+' hr';
  function update(){
   const tile=[...document.querySelectorAll('*')].find(e=>e.children.length===0&&e.textContent.trim()==='Lightning')?.closest('.threat-tile');
   if(!tile)return;
