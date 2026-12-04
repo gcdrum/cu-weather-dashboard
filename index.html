@@ -7550,7 +7550,7 @@ window.cuLightningDensityForecasts=[];
   const top=positiveVerified.reduce((m,h)=>Math.max(m,Number(h.value)),0);
   const classification=top>=6?'EXTREME':top>=3?'LIKELY':top>=1?'ELEVATED':'POSSIBLE';
   const onset=Math.min(...positiveVerified.map(h=>utc(h.time)),...positiveProvisional.map(h=>h.time));
-  const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',hour12:true}).format(new Date(onset));
+  const clock=Math.max(0,Math.round((onset-now)/3600000))+' hr';
   const upcoming=onset>now+15*60000;
   status.textContent=(positiveVerified.length?classification:'POSSIBLE')+(upcoming?' · '+clock:'');
   status.dataset.status=(positiveVerified.length?classification:'POSSIBLE').toLowerCase();
