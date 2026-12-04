@@ -7459,50 +7459,36 @@ window.cuLightningDensityForecasts=[];
 
 <script id="cu-lightning-visible-bridge">
 (()=>{
- const utc=s=>{const v=String(s||'');return Date.parse(/[zZ]$|[+-]\d\d:\d\d$/.test(v)?v:v+'Z')};
- let forecast=[],loaded=false;
+ let rows=[],loaded=false;
+ const fmt=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(t));
  async function load(){
-  try{
-   const r=await fetch('./rrfs_lightning.json?t='+Date.now(),{cache:'no-store'});
-   if(!r.ok)return;
-   const d=await r.json();
-   if(!Array.isArray(d.hours))return;
-   forecast=d.hours.map(h=>({time:utc(h.time),value:Number(h.value),native:h.native_index===true}))
-     .filter(h=>Number.isFinite(h.time)&&Number.isFinite(h.value)&&h.native&&h.value>=0&&h.value<=15);
-   window.cuLightningProvisionalForecasts=forecast.map(h=>({model:'rrfs',time:new Date(h.time).toISOString(),value:h.value,native_index:true,units_verified:false}));
-   loaded=true;refresh();
-  }catch(e){console.warn('RRFS lightning forecast unavailable',e)}
+ const files=[['hrrr','hrrr_lightning_extended.json'],['hrrr','hrrr_lightning.json'],['rrfs','rrfs_lightning.json']];
+ const results=await Promise.allSettled(files.map(async ([model,file])=>{
+ const r=await fetch('./'+file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(file);
+ const d=await r.json();return (d.hours||[]).flatMap(h=>{
+ const time=Date.parse(h.time),value=h.peak_raw??h.value,cycle=Date.parse(h.source_cycle||d.cycle);
+ return Number.isFinite(time)&&typeof value==='number'&&Number.isFinite(value)&&value>=0&&Number.isFinite(cycle)?[{model,time,value,cycle,verified:h.units_verified===true&&d.units==='flashes/km²/5 min'}]:[];
+ });}));
+ const map=new Map();
+ for(const result of results)if(result.status==='fulfilled')for(const h of result.value){const key=h.model+':'+h.time;const old=map.get(key);if(!old||h.cycle>old.cycle||(h.cycle===old.cycle&&h.verified&&!old.verified))map.set(key,h);}
+ rows=[...map.values()];loaded=true;render();
  }
- function refresh(){
-  const tile=document.querySelector('[data-threat-key="Lightning"]')?.closest('.threat-row');
-  const status=tile?.querySelector('.threat-time'),dot=tile?.querySelector('.threat-dot');
-  if(!status)return;
-  const now=Date.now();
-  const verified=(window.cuLightningDensityForecasts||[]).filter(h=>Number.isFinite(utc(h.time))&&utc(h.time)>=now-15*60000&&Number.isFinite(Number(h.value)));
-  const provisional=forecast.filter(h=>h.time>=now-15*60000);
-  const positiveVerified=verified.filter(h=>Number(h.value)>0);
-  const positiveProvisional=provisional.filter(h=>h.value>0);
-  if(!positiveVerified.length&&!positiveProvisional.length)return;
-  const top=positiveVerified.reduce((m,h)=>Math.max(m,Number(h.value)),0);
-  const classification=top>=6?'EXTREME':top>=3?'LIKELY':top>=1?'ELEVATED':'POSSIBLE';
-  const onset=Math.min(...positiveVerified.map(h=>utc(h.time)),...positiveProvisional.map(h=>h.time));
-  const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeric',hour12:true}).format(new Date(onset));
-  const upcoming=onset>now+15*60000;
-  status.textContent=(positiveVerified.length?classification:'POSSIBLE')+(upcoming?' · '+clock:'');
-  status.dataset.status=(positiveVerified.length?classification:'POSSIBLE').toLowerCase();
-  status.dataset.phase=upcoming?'upcoming':'forecast';
-  status.title=positiveVerified.length?'Verified-unit model lightning density forecast':'RRFS provisional lightning index; uncalibrated';
-  if(dot)dot.dataset.status=status.dataset.status;
+ function render(){
+ const row=document.querySelector('[data-threat-key="Lightning"]')?.closest('.threat-row');
+ if(!row)return;
+ const now=Date.now(),future=rows.filter(h=>h.time>=now-15*60000&&h.time<=now+48*3600000);
+ const hits=future.filter(h=>h.value>0).sort((a,b)=>a.time-b.time);
+ const first=hits[0],verified=hits.filter(h=>h.verified);
+ const level=first?(verified.length?window.cuHRRRLightningLevel(Math.max(...verified.map(h=>h.value))).level:'possible'):'waiting';
+ const label=first?level.toUpperCase()+' · '+fmt(first.time):loaded?'NO POSITIVE SIGNAL':'WAITING FOR DATA';
+ const detail=first?'Native model lightning forecast, first positive valid time '+fmt(first.time)+' CT. '+['hrrr','rrfs'].map(m=>{const h=hits.find(x=>x.model===m);return m.toUpperCase()+': '+(h?fmt(h.time)+' CT; raw '+h.value:'no positive signal');}).join(' | ')+'. Unverified native indices are not flash density.':'No positive native lightning signal in available next-48-hour data; missing hours are not zero.';
+ const status=row.querySelector('.threat-time'),dot=row.querySelector('.threat-dot'),tip=row.querySelector('.threat-tooltip');
+ if(status){status.textContent=label;status.dataset.status=level;status.dataset.phase=first?'upcoming':'unknown';status.title=detail;}
+ if(dot)dot.dataset.status=level;if(tip)tip.textContent=detail;
  }
-
- // Legacy threat rendering runs after the density feed; reapply after each render.
- const originalUpdate=window.cuUpdateThreats;
- if(typeof originalUpdate==='function'&&!originalUpdate.__lightningWrapped){
-   const wrapped=function(...args){const result=originalUpdate.apply(this,args);queueMicrotask(refresh);return result;};
-   wrapped.__lightningWrapped=true;
-   window.cuUpdateThreats=wrapped;
- }
- load();setInterval(load,60000);setInterval(refresh,200);
+ const original=window.cuUpdateThreats;
+ if(typeof original==='function')window.cuUpdateThreats=function(...args){const result=original.apply(this,args);queueMicrotask(render);return result;};
+ load();setInterval(load,60000);setInterval(render,500);
 })();
 </script>
 
@@ -7649,40 +7635,7 @@ window.cuLightningDensityForecasts=[];
 })();
 </script>
 
-<script id="cu-lightning-source-integrity">
-(()=>{
- const parse=t=>{const s=String(t||'');return Date.parse(/(?:Z|[+-]\d\d:\d\d)$/i.test(s)?s:s+'Z')};
- const fmt=ms=>new Date(ms).toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
- function update(){
-  const tile=[...document.querySelectorAll('*')].find(e=>e.children.length===0&&e.textContent.trim()==='Lightning')?.closest('.threat-tile');
-  if(!tile)return;
-  const status=tile.querySelector('.threat-time,.threat-status');
-  if(!status)return;
-  const now=Date.now()-15*60000;
-  const verified=(window.cuLightningDensityForecasts||[]).filter(x=>x?.units_verified===true&&x.units==='flashes/km²/5 min'&&Number.isFinite(x.value)&&x.value>0&&Number.isFinite(parse(x.time))&&parse(x.time)>=now).sort((a,b)=>parse(a.time)-parse(b.time));
-  const raw=(window.cuLightningRawSignals||[]).filter(x=>Number.isFinite(x?.value)&&x.value>0&&Number.isFinite(parse(x.time))&&parse(x.time)>=now).sort((a,b)=>parse(a.time)-parse(b.time));
-  const v=verified[0],r=raw[0];
-  if(v){
-    const band=window.cuHRRRLightningLevel?.(v.value);
-    const level=band?.level||'possible';
-    status.textContent=level.toUpperCase()+' · '+fmt(parse(v.time));
-    status.title='Verified '+String(v.model||'model').toUpperCase()+' lightning flash density: '+v.value+' flashes/km²/5 min';
-    status.dataset.status=level;
-  }else if(r){
-    status.textContent='POSSIBLE · '+fmt(parse(r.time));
-    status.title='Uncalibrated model lightning signal; screening only, not verified flash density';
-    status.dataset.status='possible';
-  }else{
-    status.textContent='UNVERIFIED';
-    status.title='No valid positive native lightning forecast. Reflectivity-only storm potential is tracked separately; missing lightning is not zero.';
-    status.dataset.status='waiting';
-  }
- }
- document.addEventListener('cu-lightning-data-ready',update);
- window.addEventListener('load',update);
- setInterval(update,10000);
-})();
-</script>
+
 
 <script id="cu-direct-hrrr-hourly-chart">
 (()=>{
