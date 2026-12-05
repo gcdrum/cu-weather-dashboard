@@ -1955,15 +1955,31 @@ lightning_final=r"""
 <script id="cu-lightning-visible-bridge">
 (()=>{
  const utc=t=>{const s=String(t||'');return Date.parse(/(?:Z|[+-]\d\d:\d\d)$/i.test(s)?s:s+'Z')};
+ const native={density:[],provisional:[],raw:[]};
+ async function loadNative(){
+  const files=[['hrrr','hrrr_lightning.json'],['hrrr','hrrr_lightning_extended.json'],['rrfs','rrfs_lightning.json']];
+  const results=await Promise.all(files.map(async ([model,file])=>{try{const r=await fetch(file+'?native='+Date.now(),{cache:'no-store'});if(!r.ok)return [];const d=await r.json();return (d.hours||[]).map(h=>({...h,model,source_cycle:h.source_cycle||d.cycle}));}catch(e){return [];}}));
+  const latest=new Map();
+  for(const h of results.flat()){const key=h.model+'|'+utc(h.time);const old=latest.get(key);if(!old||utc(h.source_cycle)>=utc(old.source_cycle))latest.set(key,h);}
+  const rows=[...latest.values()];
+  native.density=rows.filter(h=>h.units_verified===true&&Number.isFinite(h.value));
+  native.provisional=rows.filter(h=>h.model==='rrfs'&&h.native_index===true&&Number.isFinite(h.value)&&h.value>=0&&h.value<=15);
+  native.raw=rows.filter(h=>h.model==='hrrr'&&Number.isFinite(h.peak_raw)).map(h=>({...h,value:h.peak_raw}));
+  refresh();
+ }
+ loadNative();
  function refresh(){
   const heading=document.querySelector('[data-threat-key="Lightning"]')||[...document.querySelectorAll('.threat-row *, .threat-tile *')].find(e=>e.children.length===0&&e.textContent.trim()==='Lightning');
   const row=heading?.closest('.threat-row,.threat-tile');
   const status=row?.querySelector('.threat-time,.threat-status'),dot=row?.querySelector('.threat-dot');
   if(!status)return;
+  window.cuLightningDensityForecasts=native.density;
+  window.cuLightningProvisionalForecasts=native.provisional;
+  window.cuLightningRawSignals=native.raw;
   const now=Date.now();
   const future=a=>(a||[]).filter(h=>Number.isFinite(h.value)&&h.value>=0&&utc(h.time)>=now-15*60000);
-  const verified=future(window.cuLightningDensityForecasts).filter(h=>h.units_verified===true);
-  const provisional=[...future(window.cuLightningProvisionalForecasts),...future(window.cuLightningRawSignals)];
+  const verified=future(native.density).filter(h=>h.units_verified===true);
+  const provisional=[...future(native.provisional),...future(native.raw)];
   const positive=verified.filter(h=>h.value>=0.1);
   const signals=provisional.filter(h=>h.value>0);
   const peak=positive.reduce((a,b)=>!a||b.value>a.value?b:a,null);
