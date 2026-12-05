@@ -1948,3 +1948,40 @@ html=re.sub(r'<script id="cu-joke-threat-lights">.*?</script>','',html,flags=re.
 html=re.sub(r'<[^>]+id="cu-joke-(?:office365|workday|faa)"[^>]*>.*?</div>','',html,flags=re.S)
 path.write_text(html,encoding='utf-8')
 print('Installed forecast-aware freezing indicator and removed parody lights')
+
+# Single authoritative lightning renderer: native model valid hours only.
+html=re.sub(r'<script id="cu-lightning-(?:visible-bridge|source-integrity)">.*?</script>','',html,flags=re.S)
+lightning_final=r"""
+<script id="cu-lightning-visible-bridge">
+(()=>{
+ const utc=t=>{const s=String(t||'');return Date.parse(/(?:Z|[+-]\d\d:\d\d)$/i.test(s)?s:s+'Z')};
+ function refresh(){
+  const row=document.querySelector('[data-threat-key="Lightning"]')?.closest('.threat-row,.threat-tile');
+  const status=row?.querySelector('.threat-time,.threat-status'),dot=row?.querySelector('.threat-dot');
+  if(!status)return;
+  const now=Date.now();
+  const future=a=>(a||[]).filter(h=>Number.isFinite(h.value)&&h.value>=0&&utc(h.time)>=now-15*60000);
+  const verified=future(window.cuLightningDensityForecasts).filter(h=>h.units_verified===true);
+  const provisional=[...future(window.cuLightningProvisionalForecasts),...future(window.cuLightningRawSignals)];
+  const positive=verified.filter(h=>h.value>=0.1);
+  const signals=provisional.filter(h=>h.value>0);
+  const peak=positive.reduce((a,b)=>!a||b.value>a.value?b:a,null);
+  const level=peak?window.cuHRRRLightningLevel(peak.value).level:signals.length?'possible':verified.length?'none':'waiting';
+  const onset=Math.min(...positive.map(h=>utc(h.time)),...signals.map(h=>utc(h.time)));
+  const label=level==='none'?'BELOW THRESHOLD':level==='waiting'?'UNVERIFIED':level.toUpperCase();
+  const hours=Math.max(0,Math.ceil((onset-now)/3600000));
+  const detail=peak?'Verified model lightning density: '+peak.value+' flashes/km²/5 min':signals.length?'Native model lightning guidance; uncalibrated, Possible screening only':verified.length?'Verified forecast below threshold':'No verified lightning density available';
+  const color={none:'#22c55e',waiting:'#4db8ff',possible:'#eab308',elevated:'#ff9b43',likely:'#ef4444',extreme:'#a855f7'}[level];
+  status.textContent=label+(Number.isFinite(onset)?' · '+hours+' hr':'');
+  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?'upcoming':'unknown';status.style.color=color;status.title=detail;
+  if(dot){dot.dataset.status=level;dot.style.backgroundColor=color;dot.title=detail;}
+ }
+ document.addEventListener('cu-lightning-data-ready',refresh);
+ window.addEventListener('load',refresh);
+ window.cuRefreshLightningTile=refresh;
+ setInterval(refresh,250);
+})();
+</script>
+"""
+html=html.replace('</body>',lightning_final+'</body>',1)
+path.write_text(html,encoding='utf-8')
