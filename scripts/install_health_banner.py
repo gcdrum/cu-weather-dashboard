@@ -1956,7 +1956,8 @@ lightning_final=r"""
 (()=>{
  const utc=t=>{const s=String(t||'');return Date.parse(/(?:Z|[+-]\d\d:\d\d)$/i.test(s)?s:s+'Z')};
  function refresh(){
-  const row=document.querySelector('[data-threat-key="Lightning"]')?.closest('.threat-row,.threat-tile');
+  const heading=document.querySelector('[data-threat-key="Lightning"]')||[...document.querySelectorAll('.threat-row *, .threat-tile *')].find(e=>e.children.length===0&&e.textContent.trim()==='Lightning');
+  const row=heading?.closest('.threat-row,.threat-tile');
   const status=row?.querySelector('.threat-time,.threat-status'),dot=row?.querySelector('.threat-dot');
   if(!status)return;
   const now=Date.now();
@@ -1972,13 +1973,17 @@ lightning_final=r"""
   const hours=Math.max(0,Math.ceil((onset-now)/3600000));
   const detail=peak?'Verified model lightning density: '+peak.value+' flashes/km²/5 min':signals.length?'Native model lightning guidance; uncalibrated, Possible screening only':verified.length?'Verified forecast below threshold':'No verified lightning density available';
   const color={none:'#22c55e',waiting:'#4db8ff',possible:'#eab308',elevated:'#ff9b43',likely:'#ef4444',extreme:'#a855f7'}[level];
-  status.textContent=label+(Number.isFinite(onset)?' · '+hours+' hr':'');
+  const display=label+(Number.isFinite(onset)?' · '+hours+' hr':'');
+  if(status.textContent!==display)status.textContent=display;
   status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?'upcoming':'unknown';status.style.color=color;status.title=detail;
   if(dot){dot.dataset.status=level;dot.style.backgroundColor=color;dot.title=detail;}
  }
  document.addEventListener('cu-lightning-data-ready',refresh);
  window.addEventListener('load',refresh);
  window.cuRefreshLightningTile=refresh;
+ const observer=new MutationObserver(()=>refresh());
+ const start=()=>{const heading=document.querySelector('[data-threat-key="Lightning"]')||[...document.querySelectorAll('.threat-row *, .threat-tile *')].find(e=>e.children.length===0&&e.textContent.trim()==='Lightning');const row=heading?.closest('.threat-row,.threat-tile');if(row)observer.observe(row,{childList:true,characterData:true,subtree:true});refresh();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
  setInterval(refresh,250);
 })();
 </script>
