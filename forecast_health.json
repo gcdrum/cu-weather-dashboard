@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-05T09:07:01.158787+00:00",
+  "checked_at": "2026-12-05T17:59:08.884138+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-05T08:00:00+00:00",
-      "updated": "2026-12-05T09:01:26.984227+00:00",
-      "age_minutes": 5.6,
-      "hours": 6,
+      "cycle": "2026-12-05T17:00:00+00:00",
+      "updated": "2026-12-05T17:54:42.322838+00:00",
+      "age_minutes": 4.4,
+      "hours": 3,
       "expected_hours": 19,
-      "percent_complete": 31.6,
+      "percent_complete": 15.8,
       "state": "partial",
       "complete": false,
       "errors": [
-        "09Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261205/conus/hrrr.t09z.wrfsfcf00.grib2.idx",
-        "09Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261205/conus/hrrr.t09z.wrfsfcf01.grib2.idx",
-        "09Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261205/conus/hrrr.t09z.wrfsfcf02.grib2.idx"
+        "f14 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261205/conus/hrrr.t17z.wrfsfcf14.grib2.idx",
+        "f15 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261205/conus/hrrr.t17z.wrfsfcf15.grib2.idx",
+        "f16 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261205/conus/hrrr.t17z.wrfsfcf16.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2026-12-05T06:00:00+00:00",
-      "updated": "2026-12-05T09:05:01.309018+00:00",
-      "age_minutes": 2.0,
-      "hours": 36,
-      "expected_hours": 60,
-      "percent_complete": 60.0,
-      "state": "partial",
-      "complete": false,
+      "cycle": "2026-12-05T15:00:00+00:00",
+      "updated": "2026-12-05T17:58:20.824096+00:00",
+      "age_minutes": 0.8,
+      "hours": 18,
+      "expected_hours": 18,
+      "percent_complete": 100.0,
+      "state": "current",
+      "complete": true,
       "errors": []
     }
   }
