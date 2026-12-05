@@ -1,7 +1,7 @@
 {
   "model": "rrfs",
   "cycle": "2026-12-05T00:00:00+00:00",
-  "updated": "2026-12-05T02:32:05.377978+00:00",
+  "updated": "2026-12-05T02:35:54.912166+00:00",
   "coverage_policy": "per-valid-hour replacement; no synthetic zero",
   "points": [
     {
