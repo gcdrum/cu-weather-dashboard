@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-05T02:14:10.690069+00:00",
+  "checked_at": "2026-12-05T02:32:31.690448+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
       "cycle": "2026-12-05T01:00:00+00:00",
-      "updated": "2026-12-05T02:11:52.559150+00:00",
-      "age_minutes": 2.3,
-      "hours": 12,
+      "updated": "2026-12-05T02:31:00.835901+00:00",
+      "age_minutes": 1.5,
+      "hours": 19,
       "expected_hours": 19,
-      "percent_complete": 63.2,
+      "percent_complete": 100.0,
       "state": "partial",
       "complete": false,
       "errors": [
@@ -19,11 +19,11 @@
     },
     "rrfs": {
       "cycle": "2026-12-05T00:00:00+00:00",
-      "updated": "2026-12-05T02:13:39.543880+00:00",
-      "age_minutes": 0.5,
-      "hours": 13,
+      "updated": "2026-12-05T02:32:05.377978+00:00",
+      "age_minutes": 0.4,
+      "hours": 54,
       "expected_hours": 60,
-      "percent_complete": 21.7,
+      "percent_complete": 90.0,
       "state": "partial",
       "complete": false,
       "errors": []
