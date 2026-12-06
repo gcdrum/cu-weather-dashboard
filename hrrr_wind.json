@@ -1,7 +1,7 @@
 {
   "model": "hrrr",
   "cycle": "2026-12-06T00:00:00+00:00",
-  "updated": "2026-12-06T01:08:33.317122+00:00",
+  "updated": "2026-12-06T01:16:50.445527+00:00",
   "source": "NOAA HRRR wrfsfc GRIB2, 10-m U/V and surface gust (m/s)",
   "points": [
     {
@@ -515,6 +515,198 @@
       "source_cycle": "2026-12-06T00:00:00+00:00"
     },
     {
+      "time": "2026-12-06T16:00",
+      "gust_ms": [
+        9.94,
+        9.19,
+        9.56,
+        9.87,
+        9.19,
+        8.69,
+        9.62,
+        9.25,
+        9.37,
+        9.81,
+        9.69,
+        10.12
+      ],
+      "wind_ms": [
+        5.13,
+        4.29,
+        4.76,
+        4.41,
+        3.59,
+        4.29,
+        4.07,
+        3.6,
+        4.26,
+        4.22,
+        4.25,
+        5.05
+      ],
+      "source_cycle": "2026-12-06T00:00:00+00:00"
+    },
+    {
+      "time": "2026-12-06T17:00",
+      "gust_ms": [
+        11.74,
+        11.18,
+        11.37,
+        11.8,
+        10.49,
+        10.8,
+        11.74,
+        10.87,
+        10.62,
+        12.49,
+        11.24,
+        11.18
+      ],
+      "wind_ms": [
+        5.69,
+        5.69,
+        5.76,
+        5.78,
+        4.27,
+        5.3,
+        5.51,
+        4.59,
+        5.25,
+        5.82,
+        5.03,
+        5.56
+      ],
+      "source_cycle": "2026-12-06T00:00:00+00:00"
+    },
+    {
+      "time": "2026-12-06T18:00",
+      "gust_ms": [
+        11.97,
+        11.54,
+        11.79,
+        12.79,
+        11.66,
+        11.47,
+        12.66,
+        11.91,
+        11.47,
+        13.16,
+        11.91,
+        11.97
+      ],
+      "wind_ms": [
+        6.07,
+        5.52,
+        5.68,
+        7.2,
+        5.18,
+        5.4,
+        6.8,
+        5.76,
+        5.82,
+        7.37,
+        6.37,
+        6.6
+      ],
+      "source_cycle": "2026-12-06T00:00:00+00:00"
+    },
+    {
+      "time": "2026-12-06T19:00",
+      "gust_ms": [
+        12.12,
+        12.49,
+        10.81,
+        12.62,
+        12.49,
+        11.31,
+        13.68,
+        11.56,
+        12.99,
+        13.68,
+        11.68,
+        13.31
+      ],
+      "wind_ms": [
+        7.15,
+        7.18,
+        6.4,
+        8.03,
+        6.18,
+        6.68,
+        8.19,
+        5.91,
+        7.41,
+        8.15,
+        6.87,
+        7.89
+      ],
+      "source_cycle": "2026-12-06T00:00:00+00:00"
+    },
+    {
+      "time": "2026-12-06T22:00",
+      "gust_ms": [
+        7.25,
+        8.25,
+        9.19,
+        8.75,
+        8.19,
+        8.87,
+        7.81,
+        7.87,
+        8.75,
+        6.75,
+        7.0,
+        7.81
+      ],
+      "wind_ms": [
+        4.35,
+        4.19,
+        4.18,
+        4.14,
+        2.87,
+        3.72,
+        3.46,
+        3.1,
+        3.33,
+        2.9,
+        2.98,
+        3.54
+      ],
+      "source_cycle": "2026-12-06T00:00:00+00:00"
+    },
+    {
+      "time": "2026-12-06T23:00",
+      "gust_ms": [
+        16.15,
+        15.15,
+        13.84,
+        16.15,
+        15.09,
+        14.4,
+        16.34,
+        15.65,
+        14.15,
+        17.15,
+        14.84,
+        12.28
+      ],
+      "wind_ms": [
+        9.22,
+        8.28,
+        8.27,
+        9.79,
+        7.9,
+        8.65,
+        9.69,
+        8.09,
+        7.79,
+        9.8,
+        7.53,
+        6.5
+      ],
+      "source_cycle": "2026-12-06T00:00:00+00:00"
+    },
+    {
       "time": "2026-12-07T07:00",
       "gust_ms": [
         14.61,
@@ -752,15 +944,12 @@
     "f36 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf36.grib2.idx",
     "f37 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf37.grib2.idx",
     "f38 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf38.grib2.idx",
+    "f15 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf15.grib2.idx",
+    "f20 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf20.grib2.idx",
+    "f21 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf21.grib2.idx",
     "f15 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf15.grib2.idx",
-    "f16 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf16.grib2.idx",
-    "f17 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf17.grib2.idx",
-    "f18 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf18.grib2.idx",
-    "f19 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf19.grib2.idx",
     "f20 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf20.grib2.idx",
     "f21 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf21.grib2.idx",
-    "f22 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf22.grib2.idx",
-    "f23 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf23.grib2.idx",
     "f24 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf24.grib2.idx",
     "f25 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf25.grib2.idx",
     "f26 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261206/conus/hrrr.t00z.wrfsfcf26.grib2.idx",
