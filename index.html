@@ -647,7 +647,10 @@ threat('Sustained wind',windClass,'Screening only. Highest 10m sustained wind '+
 }
 // V35: the threat panel is a live view of whichever datasets are currently usable.
 // Re-evaluate when sounding/profile state changes instead of waiting for another wind refresh.
-window.addEventListener('cu-reflectivity-updated',()=>{try{drawForecast()}catch(e){console.warn(e)}});
+window.addEventListener('cu-reflectivity-updated',()=>{
+ try{drawForecast()}catch(e){console.warn(e)}
+ try{updateThreats()}catch(e){console.warn('Threat refresh after reflectivity update',e)}
+});
 window.addEventListener('cu-sounding-updated',()=>{try{updateThreats();}catch(e){console.warn('V35 threat refresh after sounding update failed',e);}});
 window.addEventListener('cu-sounding-state',()=>{try{updateThreats();}catch(e){console.warn('V35 threat refresh after sounding state failed',e);}});
 window.addEventListener('cu-hrrr-wind-ready',()=>{try{updateThreats();}catch(e){console.warn('V35 threat refresh after HRRR update failed',e);}});
@@ -759,7 +762,7 @@ window.cuImportReflectivityV102=function(rows){
  if(!Array.isArray(rows))throw Error('Expected a JSON array');
  const clean=rows.map(r=>{
   const zones=r.zones&&typeof r.zones==='object'?Object.fromEntries(['upstream_west','approach_west','springfield_area','downstream_east'].map(k=>[k,r.zones[k]===null||r.zones[k]===undefined?null:Number(r.zones[k])])):null;
-  return {model:String(r.model||'').toLowerCase(),time:String(r.time||''),dbz:Number(r.dbz),zone:r.zone==='local'?'local':'regional',zones,peak:r.peak||null};
+  return {model:String(r.model||'').toLowerCase(),time:String(r.time||''),dbz:Number(r.dbz),zone:r.zone==='local'?'local':'regional',zones,peak:r.peak||null,qlcs_native:r.qlcs_native};
  });
  if(clean.some(r=>!['gfs','nam','hrrr','rrfs'].includes(r.model)||!/^\d{4}-\d\d-\d\dT\d\d/.test(r.time)||!Number.isFinite(r.dbz)||r.dbz<0||r.dbz>90))throw Error('Invalid model, ISO time or dBZ');
  window.cuNumericalReflectivityV102=clean;
@@ -979,7 +982,15 @@ function cuScreenHazards(){
    const shearSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&qlcsEnvironment(x.r));
    const lightning=rows.find(x=>capeSupport(x.ms)&&x.local>=35&&[x.west,x.upstream].some(v=>Number.isFinite(v)&&v>=35));
    const qlcs=rows.find(x=>shearSupport(x.ms)&&x.local>=35&&x.west>=35&&x.upstream>=35&&rows.some(y=>y!==x&&y.model===x.model&&y.ms>x.ms&&y.ms<=x.ms+2*3600000&&y.local>=35&&y.west>=35));
-   return {lightning,qlcs,available:rows.length>0,models:[...new Set(rows.map(x=>x.model))]};
+   const hrrrProfiles=future(prof.hrrr||[]);
+   const native=records.filter(r=>r.model==='hrrr'&&r.qlcs_native?.cycle)
+     .map(r=>({...r.qlcs_native,ms:cuParseForecastTime(r.time)})).sort((a,b)=>a.ms-b.ms);
+   const nativeQLCS=native.find(x=>Number.isFinite(x.cape)&&x.cape>=500
+     &&x.zones?.springfield_area>=35&&x.zones?.approach_west>=35&&x.zones?.upstream_west>=35
+     &&hrrrProfiles.some(p=>p.ms===x.ms&&shear(p.r)>=30*1852/3600)
+     &&native.some(y=>y.cycle===x.cycle&&y.ms>x.ms&&y.ms<=x.ms+2*3600000
+       &&y.zones?.springfield_area>=35&&y.zones?.approach_west>=35));
+   return {lightning,qlcs,nativeQLCS,available:rows.length>0,models:[...new Set(rows.map(x=>x.model))]};
  })();
   if(!lightningHit&&cuMultiModelStormCorroborationV1.lightning){const x=cuMultiModelStormCorroborationV1.lightning;lightningHit={ms:x.ms};lightningWhy=x.model.toUpperCase()+' numerical local and upstream reflectivity ≥35 dBZ with CAPE ≥500 J/kg (storm potential; not observed lightning)';}
  set('Lightning',lightningHit,'V85 corroborated operational lightning screen. The tile requires a derived thunderstorm weather code with simultaneous modeled precipitation, CAPE ≥500 J/kg within ±90 minutes, and either ≥2 CU sample points indicating thunderstorm in the same interval or persistence into an adjacent interval. Precipitation+CAPE alone and a single isolated thunderstorm-code hit remain BELOW THRESHOLD. '+(lightningHit?'Qualified because '+lightningWhy+'.':'No forecast interval currently meets the corroborated threshold.')+' This remains thunderstorm/lightning potential, not native HRRR lightning probability or flash-density guidance.');
@@ -1000,8 +1011,12 @@ function cuScreenHazards(){
  set('Large hail',hail,'Environmental screen: Possible when CAPE ≥1000 J/kg and 0–6 km shear ≥25 kt. Freezing-level/updraft diagnostics are not fully represented.');
  const qlcs=first(pr,qlcsEnvironment);
  const modelLine=cuMultiModelStormCorroborationV1.qlcs;
- const qlcsHit=modelLine&&(!qlcs||modelLine.ms<qlcs.ms)?modelLine:qlcs;
- set('QLCS',qlcsHit,'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(modelLine?'Corroborating '+modelLine.model.toUpperCase()+' local/west/upstream ≥35 dBZ over adjacent forecast hours; possible organized convection, not confirmed QLCS.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.'));
+ const nativeLine=cuMultiModelStormCorroborationV1.nativeQLCS;
+ const qlcsHit=[nativeLine,modelLine,qlcs].filter(Boolean).sort((a,b)=>a.ms-b.ms)[0];
+ const nativeDetail=qlcsHit&&qlcsHit===nativeLine
+   ? 'Native HRRR elevated CAPE '+nativeLine.cape+' J/kg (cycle '+nativeLine.cycle+'), same-hour HRRR shear, and persistent multi-zone HRRR reflectivity. Possible organized convection, not confirmed QLCS.'
+   : null;
+ set('QLCS',qlcsHit,'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(nativeDetail||(modelLine?'Corroborating '+modelLine.model.toUpperCase()+' local/west/upstream ≥35 dBZ over adjacent forecast hours; possible organized convection, not confirmed QLCS.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.')));
  const der=first(pr,r=>cape(r)>=1000 && shear(r)>=35);
  set('Derecho',der,'Organization-support screen only: Possible when CAPE ≥1000 J/kg and 0–6 km shear ≥35 kt. A derecho requires an observed/forecast long-track damaging-wind swath; this panel cannot diagnose that from ingredients alone.');
 }

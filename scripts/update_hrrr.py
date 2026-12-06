@@ -7,7 +7,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import numpy as np
 import requests
-from eccodes import codes_grib_new_from_file, codes_get_array, codes_release, codes_get
+from eccodes import (codes_grib_new_from_file, codes_get_array, codes_release, codes_get,
+                     codes_new_from_message, codes_grib_find_nearest)
 
 
 
@@ -154,17 +155,46 @@ def process(cycle,lead):
     return ({'model':'hrrr','time':valid.isoformat(),'dbz':rf['dbz'],'zone':'regional','zones':rf['zones'],'peak':rf['peak'],'site_dbz':rf['site_dbz'],'cycle':cycle.isoformat(),'lead':lead},
             {'time':valid.strftime('%Y-%m-%dT%H:%M'),'gust_ms':gusts,'wind_ms':winds})
 
+def read_qlcs_cape(root, fields):
+    """Optional native elevated CAPE at the central Springfield sounding point."""
+    span = choose(fields, 'CAPE:255-0 mb above ground')
+    if span is None or span[1] is None:
+        return None
+    start, end = span
+    response = S.get(root, headers={'Range': f'bytes={start}-{end}'}, timeout=8)
+    if response.status_code != 206 or len(response.content) != end-start+1:
+        return None
+    handle = codes_new_from_message(response.content)
+    try:
+        point = codes_grib_find_nearest(handle, 37.209, -93.292)[0]
+        cape = point['value']
+        missing = codes_get(handle, 'missingValue') if codes_get(handle, 'bitmapPresent') else None
+        return float(cape) if cape != missing and np.isfinite(cape) and cape >= 0 else None
+    finally:
+        codes_release(handle)
+
+
 def process_reflectivity(cycle, lead):
-    """Decode REFC alone; wind availability must not block reflectivity publication."""
+    """Decode REFC independently of wind, with optional QLCS CAPE."""
     root=cycle_root(cycle,lead)
-    span=choose(index_fields(root),'REFC')
+    fields=index_fields(root)
+    span=choose(fields,'REFC')
     if span is None: raise ValueError('REFC missing from index')
     lat,lon,values=read_field(root,span)
     rf=reflectivity(lat,lon,values)
-    return {'model':'hrrr','time':(cycle+timedelta(hours=lead)).isoformat(),
+    row = {'model':'hrrr','time':(cycle+timedelta(hours=lead)).isoformat(),
             'dbz':rf['dbz'],'zone':'regional','zones':rf['zones'],
             'peak':rf['peak'],'site_dbz':rf['site_dbz'],
             'cycle':cycle.isoformat(),'lead':lead}
+    if rf['zones']['springfield_area'] is not None and rf['zones']['springfield_area'] >= 35:
+        try:
+            cape = read_qlcs_cape(root, fields)
+        except Exception as exc:
+            print(f'WARNING HRRR {cycle:%HZ} f{lead:02d} native QLCS CAPE unavailable: {exc}', flush=True)
+        else:
+            if cape is not None:
+                row['qlcs_native'] = {'cycle': cycle.isoformat(), 'cape': cape, 'zones': rf['zones']}
+    return row
 
 def atomic_json(path,obj):
     path=Path(path)

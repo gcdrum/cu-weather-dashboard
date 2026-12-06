@@ -435,7 +435,17 @@
     ],
     "cycle": "2026-12-05T21:00:00+00:00",
     "lead": 11,
-    "source_cycle": "2026-12-05T21:00:00+00:00"
+    "source_cycle": "2026-12-05T21:00:00+00:00",
+    "qlcs_native": {
+      "cycle": "2026-12-05T23:00:00+00:00",
+      "cape": 670,
+      "zones": {
+        "upstream_west": 66.1,
+        "approach_west": 58.2,
+        "springfield_area": 57.2,
+        "downstream_east": 56.2
+      }
+    }
   },
   {
     "model": "gfs",
@@ -485,7 +495,17 @@
     ],
     "cycle": "2026-12-05T21:00:00+00:00",
     "lead": 12,
-    "source_cycle": "2026-12-05T21:00:00+00:00"
+    "source_cycle": "2026-12-05T21:00:00+00:00",
+    "qlcs_native": {
+      "cycle": "2026-12-05T23:00:00+00:00",
+      "cape": 70,
+      "zones": {
+        "upstream_west": 47.0,
+        "approach_west": 57.8,
+        "springfield_area": 57.8,
+        "downstream_east": 59.6
+      }
+    }
   },
   {
     "model": "hrrr",

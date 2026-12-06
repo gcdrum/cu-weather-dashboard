@@ -31,3 +31,5 @@ Use small commits and read the latest files directly from GitHub. Update this fi
 
 ## 2026-12-05 QLCS timing
 TST (tst.html) and PRD (index.html) use the earliest valid time from the qualifying sounding and corroborated reflectivity screens for QLCS lead time and compare 0–6 km sounding shear against 30 knots after converting the threshold to m/s. Run node scripts/test_qlcs_timing.cjs to check both dashboards with synthetic forecasts.
+
+The QLCS screen also accepts native HRRR elevated CAPE paired with persistent reflectivity from the same cycle and HRRR shear at the same valid hour. The 23Z Dec 5 HRRR run provides 670 J/kg elevated CAPE at 2 AM CST in central Springfield, while its surface CAPE is 0 J/kg.

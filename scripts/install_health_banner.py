@@ -515,7 +515,15 @@ if 'cuMultiModelStormCorroborationV1' not in html:
    const shearSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&qlcsEnvironment(x.r));
    const lightning=rows.find(x=>capeSupport(x.ms)&&x.local>=35&&[x.west,x.upstream].some(v=>Number.isFinite(v)&&v>=35));
    const qlcs=rows.find(x=>shearSupport(x.ms)&&x.local>=35&&x.west>=35&&x.upstream>=35&&rows.some(y=>y!==x&&y.model===x.model&&y.ms>x.ms&&y.ms<=x.ms+2*3600000&&y.local>=35&&y.west>=35));
-   return {lightning,qlcs,available:rows.length>0,models:[...new Set(rows.map(x=>x.model))]};
+   const hrrrProfiles=future(prof.hrrr||[]);
+   const native=records.filter(r=>r.model==='hrrr'&&r.qlcs_native?.cycle)
+     .map(r=>({...r.qlcs_native,ms:cuParseForecastTime(r.time)})).sort((a,b)=>a.ms-b.ms);
+   const nativeQLCS=native.find(x=>Number.isFinite(x.cape)&&x.cape>=500
+     &&x.zones?.springfield_area>=35&&x.zones?.approach_west>=35&&x.zones?.upstream_west>=35
+     &&hrrrProfiles.some(p=>p.ms===x.ms&&shear(p.r)>=30*1852/3600)
+     &&native.some(y=>y.cycle===x.cycle&&y.ms>x.ms&&y.ms<=x.ms+2*3600000
+       &&y.zones?.springfield_area>=35&&y.zones?.approach_west>=35));
+   return {lightning,qlcs,nativeQLCS,available:rows.length>0,models:[...new Set(rows.map(x=>x.model))]};
  })();
  """
     html=html.replace(" const qlcs=first(pr,r=>cape(r)>=500 && shear(r)>=30);", ' const qlcs=first(pr,qlcsEnvironment);', 1)
@@ -523,7 +531,7 @@ if 'cuMultiModelStormCorroborationV1' not in html:
     old=" set('Lightning',lightningHit,"
     html=html.replace(old," if(!lightningHit&&cuMultiModelStormCorroborationV1.lightning){const x=cuMultiModelStormCorroborationV1.lightning;lightningHit={ms:x.ms};lightningWhy=x.model.toUpperCase()+' numerical local and upstream reflectivity ≥35 dBZ with CAPE ≥500 J/kg (storm potential; not observed lightning)';}\n"+old,1)
     oldql=" set('QLCS',qlcs,'Organization-support screen: Possible when CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. Reflectivity line structure is not diagnosed here, so this is environmental support rather than QLCS identification.');"
-    newql=" const modelLine=cuMultiModelStormCorroborationV1.qlcs;\n const qlcsHit=modelLine&&(!qlcs||modelLine.ms<qlcs.ms)?modelLine:qlcs;\n set('QLCS',qlcsHit,'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(modelLine?'Forecast supports possible organized convection ('+modelLine.model.toUpperCase()+'); QLCS not confirmed.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.'));"
+    newql=" const modelLine=cuMultiModelStormCorroborationV1.qlcs;\n const nativeLine=cuMultiModelStormCorroborationV1.nativeQLCS;\n const qlcsHit=[nativeLine,modelLine,qlcs].filter(Boolean).sort((a,b)=>a.ms-b.ms)[0];\n const nativeDetail=qlcsHit&&qlcsHit===nativeLine\n   ? 'Native HRRR elevated CAPE '+nativeLine.cape+' J/kg (cycle '+nativeLine.cycle+'), same-hour HRRR shear, and persistent multi-zone HRRR reflectivity. Possible organized convection, not confirmed QLCS.'\n   : null;\n set('QLCS',qlcsHit,'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(nativeDetail||(modelLine?'Forecast supports possible organized convection ('+modelLine.model.toUpperCase()+'); QLCS not confirmed.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.')));"
     if oldql not in html:raise SystemExit('QLCS screening anchor missing')
     html=html.replace(oldql,newql,1)
 
