@@ -196,6 +196,23 @@ def process_reflectivity(cycle, lead):
                 row['qlcs_native'] = {'cycle': cycle.isoformat(), 'cape': cape, 'zones': rf['zones']}
     return row
 
+def recent_qlcs_runs(previous, current, cycle):
+    """Keep paired CAPE and reflectivity from the preceding three hours of runs."""
+    earliest = cycle - timedelta(hours=3)
+    runs = {}
+    for row in (previous, current):
+        for evidence in [*row.get('qlcs_recent', []), row.get('qlcs_native')]:
+            if not isinstance(evidence, dict):
+                continue
+            try:
+                initialized = datetime.fromisoformat(evidence['cycle'])
+                if earliest <= initialized < cycle:
+                    runs[initialized] = evidence
+            except (KeyError, TypeError, ValueError):
+                continue
+    return [runs[t] for t in sorted(runs, reverse=True)]
+
+
 def atomic_json(path,obj):
     path=Path(path)
     tmp=path.with_suffix(path.suffix+'.tmp')
@@ -285,7 +302,14 @@ def main():
             merged[row['time']]=dict(row,source_cycle=row.get('source_cycle',row.get('cycle','')))
     for row in records:
         if isinstance(row,dict) and row.get('time'):
-            merged[row['time']]=dict(row,source_cycle=chosen.isoformat())
+            stamp = row['time']
+            row = dict(row, source_cycle=chosen.isoformat())
+            recent = recent_qlcs_runs(merged.get(stamp, {}), row, chosen)
+            if recent:
+                row['qlcs_recent'] = recent
+            else:
+                row.pop('qlcs_recent', None)
+            merged[stamp] = row
     cutoff=(now-timedelta(hours=1)).isoformat()
     retained=[merged[k] for k in sorted(merged) if k>=cutoff]
     combined=sorted(others+retained,key=lambda r:(r['time'],r['model']))

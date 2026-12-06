@@ -516,8 +516,10 @@ if 'cuMultiModelStormCorroborationV1' not in html:
    const lightning=rows.find(x=>capeSupport(x.ms)&&x.local>=35&&[x.west,x.upstream].some(v=>Number.isFinite(v)&&v>=35));
    const qlcs=rows.find(x=>shearSupport(x.ms)&&x.local>=35&&x.west>=35&&x.upstream>=35&&rows.some(y=>y!==x&&y.model===x.model&&y.ms>x.ms&&y.ms<=x.ms+2*3600000&&y.local>=35&&y.west>=35));
    const hrrrProfiles=future(prof.hrrr||[]);
-   const native=records.filter(r=>r.model==='hrrr'&&r.qlcs_native?.cycle)
-     .map(r=>({...r.qlcs_native,ms:cuParseForecastTime(r.time)})).sort((a,b)=>a.ms-b.ms);
+   const native=records.filter(r=>r.model==='hrrr').flatMap(r=>
+     [r.qlcs_native,...(Array.isArray(r.qlcs_recent)?r.qlcs_recent:[])]
+       .filter(entry=>entry?.cycle).map(entry=>({...entry,ms:cuParseForecastTime(r.time)})))
+     .sort((a,b)=>a.ms-b.ms||Date.parse(b.cycle)-Date.parse(a.cycle));
    const nativeQLCS=native.find(x=>Number.isFinite(x.cape)&&x.cape>=500
      &&x.zones?.springfield_area>=35&&x.zones?.approach_west>=35&&x.zones?.upstream_west>=35
      &&hrrrProfiles.some(p=>p.ms===x.ms&&shear(p.r)>=30*1852/3600)

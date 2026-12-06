@@ -19,6 +19,9 @@ const cases = [
   // 08Z is 2 AM Springfield time. The 09Z sounding corroborates the 08Z
   // line within the existing tolerance.
   ['native elevated CAPE beats later surface CAPE', [sounding(8, 0, 29.82), sounding(16)], native23z, 8],
+  ['recent 23Z cycle qualifies when 00Z does not', [sounding(8, 0, 29.82), sounding(16)],
+    native23z.map(row=>({...row, qlcs_recent:[row.qlcs_native],
+      qlcs_native:{...row.qlcs_native, cycle:'2026-12-06T00:00:00Z', cape:360}})), 8],
   ['native CAPE requires same-hour shear', [sounding(9, 0, 29.82), sounding(16)], native23z, 16],
   ['native line requires persistence in the same cycle', [sounding(8, 0, 29.82), sounding(16)],
     [native23z[0], {...native23z[1], qlcs_native: {...native23z[1].qlcs_native, cycle: '2026-12-06T00:00:00Z'}}], 16],
