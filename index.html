@@ -998,7 +998,8 @@ function cuScreenHazards(){
  set('Large hail',hail,'Environmental screen: Possible when CAPE ≥1000 J/kg and 0–6 km shear ≥25 kt. Freezing-level/updraft diagnostics are not fully represented.');
  const qlcs=first(pr,r=>cape(r)>=500 && shear(r)>=30);
  const modelLine=cuMultiModelStormCorroborationV1.qlcs;
- set('QLCS',qlcs||(modelLine?{ms:modelLine.ms}:null),'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(modelLine?'Corroborating '+modelLine.model.toUpperCase()+' local/west/upstream ≥35 dBZ over adjacent forecast hours; possible organized convection, not confirmed QLCS.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.'));
+ const qlcsHit=modelLine&&(!qlcs||modelLine.ms<qlcs.ms)?modelLine:qlcs;
+ set('QLCS',qlcsHit,'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(modelLine?'Corroborating '+modelLine.model.toUpperCase()+' local/west/upstream ≥35 dBZ over adjacent forecast hours; possible organized convection, not confirmed QLCS.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.'));
  const der=first(pr,r=>cape(r)>=1000 && shear(r)>=35);
  set('Derecho',der,'Organization-support screen only: Possible when CAPE ≥1000 J/kg and 0–6 km shear ≥35 kt. A derecho requires an observed/forecast long-track damaging-wind swath; this panel cannot diagnose that from ingredients alone.');
 }
