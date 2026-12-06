@@ -1,7 +1,7 @@
 {
   "model": "rrfs",
   "cycle": "2026-12-05T21:00:00+00:00",
-  "updated": "2026-12-06T01:00:34.366928+00:00",
+  "updated": "2026-12-06T01:13:14.635749+00:00",
   "coverage_policy": "per-valid-hour replacement; no synthetic zero",
   "points": [
     {
@@ -66,27 +66,6 @@
     }
   ],
   "hours": [
-    {
-      "model": "rrfs",
-      "time": "2026-12-06T00:00",
-      "dbz": 45.34,
-      "site_dbz": [
-        32.01,
-        25.37,
-        17.31,
-        42.69,
-        32.49,
-        15.99,
-        45.34,
-        23.33,
-        6.99,
-        32.38,
-        4.84,
-        -10.44
-      ],
-      "source_cycle": "2026-12-05T21:00:00+00:00",
-      "source": "RRFS REFC 3km, CU 12-point maximum"
-    },
     {
       "model": "rrfs",
       "time": "2026-12-06T01:00",
