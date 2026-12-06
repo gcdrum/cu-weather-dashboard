@@ -1,7 +1,7 @@
 {
   "model": "rrfs",
   "cycle": "2026-12-05T21:00:00+00:00",
-  "updated": "2026-12-05T22:36:56.024121+00:00",
+  "updated": "2026-12-06T00:04:13.813005+00:00",
   "coverage_policy": "per-valid-hour replacement; no synthetic zero",
   "points": [
     {
@@ -66,48 +66,6 @@
     }
   ],
   "hours": [
-    {
-      "model": "rrfs",
-      "time": "2026-12-05T22:00",
-      "dbz": 49.44,
-      "site_dbz": [
-        36.61,
-        49.44,
-        43.04,
-        34.33,
-        38.9,
-        7.28,
-        26.51,
-        15.46,
-        23.56,
-        20.71,
-        25.78,
-        20.5
-      ],
-      "source_cycle": "2026-12-05T21:00:00+00:00",
-      "source": "RRFS REFC 3km, CU 12-point maximum"
-    },
-    {
-      "model": "rrfs",
-      "time": "2026-12-05T23:00",
-      "dbz": 24.8,
-      "site_dbz": [
-        3.04,
-        2.39,
-        1.34,
-        3.28,
-        2.4,
-        4.01,
-        2.51,
-        4.82,
-        6.81,
-        1.89,
-        24.8,
-        23.2
-      ],
-      "source_cycle": "2026-12-05T21:00:00+00:00",
-      "source": "RRFS REFC 3km, CU 12-point maximum"
-    },
     {
       "model": "rrfs",
       "time": "2026-12-06T00:00",
@@ -252,7 +210,7 @@
         30.9,
         31.02
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -294,7 +252,7 @@
         29.64,
         19.01
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -315,7 +273,7 @@
         42.79,
         41.7
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -336,7 +294,7 @@
         32.36,
         35.75
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -357,7 +315,7 @@
         17.02,
         20.2
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -378,7 +336,7 @@
         -18.22,
         -19.33
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -399,7 +357,7 @@
         3.81,
         5.48
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -420,7 +378,7 @@
         1.05,
         3.15
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -441,7 +399,7 @@
         -19.55,
         -0.92
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -462,7 +420,7 @@
         -7.82,
         -2.89
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -483,7 +441,7 @@
         -20.0,
         -18.67
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -504,7 +462,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -525,7 +483,7 @@
         1.22,
         5.65
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -546,7 +504,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -567,7 +525,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -588,7 +546,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -609,7 +567,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -630,7 +588,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -651,7 +609,7 @@
         31.66,
         16.86
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -672,7 +630,7 @@
         -15.31,
         11.3
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -693,7 +651,7 @@
         22.22,
         5.09
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -714,7 +672,7 @@
         24.06,
         18.48
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -735,7 +693,7 @@
         -3.33,
         9.09
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -756,7 +714,7 @@
         -10.66,
         -9.35
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -777,7 +735,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -798,7 +756,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -819,7 +777,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -840,7 +798,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -861,7 +819,7 @@
         -10.9,
         -10.39
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -882,7 +840,7 @@
         -9.2,
         -11.24
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -903,7 +861,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -924,7 +882,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -945,7 +903,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -966,7 +924,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -987,7 +945,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1008,7 +966,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1029,7 +987,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1050,7 +1008,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1071,7 +1029,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1092,7 +1050,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1113,7 +1071,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1134,7 +1092,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1155,7 +1113,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1176,7 +1134,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1197,7 +1155,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1218,7 +1176,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1239,7 +1197,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     },
     {
@@ -1260,7 +1218,7 @@
         -20.0,
         -20.0
       ],
-      "source_cycle": "2026-12-05T18:00:00+00:00",
+      "source_cycle": "2026-12-05T21:00:00+00:00",
       "source": "RRFS REFC 3km, CU 12-point maximum"
     }
   ]
