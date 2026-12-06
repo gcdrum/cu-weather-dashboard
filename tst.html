@@ -961,6 +961,8 @@ function cuScreenHazards(){
      break;
    }
  }
+ // Sounding shear is in m/s. Convert the 30 kt QLCS threshold before comparing.
+ const qlcsEnvironment=r=>cape(r)>=500&&shear(r)>=30*1852/3600;
  const cuMultiModelStormCorroborationV1=(()=>{
    const now=Date.now()-15*60000;
    const records=(window.cuNumericalReflectivityV102||[]).filter(r=>['rrfs','gfs','hrrr','nam'].includes(r.model)&&Number.isFinite(Date.parse(r.time))&&Date.parse(r.time)>=now);
@@ -974,7 +976,7 @@ function cuScreenHazards(){
    }
    const rows=[...groups.values()].sort((a,b)=>a.ms-b.ms);
    const capeSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&cape(x.r)>=500);
-   const shearSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&cape(x.r)>=500&&shear(x.r)>=30);
+   const shearSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&qlcsEnvironment(x.r));
    const lightning=rows.find(x=>capeSupport(x.ms)&&x.local>=35&&[x.west,x.upstream].some(v=>Number.isFinite(v)&&v>=35));
    const qlcs=rows.find(x=>shearSupport(x.ms)&&x.local>=35&&x.west>=35&&x.upstream>=35&&rows.some(y=>y!==x&&y.model===x.model&&y.ms>x.ms&&y.ms<=x.ms+2*3600000&&y.local>=35&&y.west>=35));
    return {lightning,qlcs,available:rows.length>0,models:[...new Set(rows.map(x=>x.model))]};
@@ -996,7 +998,7 @@ function cuScreenHazards(){
  set('Violent tornado',violent,'Very broad environment screen only: CAPE ≥2000 J/kg and 0–6 km shear ≥45 kt. This cannot predict violent tornado occurrence and should defer to SPC/NWS guidance.');
  const hail=first(pr,r=>cape(r)>=1000 && shear(r)>=25);
  set('Large hail',hail,'Environmental screen: Possible when CAPE ≥1000 J/kg and 0–6 km shear ≥25 kt. Freezing-level/updraft diagnostics are not fully represented.');
- const qlcs=first(pr,r=>cape(r)>=500 && shear(r)>=30);
+ const qlcs=first(pr,qlcsEnvironment);
  const modelLine=cuMultiModelStormCorroborationV1.qlcs;
  const qlcsHit=modelLine&&(!qlcs||modelLine.ms<qlcs.ms)?modelLine:qlcs;
  set('QLCS',qlcsHit,'Organization-support screen: CAPE ≥500 J/kg and 0–6 km shear ≥30 kt. '+(modelLine?'Corroborating '+modelLine.model.toUpperCase()+' local/west/upstream ≥35 dBZ over adjacent forecast hours; possible organized convection, not confirmed QLCS.':'No corroborated multi-zone persistent line detected. Environmental support alone is not proof of QLCS.'));

@@ -15,14 +15,15 @@ const cases = [
   // 08Z is 2 AM Springfield time. The 09Z sounding corroborates the 08Z
   // line within the existing tolerance.
   ['earlier HRRR line', [sounding(9), sounding(16)], lineAt8, 8],
-  ['2 AM qualifying sounding', [sounding(16), sounding(8)], [], 8],
+  ['2 AM qualifying sounding beats 16 hr hit', [sounding(16), sounding(8, 500, 16)], lineAt8, 8],
+  ['2 AM sounding at exactly 30 knots', [sounding(8, 500, 30 * 1852 / 3600)], [], 8],
   ['soundings only', [sounding(16)], [], 16],
   ['earlier sounding', [sounding(7)], lineAt8, 7],
   ['later line', [sounding(7), sounding(9)], lineAt8, 7],
   ['tied valid times', [sounding(8)], lineAt8, 8],
   ['line without nearby support', [sounding(16)], lineAt8, 16],
   ['line without persistence', [sounding(9)], [reflectivity(8)], 9],
-  ['below sounding thresholds', [sounding(8, 499), sounding(9, 500, 29)], lineAt8, null],
+  ['below sounding thresholds', [sounding(8, 499), sounding(9, 500, 15)], lineAt8, null],
 ];
 
 for (const file of process.argv.length > 2 ? process.argv.slice(2) : ['tst.html', 'index.html']) {

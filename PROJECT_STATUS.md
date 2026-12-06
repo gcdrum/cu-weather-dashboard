@@ -30,4 +30,4 @@ Repository: gcdrum/cu-weather-dashboard. Read current repository files before mo
 Use small commits and read the latest files directly from GitHub. Update this file after meaningful changes. Do not claim successful execution until runs/data confirm it.
 
 ## 2026-12-05 QLCS timing
-TST (tst.html) and PRD (index.html) use the earliest valid time from the qualifying sounding and corroborated reflectivity screens for QLCS lead time. Run node scripts/test_qlcs_timing.cjs to check both dashboards with synthetic forecasts.
+TST (tst.html) and PRD (index.html) use the earliest valid time from the qualifying sounding and corroborated reflectivity screens for QLCS lead time and compare 0–6 km sounding shear against 30 knots after converting the threshold to m/s. Run node scripts/test_qlcs_timing.cjs to check both dashboards with synthetic forecasts.

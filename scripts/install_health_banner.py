@@ -498,7 +498,8 @@ light_anchor=" set('Lightning',lightningHit,"
 if light_anchor not in html:
     raise SystemExit('Lightning screening anchor missing')
 if 'cuMultiModelStormCorroborationV1' not in html:
-    js=r""" const cuMultiModelStormCorroborationV1=(()=>{
+    js=r""" const qlcsEnvironment=r=>cape(r)>=500&&shear(r)>=30*1852/3600;
+ const cuMultiModelStormCorroborationV1=(()=>{
    const now=Date.now()-15*60000;
    const records=(window.cuNumericalReflectivityV102||[]).filter(r=>['rrfs','gfs','hrrr','nam'].includes(r.model)&&Number.isFinite(Date.parse(String(r.time).match(/(?:Z|[+-]\\d{2}:\\d{2})$/i)?r.time:String(r.time)+'Z'))&&Date.parse(String(r.time).match(/(?:Z|[+-]\\d{2}:\\d{2})$/i)?r.time:String(r.time)+'Z')>=now);
    const groups=new Map();
@@ -511,12 +512,13 @@ if 'cuMultiModelStormCorroborationV1' not in html:
    }
    const rows=[...groups.values()].sort((a,b)=>a.ms-b.ms);
    const capeSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&cape(x.r)>=500);
-   const shearSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&cape(x.r)>=500&&shear(x.r)>=30);
+   const shearSupport=ms=>profFuture.some(x=>Math.abs(x.ms-ms)<=90*60000&&qlcsEnvironment(x.r));
    const lightning=rows.find(x=>capeSupport(x.ms)&&x.local>=35&&[x.west,x.upstream].some(v=>Number.isFinite(v)&&v>=35));
    const qlcs=rows.find(x=>shearSupport(x.ms)&&x.local>=35&&x.west>=35&&x.upstream>=35&&rows.some(y=>y!==x&&y.model===x.model&&y.ms>x.ms&&y.ms<=x.ms+2*3600000&&y.local>=35&&y.west>=35));
    return {lightning,qlcs,available:rows.length>0,models:[...new Set(rows.map(x=>x.model))]};
  })();
  """
+    html=html.replace(" const qlcs=first(pr,r=>cape(r)>=500 && shear(r)>=30);", ' const qlcs=first(pr,qlcsEnvironment);', 1)
     html=html.replace(light_anchor,js+light_anchor,1)
     old=" set('Lightning',lightningHit,"
     html=html.replace(old," if(!lightningHit&&cuMultiModelStormCorroborationV1.lightning){const x=cuMultiModelStormCorroborationV1.lightning;lightningHit={ms:x.ms};lightningWhy=x.model.toUpperCase()+' numerical local and upstream reflectivity ≥35 dBZ with CAPE ≥500 J/kg (storm potential; not observed lightning)';}\n"+old,1)
