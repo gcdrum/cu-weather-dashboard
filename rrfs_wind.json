@@ -1,7 +1,7 @@
 {
   "model": "rrfs",
   "cycle": "2026-12-13T15:00:00+00:00",
-  "updated": "2026-12-13T17:06:41.521167+00:00",
+  "updated": "2026-12-13T17:37:16.887285+00:00",
   "source": "NOAA operational RRFS 3km 2dfld GRIB2",
   "points": [
     {
@@ -910,7 +910,7 @@
         21.55,
         18.76
       ],
-      "source_cycle": "2026-12-13T00:00:00+00:00"
+      "source_cycle": "2026-12-13T15:00:00+00:00"
     },
     {
       "time": "2026-12-14T11:00",
@@ -957,7 +957,7 @@
         25.97,
         28.99
       ],
-      "source_cycle": "2026-12-13T00:00:00+00:00"
+      "source_cycle": "2026-12-13T15:00:00+00:00"
     },
     {
       "time": "2026-12-14T12:00",
@@ -1004,7 +1004,7 @@
         15.08,
         20.35
       ],
-      "source_cycle": "2026-12-13T00:00:00+00:00"
+      "source_cycle": "2026-12-13T15:00:00+00:00"
     }
   ],
   "coverage_policy": "latest available value per valid hour; source_cycle per hour"
