@@ -7562,11 +7562,11 @@ window.cuLightningDensityForecasts=[];
  const now=Date.now(),future=rows.filter(h=>h.time>=now-15*60000&&h.time<=now+48*3600000);
  const hits=future.filter(h=>h.value>0).sort((a,b)=>a.time-b.time);
  const first=hits[0],verified=hits.filter(h=>h.verified);
- const level=first?(verified.length?window.cuHRRRLightningLevel(Math.max(...verified.map(h=>h.value))).level:'possible'):'waiting';
- const label=first?level.toUpperCase()+' · '+fmt(first.time):loaded?'NO POSITIVE SIGNAL':'WAITING FOR DATA';
- const detail=first?'Native model lightning forecast, first positive valid time '+fmt(first.time)+' CT. '+['hrrr','rrfs'].map(m=>{const h=hits.find(x=>x.model===m);return m.toUpperCase()+': '+(h?fmt(h.time)+' CT; raw '+h.value:'no positive signal');}).join(' | ')+'. Unverified native indices are not flash density.':'No positive native lightning signal in available next-48-hour data; missing hours are not zero.';
+ const level=first?(verified.length?window.cuHRRRLightningLevel(Math.max(...verified.map(h=>h.value))).level:'possible'):future.length?'none':'waiting';
+ const label=first?level.toUpperCase()+' · '+fmt(first.time):future.length?'BELOW THRESHOLD':loaded?'UNVERIFIED':'WAITING FOR DATA';
+ const detail=first?'Native model lightning forecast, first positive valid time '+fmt(first.time)+' CT. '+['hrrr','rrfs'].map(m=>{const h=hits.find(x=>x.model===m);return m.toUpperCase()+': '+(h?fmt(h.time)+' CT; raw '+h.value:'no positive signal');}).join(' | ')+'. Unverified native indices are not flash density.':future.length?'No positive lightning signal in the available model forecast hours. Coverage can be incomplete.':'No usable native lightning guidance in the next 48 hours.';
  const status=row.querySelector('.threat-time'),dot=row.querySelector('.threat-dot'),tip=row.querySelector('.threat-tooltip');
- if(status){status.textContent=label;status.dataset.status=level;status.dataset.phase=first?'upcoming':'unknown';status.title=detail;}
+ if(status){status.textContent=label;status.dataset.status=level;status.dataset.phase=first?'upcoming':level==='none'?'clear':'unknown';status.title=detail;}
  if(dot)dot.dataset.status=level;if(tip)tip.textContent=detail;
  }
  const original=window.cuUpdateThreats;

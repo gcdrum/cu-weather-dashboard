@@ -1995,16 +1995,18 @@ lightning_final=r"""
   const positive=verified.filter(h=>h.value>=0.1);
   const signals=provisional.filter(h=>h.value>0);
   const peak=positive.reduce((a,b)=>!a||b.value>a.value?b:a,null);
-  const level=peak?window.cuHRRRLightningLevel(peak.value).level:signals.length?'possible':verified.length?'none':'waiting';
+  const level=peak?window.cuHRRRLightningLevel(peak.value).level:signals.length?'possible':verified.length||provisional.length?'none':'waiting';
   const onset=Math.min(...positive.map(h=>utc(h.time)),...signals.map(h=>utc(h.time)));
   const label=level==='none'?'BELOW THRESHOLD':level==='waiting'?'UNVERIFIED':level.toUpperCase();
   const hours=Math.max(0,Math.ceil((onset-now)/3600000));
-  const detail=peak?'Verified model lightning density: '+peak.value+' flashes/km²/5 min':signals.length?'Native model lightning guidance; uncalibrated, Possible screening only':verified.length?'Verified forecast below threshold':'No verified lightning density available';
+  const detail=peak?'Verified model lightning density: '+peak.value+' flashes/km²/5 min':signals.length?'Native model lightning guidance; uncalibrated, Possible screening only':verified.length?'Verified forecast below threshold':provisional.length?'No positive lightning signal in the available native HRRR/RRFS forecast hours. Coverage can be incomplete.':'No usable native lightning guidance for upcoming hours.';
   const color={none:'#22c55e',waiting:'#4db8ff',possible:'#eab308',elevated:'#ff9b43',likely:'#ef4444',extreme:'#a855f7'}[level];
   const display=label+(Number.isFinite(onset)?' · '+hours+' hr':'');
   if(status.textContent!==display)status.textContent=display;
-  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?'upcoming':'unknown';status.style.color=color;status.title=detail;
+  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?'upcoming':level==='none'?'clear':'unknown';status.style.color=color;status.title=detail;
   if(dot){dot.dataset.status=level;dot.style.backgroundColor=color;dot.title=detail;}
+  const tooltip=row.querySelector('.threat-tooltip');
+  if(tooltip&&tooltip.textContent!==detail)tooltip.textContent=detail;
  }
  document.addEventListener('cu-lightning-data-ready',refresh);
  window.addEventListener('load',refresh);

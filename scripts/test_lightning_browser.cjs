@@ -20,7 +20,7 @@ const path=require('path');
  const url='http://127.0.0.1:'+server.address().port+'/';
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
-   for(const [value,expected,provisional] of [[0,'none',false],[0.2,'possible',false],[2,'elevated',false],[4,'likely',false],[8,'extreme',false],[2.06,'possible',true]]){
+   for(const [value,expected,provisional] of [[0,'none',false],[0,'none',true],[0.2,'possible',false],[2,'elevated',false],[4,'likely',false],[8,'extreme',false],[2.06,'possible',true]]){
      const page=await browser.newPage();
      const errors=[];
      page.on('pageerror',e=>errors.push(e.stack||e.message));
