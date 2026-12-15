@@ -407,7 +407,7 @@ const threats=[
 ['Large hail','CAPE, freezing level, shear, updraft intensity','Compare hail environment with severe-weather guidance.'],
 ['Freezing rain','2 m temperature (°F), surface wet-bulb, vertical temperature profile, QPF','Confirm warm nose aloft and subfreezing surface; estimate accretion with precipitation rate, temperature and wind.'],
 ['Ice accretion','Freezing-rain liquid equivalent (in), temperature (°F), wind (mph)','Use a calibrated ice-accretion model, not a fixed liquid-to-ice ratio.'],
-['Wet snow','Snowfall liquid equivalent, snow-liquid ratio, temperature, wind','Assess heavy adherent snow and line loading, especially near 32 °F.'],
+['Wet snow','Modeled snowfall and sampled surface air temperatures','Screen for possible wet snow when the sampled temperature range overlaps 30–35°F. See Wet-snow feeder impact for the Springfield HRRR sounding, NOAA Snow Load outlook and local feeder scenarios.'],
 ['Heavy snow','Snow rate, total accumulation, wind and duration','Estimate loading and accessibility impacts.'],
 ['Flooding','QPF (in), rainfall rate, soil saturation, flood guidance','Assess access to substations, poles and restoration routes.'],
 ['Extreme heat','Temperature (°F), duration, peak demand','Screen equipment thermal loading and demand stress.'],
@@ -1001,7 +1001,7 @@ function cuScreenHazards(){
  set('Extreme cold',first(rows,r=>r.tempMin<=10),'Automated temperature screen. Possible at modeled 2 m temperature ≤10°F.');
  // V46: Flooding is owned exclusively by cuV46UpdateFlooding(). Do not render it from this legacy screen.
  set('Heavy snow',first(rows,r=>r.snowMax>=1.0),'Automated snowfall screen. Possible at modeled hourly snowfall ≥1.0 in at any sampled point.');
- set('Wet snow',first(rows,r=>r.snowMax>0 && r.tempMax>=30 && r.tempMin<=35),'Automated wet-snow screen. Possible when modeled snowfall occurs with sampled temperatures overlapping 30–35°F.');
+ set('Wet snow',first(rows,r=>r.snowMax>0 && r.tempMax>=30 && r.tempMin<=35),'Possible when the model shows snowfall and the sampled surface temperature range overlaps 30–35°F. This screen cannot determine snow wetness. See Wet-snow feeder impact for the HRRR wet-bulb sounding, NOAA Snow Load outlook and local feeder scenarios.');
  set('Freezing rain',first(rows,r=>r.precipMax>0.01 && r.tempMin<=32 && r.snowMax<0.05),'Automated preliminary freezing-precipitation screen using surface temperature + precipitation + low snowfall. Warm-nose verification is not available in this surface screen.');
  set('Ice accretion',first(rows,r=>r.precipMax>=0.05 && r.tempMin<=31 && r.snowMax<0.05),'Automated preliminary ice-accretion environment screen. Possible when liquid precipitation overlaps ≤31°F; this is not an accretion amount forecast.');
  // Straight-line wind and Microburst/downburst are controlled by the V41 centralized
