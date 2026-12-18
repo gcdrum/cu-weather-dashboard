@@ -1,21 +1,21 @@
 {
-  "cycle": "2026-12-18T13:00:00+00:00",
-  "updated": "2026-12-18T13:50:31.064241+00:00",
+  "cycle": "2026-12-18T18:00:00+00:00",
+  "updated": "2026-12-18T18:52:42.816598+00:00",
   "records": [
     {
       "model": "hrrr",
-      "time": "2026-12-18T13:00:00+00:00",
-      "dbz": 10.6,
+      "time": "2026-12-18T18:00:00+00:00",
+      "dbz": 24.1,
       "zone": "regional",
       "zones": {
-        "upstream_west": 10.6,
-        "approach_west": 6.9,
-        "springfield_area": 0.0,
-        "downstream_east": 6.9
+        "upstream_west": 24.1,
+        "approach_west": 12.9,
+        "springfield_area": 9.9,
+        "downstream_east": 12.9
       },
       "peak": {
-        "lat": 36.613,
-        "lon": -95.221
+        "lat": 36.901,
+        "lon": -94.808
       },
       "site_dbz": [
         -10.0,
@@ -31,7 +31,7 @@
         -10.0,
         -10.0
       ],
-      "cycle": "2026-12-18T13:00:00+00:00",
+      "cycle": "2026-12-18T18:00:00+00:00",
       "lead": 0
     }
   ]
