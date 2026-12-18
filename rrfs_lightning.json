@@ -1,65 +1,17 @@
 {
   "model": "rrfs",
-  "cycle": "2026-12-17T21:00:00+00:00",
+  "cycle": "2026-12-18T03:00:00+00:00",
   "status": "retained_previous_cycle",
   "units": "flashes/km\u00b2/5 min",
   "units_verified": false,
   "hours": [
-    {
-      "time": "2026-12-18T00:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
-    },
-    {
-      "time": "2026-12-18T01:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
-    },
-    {
-      "time": "2026-12-18T02:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
-    },
-    {
-      "time": "2026-12-18T03:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
-    },
-    {
-      "time": "2026-12-18T04:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
-    },
-    {
-      "time": "2026-12-18T05:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
-    },
     {
       "time": "2026-12-18T06:00:00+00:00",
       "value": 0.0,
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T07:00:00+00:00",
@@ -67,7 +19,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T08:00:00+00:00",
@@ -75,7 +27,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T09:00:00+00:00",
@@ -83,7 +35,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T10:00:00+00:00",
@@ -91,7 +43,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T11:00:00+00:00",
@@ -99,7 +51,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T12:00:00+00:00",
@@ -107,7 +59,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T13:00:00+00:00",
@@ -115,7 +67,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T14:00:00+00:00",
@@ -123,7 +75,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T15:00:00+00:00",
@@ -131,7 +83,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T21:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T16:00:00+00:00",
@@ -139,7 +91,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T18:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T17:00:00+00:00",
@@ -147,7 +99,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T18:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T18:00:00+00:00",
@@ -155,7 +107,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T18:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T19:00:00+00:00",
@@ -163,7 +115,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T18:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T20:00:00+00:00",
@@ -171,7 +123,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T18:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T21:00:00+00:00",
@@ -179,7 +131,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-17T18:00:00+00:00"
+      "source_cycle": "2026-12-18T03:00:00+00:00"
     },
     {
       "time": "2026-12-18T22:00:00+00:00",
@@ -450,152 +402,152 @@
   "index_matches": [
     {
       "lead": 1,
-      "line": "28:23197661:d=2026121721:LTNGSD:1 m above ground:0-1 hour max fcst:"
+      "line": "28:22932924:d=2026121803:LTNGSD:1 m above ground:0-1 hour max fcst:"
     },
     {
       "lead": 1,
-      "line": "29:23198384:d=2026121721:LTNGSD:2 m above ground:0-1 hour max fcst:"
+      "line": "29:22933617:d=2026121803:LTNGSD:2 m above ground:0-1 hour max fcst:"
     },
     {
       "lead": 2,
-      "line": "28:22989211:d=2026121721:LTNGSD:1 m above ground:1-2 hour max fcst:"
+      "line": "28:23095407:d=2026121803:LTNGSD:1 m above ground:1-2 hour max fcst:"
     },
     {
       "lead": 2,
-      "line": "29:22989861:d=2026121721:LTNGSD:2 m above ground:1-2 hour max fcst:"
+      "line": "29:23096069:d=2026121803:LTNGSD:2 m above ground:1-2 hour max fcst:"
     },
     {
       "lead": 3,
-      "line": "28:23268210:d=2026121721:LTNGSD:1 m above ground:2-3 hour max fcst:"
+      "line": "28:23413183:d=2026121803:LTNGSD:1 m above ground:2-3 hour max fcst:"
     },
     {
       "lead": 3,
-      "line": "29:23268774:d=2026121721:LTNGSD:2 m above ground:2-3 hour max fcst:"
+      "line": "29:23413791:d=2026121803:LTNGSD:2 m above ground:2-3 hour max fcst:"
     },
     {
       "lead": 4,
-      "line": "28:23893645:d=2026121721:LTNGSD:1 m above ground:3-4 hour max fcst:"
+      "line": "28:23315780:d=2026121803:LTNGSD:1 m above ground:3-4 hour max fcst:"
     },
     {
       "lead": 4,
-      "line": "29:23894126:d=2026121721:LTNGSD:2 m above ground:3-4 hour max fcst:"
+      "line": "29:23316297:d=2026121803:LTNGSD:2 m above ground:3-4 hour max fcst:"
     },
     {
       "lead": 5,
-      "line": "28:23292451:d=2026121721:LTNGSD:1 m above ground:4-5 hour max fcst:"
+      "line": "28:23449365:d=2026121803:LTNGSD:1 m above ground:4-5 hour max fcst:"
     },
     {
       "lead": 5,
-      "line": "29:23293217:d=2026121721:LTNGSD:2 m above ground:4-5 hour max fcst:"
+      "line": "29:23449875:d=2026121803:LTNGSD:2 m above ground:4-5 hour max fcst:"
     },
     {
       "lead": 6,
-      "line": "28:23485450:d=2026121721:LTNGSD:1 m above ground:5-6 hour max fcst:"
+      "line": "28:24149789:d=2026121803:LTNGSD:1 m above ground:5-6 hour max fcst:"
     },
     {
       "lead": 6,
-      "line": "29:23486715:d=2026121721:LTNGSD:2 m above ground:5-6 hour max fcst:"
+      "line": "29:24150216:d=2026121803:LTNGSD:2 m above ground:5-6 hour max fcst:"
     },
     {
       "lead": 7,
-      "line": "28:23538166:d=2026121721:LTNGSD:1 m above ground:6-7 hour max fcst:"
+      "line": "28:24171515:d=2026121803:LTNGSD:1 m above ground:6-7 hour max fcst:"
     },
     {
       "lead": 7,
-      "line": "29:23539079:d=2026121721:LTNGSD:2 m above ground:6-7 hour max fcst:"
+      "line": "29:24171890:d=2026121803:LTNGSD:2 m above ground:6-7 hour max fcst:"
     },
     {
       "lead": 8,
-      "line": "28:23843408:d=2026121721:LTNGSD:1 m above ground:7-8 hour max fcst:"
+      "line": "28:24237221:d=2026121803:LTNGSD:1 m above ground:7-8 hour max fcst:"
     },
     {
       "lead": 8,
-      "line": "29:23844405:d=2026121721:LTNGSD:2 m above ground:7-8 hour max fcst:"
+      "line": "29:24237526:d=2026121803:LTNGSD:2 m above ground:7-8 hour max fcst:"
     },
     {
       "lead": 9,
-      "line": "28:23695282:d=2026121721:LTNGSD:1 m above ground:8-9 hour max fcst:"
+      "line": "28:24420536:d=2026121803:LTNGSD:1 m above ground:8-9 hour max fcst:"
     },
     {
       "lead": 9,
-      "line": "29:23696358:d=2026121721:LTNGSD:2 m above ground:8-9 hour max fcst:"
+      "line": "29:24420817:d=2026121803:LTNGSD:2 m above ground:8-9 hour max fcst:"
     },
     {
       "lead": 10,
-      "line": "28:23701030:d=2026121721:LTNGSD:1 m above ground:9-10 hour max fcst:"
+      "line": "28:24322204:d=2026121803:LTNGSD:1 m above ground:9-10 hour max fcst:"
     },
     {
       "lead": 10,
-      "line": "29:23702149:d=2026121721:LTNGSD:2 m above ground:9-10 hour max fcst:"
+      "line": "29:24322535:d=2026121803:LTNGSD:2 m above ground:9-10 hour max fcst:"
     },
     {
       "lead": 11,
-      "line": "28:23742846:d=2026121721:LTNGSD:1 m above ground:10-11 hour max fcst:"
+      "line": "28:24306359:d=2026121803:LTNGSD:1 m above ground:10-11 hour max fcst:"
     },
     {
       "lead": 11,
-      "line": "29:23743726:d=2026121721:LTNGSD:2 m above ground:10-11 hour max fcst:"
+      "line": "29:24306680:d=2026121803:LTNGSD:2 m above ground:10-11 hour max fcst:"
     },
     {
       "lead": 12,
-      "line": "28:24400193:d=2026121721:LTNGSD:1 m above ground:11-12 hour max fcst:"
+      "line": "28:23747768:d=2026121803:LTNGSD:1 m above ground:11-12 hour max fcst:"
     },
     {
       "lead": 12,
-      "line": "29:24400970:d=2026121721:LTNGSD:2 m above ground:11-12 hour max fcst:"
+      "line": "29:23748089:d=2026121803:LTNGSD:2 m above ground:11-12 hour max fcst:"
     },
     {
       "lead": 13,
-      "line": "28:23846086:d=2026121721:LTNGSD:1 m above ground:12-13 hour max fcst:"
+      "line": "28:23396465:d=2026121803:LTNGSD:1 m above ground:12-13 hour max fcst:"
     },
     {
       "lead": 13,
-      "line": "29:23846590:d=2026121721:LTNGSD:2 m above ground:12-13 hour max fcst:"
+      "line": "29:23396774:d=2026121803:LTNGSD:2 m above ground:12-13 hour max fcst:"
     },
     {
       "lead": 14,
-      "line": "28:24518676:d=2026121721:LTNGSD:1 m above ground:13-14 hour max fcst:"
+      "line": "28:23803791:d=2026121803:LTNGSD:1 m above ground:13-14 hour max fcst:"
     },
     {
       "lead": 14,
-      "line": "29:24518944:d=2026121721:LTNGSD:2 m above ground:13-14 hour max fcst:"
+      "line": "29:23804034:d=2026121803:LTNGSD:2 m above ground:13-14 hour max fcst:"
     },
     {
       "lead": 15,
-      "line": "28:23940387:d=2026121721:LTNGSD:1 m above ground:14-15 hour max fcst:"
+      "line": "28:23711305:d=2026121803:LTNGSD:1 m above ground:14-15 hour max fcst:"
     },
     {
       "lead": 15,
-      "line": "29:23940630:d=2026121721:LTNGSD:2 m above ground:14-15 hour max fcst:"
+      "line": "29:23711548:d=2026121803:LTNGSD:2 m above ground:14-15 hour max fcst:"
     },
     {
       "lead": 16,
-      "line": "28:24491306:d=2026121721:LTNGSD:1 m above ground:15-16 hour max fcst:"
+      "line": "28:22990331:d=2026121803:LTNGSD:1 m above ground:15-16 hour max fcst:"
     },
     {
       "lead": 16,
-      "line": "29:24491605:d=2026121721:LTNGSD:2 m above ground:15-16 hour max fcst:"
+      "line": "29:22990574:d=2026121803:LTNGSD:2 m above ground:15-16 hour max fcst:"
     },
     {
       "lead": 17,
-      "line": "28:24400236:d=2026121721:LTNGSD:1 m above ground:16-17 hour max fcst:"
+      "line": "28:23417139:d=2026121803:LTNGSD:1 m above ground:16-17 hour max fcst:"
     },
     {
       "lead": 17,
-      "line": "29:24400479:d=2026121721:LTNGSD:2 m above ground:16-17 hour max fcst:"
+      "line": "29:23417382:d=2026121803:LTNGSD:2 m above ground:16-17 hour max fcst:"
     },
     {
       "lead": 18,
-      "line": "28:23615726:d=2026121721:LTNGSD:1 m above ground:17-18 hour max fcst:"
+      "line": "28:23595514:d=2026121803:LTNGSD:1 m above ground:17-18 hour max fcst:"
     },
     {
       "lead": 18,
-      "line": "29:23615969:d=2026121721:LTNGSD:2 m above ground:17-18 hour max fcst:"
+      "line": "29:23595757:d=2026121803:LTNGSD:2 m above ground:17-18 hour max fcst:"
     }
   ],
   "field_variants": [
     {
-      "index": "28:23197661:d=2026121721:LTNGSD:1 m above ground:0-1 hour max fcst:",
+      "index": "28:22932924:d=2026121803:LTNGSD:1 m above ground:0-1 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -612,7 +564,7 @@
       }
     },
     {
-      "index": "28:22989211:d=2026121721:LTNGSD:1 m above ground:1-2 hour max fcst:",
+      "index": "28:23095407:d=2026121803:LTNGSD:1 m above ground:1-2 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -629,7 +581,7 @@
       }
     },
     {
-      "index": "28:23268210:d=2026121721:LTNGSD:1 m above ground:2-3 hour max fcst:",
+      "index": "28:23413183:d=2026121803:LTNGSD:1 m above ground:2-3 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -646,7 +598,7 @@
       }
     },
     {
-      "index": "28:23893645:d=2026121721:LTNGSD:1 m above ground:3-4 hour max fcst:",
+      "index": "28:23315780:d=2026121803:LTNGSD:1 m above ground:3-4 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -663,7 +615,7 @@
       }
     },
     {
-      "index": "28:23292451:d=2026121721:LTNGSD:1 m above ground:4-5 hour max fcst:",
+      "index": "28:23449365:d=2026121803:LTNGSD:1 m above ground:4-5 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -680,7 +632,7 @@
       }
     },
     {
-      "index": "28:23485450:d=2026121721:LTNGSD:1 m above ground:5-6 hour max fcst:",
+      "index": "28:24149789:d=2026121803:LTNGSD:1 m above ground:5-6 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -697,7 +649,7 @@
       }
     },
     {
-      "index": "28:23538166:d=2026121721:LTNGSD:1 m above ground:6-7 hour max fcst:",
+      "index": "28:24171515:d=2026121803:LTNGSD:1 m above ground:6-7 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -714,7 +666,7 @@
       }
     },
     {
-      "index": "28:23843408:d=2026121721:LTNGSD:1 m above ground:7-8 hour max fcst:",
+      "index": "28:24237221:d=2026121803:LTNGSD:1 m above ground:7-8 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -731,7 +683,7 @@
       }
     },
     {
-      "index": "28:23695282:d=2026121721:LTNGSD:1 m above ground:8-9 hour max fcst:",
+      "index": "28:24420536:d=2026121803:LTNGSD:1 m above ground:8-9 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -748,7 +700,7 @@
       }
     },
     {
-      "index": "28:23701030:d=2026121721:LTNGSD:1 m above ground:9-10 hour max fcst:",
+      "index": "28:24322204:d=2026121803:LTNGSD:1 m above ground:9-10 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -765,7 +717,7 @@
       }
     },
     {
-      "index": "28:23742846:d=2026121721:LTNGSD:1 m above ground:10-11 hour max fcst:",
+      "index": "28:24306359:d=2026121803:LTNGSD:1 m above ground:10-11 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -782,7 +734,7 @@
       }
     },
     {
-      "index": "28:24400193:d=2026121721:LTNGSD:1 m above ground:11-12 hour max fcst:",
+      "index": "28:23747768:d=2026121803:LTNGSD:1 m above ground:11-12 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -799,7 +751,7 @@
       }
     },
     {
-      "index": "28:23846086:d=2026121721:LTNGSD:1 m above ground:12-13 hour max fcst:",
+      "index": "28:23396465:d=2026121803:LTNGSD:1 m above ground:12-13 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -816,7 +768,7 @@
       }
     },
     {
-      "index": "28:24518676:d=2026121721:LTNGSD:1 m above ground:13-14 hour max fcst:",
+      "index": "28:23803791:d=2026121803:LTNGSD:1 m above ground:13-14 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -833,7 +785,7 @@
       }
     },
     {
-      "index": "28:23940387:d=2026121721:LTNGSD:1 m above ground:14-15 hour max fcst:",
+      "index": "28:23711305:d=2026121803:LTNGSD:1 m above ground:14-15 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -850,7 +802,7 @@
       }
     },
     {
-      "index": "28:24491306:d=2026121721:LTNGSD:1 m above ground:15-16 hour max fcst:",
+      "index": "28:22990331:d=2026121803:LTNGSD:1 m above ground:15-16 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -867,7 +819,7 @@
       }
     },
     {
-      "index": "28:24400236:d=2026121721:LTNGSD:1 m above ground:16-17 hour max fcst:",
+      "index": "28:23417139:d=2026121803:LTNGSD:1 m above ground:16-17 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -884,7 +836,7 @@
       }
     },
     {
-      "index": "28:23615726:d=2026121721:LTNGSD:1 m above ground:17-18 hour max fcst:",
+      "index": "28:23595514:d=2026121803:LTNGSD:1 m above ground:17-18 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -1042,5 +994,5 @@
   "coverage_policy": "per-valid-hour replacement; older cycle retained until replaced",
   "native_index_provisional": true,
   "matched_fields": 36,
-  "valid_hours": 55
+  "valid_hours": 49
 }
