@@ -1,33 +1,9 @@
 {
-  "status": "partial",
-  "model": "gfs",
-  "cycle": "2026-12-19T00:00:00+00:00",
-  "updated": "2026-12-19T18:24:08.427330+00:00",
-  "record_count": 19,
+  "status": "error",
   "errors": [
+    "2026-12-19T18:00:00+00:00 f000: No valid dBZ values in requested region",
     "2026-12-19T12:00:00+00:00 f000: No valid dBZ values in requested region",
-    "2026-12-19T06:00:00+00:00 f000: No valid dBZ values in requested region",
-    "f003: No valid dBZ values in requested region",
-    "f006: No valid dBZ values in requested region",
-    "f009: No valid dBZ values in requested region",
-    "f012: No valid dBZ values in requested region",
-    "f015: No valid dBZ values in requested region",
-    "f018: No valid dBZ values in requested region",
-    "f021: No valid dBZ values in requested region",
-    "f024: No valid dBZ values in requested region",
-    "f027: No valid dBZ values in requested region",
-    "f030: No valid dBZ values in requested region",
-    "f033: No valid dBZ values in requested region",
-    "f036: No valid dBZ values in requested region",
-    "f039: No valid dBZ values in requested region",
-    "f042: No valid dBZ values in requested region",
-    "f045: No valid dBZ values in requested region",
-    "f048: No valid dBZ values in requested region",
-    "f051: No valid dBZ values in requested region",
-    "f054: No valid dBZ values in requested region",
-    "f057: No valid dBZ values in requested region",
-    "f069: No valid dBZ values in requested region",
-    "f117: No valid dBZ values in requested region",
-    "f120: No valid dBZ values in requested region"
-  ]
+    "2026-12-19T06:00:00+00:00 f000: No valid dBZ values in requested region"
+  ],
+  "updated": "2026-12-20T00:55:12.346712+00:00"
 }
