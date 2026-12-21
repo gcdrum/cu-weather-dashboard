@@ -1,11 +1,11 @@
 {
   "model": "hrrr",
-  "cycle": "2026-12-21T17:00:00+00:00",
+  "cycle": "2026-12-21T21:00:00+00:00",
   "units": "unverified native GRIB field; not yet flashes/km2/5min",
   "status": "validation_required",
   "hours": [
     {
-      "time": "2026-12-21T17:00:00+00:00",
+      "time": "2026-12-21T21:00:00+00:00",
       "peak_raw": 0.0,
       "field": "LTNG/LITNG",
       "grib_metadata": {
@@ -16,10 +16,10 @@
         "stepRange": "0"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-21T17:00:00+00:00"
+      "source_cycle": "2026-12-21T21:00:00+00:00"
     },
     {
-      "time": "2026-12-21T18:00:00+00:00",
+      "time": "2026-12-21T22:00:00+00:00",
       "peak_raw": 0.0,
       "field": "LTNG/LITNG",
       "grib_metadata": {
@@ -30,49 +30,7 @@
         "stepRange": "1"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-21T17:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T19:00:00+00:00",
-      "peak_raw": 0.0,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "3"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-21T16:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T20:00:00+00:00",
-      "peak_raw": 0.0,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "4"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-21T16:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "peak_raw": 0.0,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "5"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-21T16:00:00+00:00"
+      "source_cycle": "2026-12-21T21:00:00+00:00"
     }
   ],
   "checked_leads": [
