@@ -1,57 +1,17 @@
 {
   "model": "rrfs",
-  "cycle": "2026-12-21T00:00:00+00:00",
+  "cycle": "2026-12-21T06:00:00+00:00",
   "status": "retained_previous_cycle",
   "units": "flashes/km\u00b2/5 min",
   "units_verified": false,
   "hours": [
-    {
-      "time": "2026-12-21T02:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T03:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T04:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T05:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
-    },
-    {
-      "time": "2026-12-21T06:00:00+00:00",
-      "value": 0.0,
-      "units_verified": false,
-      "native_index": true,
-      "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
-    },
     {
       "time": "2026-12-21T07:00:00+00:00",
       "value": 0.0,
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
+      "source_cycle": "2026-12-21T06:00:00+00:00"
     },
     {
       "time": "2026-12-21T08:00:00+00:00",
@@ -59,7 +19,7 @@
       "units_verified": false,
       "native_index": true,
       "metric": "five_minute_equivalent_of_one_hour_maximum_rate",
-      "source_cycle": "2026-12-21T00:00:00+00:00"
+      "source_cycle": "2026-12-21T06:00:00+00:00"
     },
     {
       "time": "2026-12-21T09:00:00+00:00",
@@ -434,96 +394,24 @@
   "index_matches": [
     {
       "lead": 1,
-      "line": "28:24208939:d=2026122100:LTNGSD:1 m above ground:0-1 hour max fcst:"
+      "line": "28:25319663:d=2026122106:LTNGSD:1 m above ground:0-1 hour max fcst:"
     },
     {
       "lead": 1,
-      "line": "29:24209244:d=2026122100:LTNGSD:2 m above ground:0-1 hour max fcst:"
+      "line": "29:25319997:d=2026122106:LTNGSD:2 m above ground:0-1 hour max fcst:"
     },
     {
       "lead": 2,
-      "line": "28:25174761:d=2026122100:LTNGSD:1 m above ground:1-2 hour max fcst:"
+      "line": "28:25529558:d=2026122106:LTNGSD:1 m above ground:1-2 hour max fcst:"
     },
     {
       "lead": 2,
-      "line": "29:25175004:d=2026122100:LTNGSD:2 m above ground:1-2 hour max fcst:"
-    },
-    {
-      "lead": 3,
-      "line": "28:25011523:d=2026122100:LTNGSD:1 m above ground:2-3 hour max fcst:"
-    },
-    {
-      "lead": 3,
-      "line": "29:25011801:d=2026122100:LTNGSD:2 m above ground:2-3 hour max fcst:"
-    },
-    {
-      "lead": 4,
-      "line": "28:24866198:d=2026122100:LTNGSD:1 m above ground:3-4 hour max fcst:"
-    },
-    {
-      "lead": 4,
-      "line": "29:24866462:d=2026122100:LTNGSD:2 m above ground:3-4 hour max fcst:"
-    },
-    {
-      "lead": 5,
-      "line": "28:25542210:d=2026122100:LTNGSD:1 m above ground:4-5 hour max fcst:"
-    },
-    {
-      "lead": 5,
-      "line": "29:25542508:d=2026122100:LTNGSD:2 m above ground:4-5 hour max fcst:"
-    },
-    {
-      "lead": 6,
-      "line": "28:26457984:d=2026122100:LTNGSD:1 m above ground:5-6 hour max fcst:"
-    },
-    {
-      "lead": 6,
-      "line": "29:26458227:d=2026122100:LTNGSD:2 m above ground:5-6 hour max fcst:"
-    },
-    {
-      "lead": 7,
-      "line": "28:25972558:d=2026122100:LTNGSD:1 m above ground:6-7 hour max fcst:"
-    },
-    {
-      "lead": 7,
-      "line": "29:25972801:d=2026122100:LTNGSD:2 m above ground:6-7 hour max fcst:"
-    },
-    {
-      "lead": 8,
-      "line": "28:26062550:d=2026122100:LTNGSD:1 m above ground:7-8 hour max fcst:"
-    },
-    {
-      "lead": 8,
-      "line": "29:26062861:d=2026122100:LTNGSD:2 m above ground:7-8 hour max fcst:"
-    },
-    {
-      "lead": 9,
-      "line": "28:26302488:d=2026122100:LTNGSD:1 m above ground:8-9 hour max fcst:"
-    },
-    {
-      "lead": 9,
-      "line": "29:26302767:d=2026122100:LTNGSD:2 m above ground:8-9 hour max fcst:"
-    },
-    {
-      "lead": 10,
-      "line": "28:26926680:d=2026122100:LTNGSD:1 m above ground:9-10 hour max fcst:"
-    },
-    {
-      "lead": 10,
-      "line": "29:26926923:d=2026122100:LTNGSD:2 m above ground:9-10 hour max fcst:"
-    },
-    {
-      "lead": 11,
-      "line": "28:26574939:d=2026122100:LTNGSD:1 m above ground:10-11 hour max fcst:"
-    },
-    {
-      "lead": 11,
-      "line": "29:26575228:d=2026122100:LTNGSD:2 m above ground:10-11 hour max fcst:"
+      "line": "29:25529962:d=2026122106:LTNGSD:2 m above ground:1-2 hour max fcst:"
     }
   ],
   "field_variants": [
     {
-      "index": "28:24208939:d=2026122100:LTNGSD:1 m above ground:0-1 hour max fcst:",
+      "index": "28:25319663:d=2026122106:LTNGSD:1 m above ground:0-1 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
@@ -540,166 +428,13 @@
       }
     },
     {
-      "index": "28:25174761:d=2026122100:LTNGSD:1 m above ground:1-2 hour max fcst:",
+      "index": "28:25529558:d=2026122106:LTNGSD:1 m above ground:1-2 hour max fcst:",
       "metadata": {
         "shortName": "unknown",
         "name": "unknown",
         "units": "unknown",
         "stepType": "max",
         "stepRange": "1-2",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:25011523:d=2026122100:LTNGSD:1 m above ground:2-3 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "2-3",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:24866198:d=2026122100:LTNGSD:1 m above ground:3-4 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "3-4",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:25542210:d=2026122100:LTNGSD:1 m above ground:4-5 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "4-5",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:26457984:d=2026122100:LTNGSD:1 m above ground:5-6 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "5-6",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:25972558:d=2026122100:LTNGSD:1 m above ground:6-7 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "6-7",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:26062550:d=2026122100:LTNGSD:1 m above ground:7-8 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "7-8",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:26302488:d=2026122100:LTNGSD:1 m above ground:8-9 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "8-9",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:26926680:d=2026122100:LTNGSD:1 m above ground:9-10 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "9-10",
-        "typeOfLevel": "heightAboveGround",
-        "level": "1",
-        "discipline": "0",
-        "parameterCategory": "17",
-        "parameterNumber": "0",
-        "tablesVersion": "2",
-        "localTablesVersion": "1"
-      }
-    },
-    {
-      "index": "28:26574939:d=2026122100:LTNGSD:1 m above ground:10-11 hour max fcst:",
-      "metadata": {
-        "shortName": "unknown",
-        "name": "unknown",
-        "units": "unknown",
-        "stepType": "max",
-        "stepRange": "10-11",
         "typeOfLevel": "heightAboveGround",
         "level": "1",
         "discipline": "0",
@@ -723,60 +458,6 @@
       "level": "1",
       "nonnegative_in_area": 1225,
       "native_peak": 0.0
-    },
-    {
-      "lead": 3,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 4,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 5,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 6,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 7,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 8,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 9,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 10,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
-    },
-    {
-      "lead": 11,
-      "level": "1",
-      "nonnegative_in_area": 1225,
-      "native_peak": 0.0
     }
   ],
   "grib_metadata": {
@@ -784,7 +465,7 @@
     "name": "unknown",
     "units": "unknown",
     "stepType": "max",
-    "stepRange": "10-11",
+    "stepRange": "1-2",
     "typeOfLevel": "heightAboveGround",
     "level": "1",
     "discipline": "0",
@@ -808,6 +489,6 @@
   "time_statistic": "one-hour maximum rate expressed as five-minute equivalent; not accumulated flashes",
   "coverage_policy": "per-valid-hour replacement; older cycle retained until replaced",
   "native_index_provisional": true,
-  "matched_fields": 22,
-  "valid_hours": 53
+  "matched_fields": 4,
+  "valid_hours": 48
 }

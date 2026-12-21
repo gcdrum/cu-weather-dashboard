@@ -1,29 +1,29 @@
 {
-  "checked_at": "2026-12-21T02:12:00.391597+00:00",
+  "checked_at": "2026-12-21T07:20:59.029364+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-21T01:00:00+00:00",
-      "updated": "2026-12-21T02:09:37.200467+00:00",
-      "age_minutes": 2.4,
+      "cycle": "2026-12-21T06:00:00+00:00",
+      "updated": "2026-12-21T07:18:21.455540+00:00",
+      "age_minutes": 2.6,
       "hours": 11,
-      "expected_hours": 19,
-      "percent_complete": 57.9,
+      "expected_hours": 49,
+      "percent_complete": 22.4,
       "state": "partial",
       "complete": false,
       "errors": [
-        "02Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t02z.wrfsfcf00.grib2.idx",
-        "02Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t02z.wrfsfcf01.grib2.idx",
-        "02Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t02z.wrfsfcf02.grib2.idx"
+        "07Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t07z.wrfsfcf00.grib2.idx",
+        "07Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t07z.wrfsfcf01.grib2.idx",
+        "07Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t07z.wrfsfcf02.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2026-12-21T00:00:00+00:00",
-      "updated": "2026-12-21T02:11:27.703382+00:00",
-      "age_minutes": 0.5,
-      "hours": 11,
+      "cycle": "2026-12-21T06:00:00+00:00",
+      "updated": "2026-12-21T07:20:50.986004+00:00",
+      "age_minutes": 0.1,
+      "hours": 2,
       "expected_hours": 60,
-      "percent_complete": 18.3,
+      "percent_complete": 3.3,
       "state": "partial",
       "complete": false,
       "errors": []
