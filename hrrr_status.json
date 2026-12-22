@@ -1,19 +1,20 @@
 {
-  "cycle": "2026-12-21T23:00:00+00:00",
-  "updated": "2026-12-22T00:32:19.003656+00:00",
+  "cycle": "2026-12-22T06:00:00+00:00",
+  "updated": "2026-12-22T07:31:39.396273+00:00",
   "hours": 18,
-  "expected_hours": 19,
-  "last_lead": 17,
+  "expected_hours": 49,
+  "last_lead": 32,
   "wind_hours": 12,
   "complete": false,
   "reflectivity_complete": false,
   "wind_complete": false,
-  "percent_complete": 63.2,
+  "percent_complete": 24.5,
   "errors": [
-    "00Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t00z.wrfsfcf00.grib2.idx",
-    "00Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t00z.wrfsfcf01.grib2.idx",
-    "00Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t00z.wrfsfcf02.grib2.idx",
-    "00Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t00z.wrfsfcf03.grib2.idx",
-    "f18 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261221/conus/hrrr.t23z.wrfsfcf18.grib2.idx"
+    "07Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t07z.wrfsfcf00.grib2.idx",
+    "07Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t07z.wrfsfcf01.grib2.idx",
+    "07Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t07z.wrfsfcf02.grib2.idx",
+    "07Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t07z.wrfsfcf03.grib2.idx",
+    "f31 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t06z.wrfsfcf31.grib2.idx",
+    "f31 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261222/conus/hrrr.t06z.wrfsfcf31.grib2.idx"
   ]
 }
