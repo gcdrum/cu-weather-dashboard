@@ -1361,7 +1361,7 @@ function drawForecast(){
  const sixRows=times.map((t,i)=>{
    const vals=sixSources.map(m=>m.get(sixHourKey(t)));
    const valid=vals.filter(Number.isFinite);
-   return valid.length>=2?{time:t,forecastFeeders:valid.reduce((a,b)=>a+b,0)/valid.length,modelCount:valid.length,values:vals}:null;
+   return valid.length?{time:t,forecastFeeders:valid.reduce((a,b)=>a+b,0)/valid.length,modelCount:valid.length,values:vals}:null;
  }).filter(Boolean);
  window.cuMainModelAverage=sixRows;
  window.cuAverageSourceRows={gfs:g,nam:n,hrrr:h,rrfs:rrfs,qualified:times.map((t,i)=>({time:t,forecastFeeders:qImpact[i]})),integrated:times.map((t,i)=>({time:t,forecastFeeders:qIntegrated[i]}))};
@@ -1378,6 +1378,7 @@ function drawForecast(){
   }
   ctx.stroke();ctx.restore();
  }
+
 
 
 
@@ -3593,7 +3594,7 @@ if(btn)btn.addEventListener('click',()=>setTimeout(loadRRFS95,400));
  }
  function render(panel,rows,cycle,status){
   const note=panel.querySelector('.rrfs-note'),canvas=panel.querySelector('canvas');if(!note||!canvas)return;const ctx=canvas?.getContext('2d');if(!ctx)return;
-  if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;const valid=rows.filter(r=>Number.isFinite(r.gust));
+  if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;if(!ctx)return;const valid=rows.filter(r=>Number.isFinite(r.gust));
   if(!valid.length){note.textContent='RRFS data unavailable';return}
   const label=new Date(cycle).toISOString().slice(11,13)+'Z';
   note.textContent='Cycle '+label+' · '+(Number(status.percent_complete)||0).toFixed(1)+'% complete · '+valid.length+' hours · max '+Math.max(...valid.map(r=>r.gust)).toFixed(1)+' mph';
@@ -3628,6 +3629,7 @@ if(btn)btn.addEventListener('click',()=>setTimeout(loadRRFS95,400));
  document.addEventListener('DOMContentLoaded',()=>{update();setTimeout(update,1500)});
 })();
 </script>
+
 
 
 
@@ -4265,6 +4267,7 @@ if(btn)btn.addEventListener('click',()=>setTimeout(loadRRFS95,400));
  },10000);
 })();
 </script>
+
 
 
 
@@ -8531,6 +8534,37 @@ window.cuLightningDensityForecasts=[];
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script id="cu-convective-onset-bridge">
 (()=>{
  let hours=[];
@@ -8653,7 +8687,7 @@ window.cuLightningDensityForecasts=[];
    const matches=found.length===row.modelCount&&Number.isFinite(computed)&&Math.abs(computed-row.forecastFeeders)<0.001;
    return '<tr><td>'+row.time.replace('T',' ')+'Z</td>'+vals.map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td>'+row.modelCount+'</td><td>'+fmt(row.forecastFeeders)+'</td><td>'+(found.length===0?'INPUTS UNAVAILABLE':matches?'MATCH':'CHECK INPUTS')+'</td></tr>';
   }).join('');
-  host.innerHTML='<summary style="cursor:pointer;font-weight:700">Independent-model average audit · '+rows.length+' hourly points · peak '+fmt(peak.forecastFeeders)+' feeders · '+peak.modelCount+' models</summary><div style="overflow-x:auto;margin-top:8px"><table style="border-collapse:collapse;white-space:nowrap;width:100%;text-align:right"><thead><tr>'+['UTC hour','GFS','NAM','HRRR','RRFS','Count','Plotted mean','Check'].map(h=>'<th style="padding:5px;border-bottom:1px solid #526a7a">'+h+'</th>').join('')+'</tr></thead><tbody>'+trs+'</tbody></table></div><p>Average = available GFS, NAM, HRRR and RRFS feeder estimates ÷ available model count (minimum 2). Genuine zeros count; unavailable values are excluded. Derived convective curves are excluded. Uncalibrated model comparison, not a probability-weighted forecast.</p>';
+  host.innerHTML='<summary style="cursor:pointer;font-weight:700">All-curve average audit · '+rows.length+' hourly points · peak '+fmt(peak.forecastFeeders)+' feeders · '+peak.modelCount+' models</summary><div style="overflow-x:auto;margin-top:8px"><table style="border-collapse:collapse;white-space:nowrap;width:100%;text-align:right"><thead><tr>'+['UTC hour','GFS','NAM','HRRR','RRFS','Qualified','Integrated','Count','Plotted mean','Check'].map(h=>'<th style="padding:5px;border-bottom:1px solid #526a7a">'+h+'</th>').join('')+'</tr></thead><tbody>'+trs+'</tbody></table></div><p>Average = sum of available GFS, NAM, HRRR, RRFS, qualified and integrated feeder-curve values ÷ available input count. A genuine modeled zero counts, while unavailable values are excluded. Qualified and integrated curves share HRRR information, so this is a display average, not an independent-model ensemble.</p>';
  }
  setInterval(render,2500);window.addEventListener('load',render);
 })();
@@ -9005,9 +9039,9 @@ window.cuLightningDensityForecasts=[];
   const hours=Math.max(0,Math.ceil((onset-now)/3600000));
   const detail=peak?'Verified model lightning density: '+peak.value+' flashes/km²/5 min':signals.length?'Native model lightning guidance; uncalibrated, Possible screening only':verified.length?'Verified forecast below threshold':provisional.length?'No positive lightning signal in the available native HRRR/RRFS forecast hours. Coverage can be incomplete.':'No usable native lightning guidance for upcoming hours.';
   const color={none:'#22c55e',waiting:'#4db8ff',possible:'#eab308',elevated:'#ff9b43',likely:'#ef4444',extreme:'#a855f7'}[level];
-  const display=label+(Number.isFinite(onset)?' - '+hours+' hr':'');
+  const display=label+(Number.isFinite(onset)?' · '+hours+' hr':'');
   if(status.textContent!==display)status.textContent=display;
-  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?(hours===0?'ongoing':'upcoming'):level==='none'?'clear':'unknown';status.style.color=color;status.title=detail;
+  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?'upcoming':level==='none'?'clear':'unknown';status.style.color=color;status.title=detail;
   if(dot){dot.dataset.status=level;dot.style.backgroundColor=color;dot.title=detail;}
   const tooltip=row.querySelector('.threat-tooltip');
   if(tooltip&&tooltip.textContent!==detail)tooltip.textContent=detail;
