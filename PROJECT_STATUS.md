@@ -34,3 +34,8 @@ TST (tst.html) and PRD (index.html) use the earliest valid time from the qualify
 
 The QLCS screen also accepts native HRRR elevated CAPE paired with persistent reflectivity from the same cycle and HRRR shear at the same valid hour. The 23Z Dec 5 HRRR run provides 670 J/kg elevated CAPE at 2 AM CST in central Springfield, while its surface CAPE is 0 J/kg.
 Paired HRRR CAPE and reflectivity for each valid hour remain available for the preceding three hours of runs. The QLCS details show the qualifying cycle when runs differ.
+
+## 2026-12-22 TST sounding experiment
+- Added independent hourly HRRR BUFKIT station-profile ingestion via IEM MTArchive, MetPy diagnostics, SPC Day 1 tornado contours and TST-only charts. Main/index.html and existing outage inputs are unchanged.
+- Real 22Z Springfield Dec 22 cycle produced HSLC signals around 05–07Z Dec 23; 07Z SBCAPE 206 J/kg, 0–1 km SRH 267.6 m²/s², 0–6 km shear 47.4 kt. SPC Day 1 returned 2% at KSGF and 5% at KJLN. Existing HRRR reflectivity showed 51 dBZ Springfield zone at 07Z and 56.1 at 08Z. Forecast, not observation.
+- Five stations returned valid profiles; Rogers and Fort Leonard Wood station files unavailable. Stations are discrete samples, not continuous regional coverage. HSLC screen is heuristic, not a probability or warning; low-level CAPE is a positive-buoyancy integral approximation and right-moving Bunkers motion may not represent QLCS motion. Offline parser/diagnostics tests passed. Verify live workflow and browser before PRD consideration.
