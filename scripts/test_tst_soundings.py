@@ -1,10 +1,14 @@
 """Offline regression checks; no synthetic data is published."""
 import json
+import datetime as dt
 import unittest
 import numpy as np
-from update_tst_soundings import parse_bufkit, analyze, screen, UTC
+from update_tst_soundings import parse_bufkit, analyze, screen, UTC, candidate_cycles
 
 class SoundingsTests(unittest.TestCase):
+    def test_latest_candidate_cycles(self):
+        now=dt.datetime(2026,12,23,1,58,tzinfo=UTC)
+        self.assertEqual(candidate_cycles(now)[:3],[dt.datetime(2026,12,23,1,tzinfo=UTC),dt.datetime(2026,12,23,0,tzinfo=UTC),dt.datetime(2026,12,22,23,tzinfo=UTC)])
     def test_wrapped_profile(self):
         content="""SNPARM = PRES;TMPC;DWPC;DRCT;SKNT;HGHT
 STID = KSGF TIME = 261222/2100

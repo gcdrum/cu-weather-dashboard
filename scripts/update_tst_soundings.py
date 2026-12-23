@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import math
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -138,11 +139,17 @@ def analyze(rows):
         zip(p,t,td,z,U.magnitude,V.magnitude,parcel.magnitude)]}
 
 
+def candidate_cycles(now):
+    # The archive may publish the prior hourly run before the old two-hour delay.
+    # Try every recent cycle, newest first; the file itself determines availability.
+    base=now.replace(minute=0,second=0,microsecond=0)
+    return [base-dt.timedelta(hours=back) for back in range(9)]
+
+
 def station_run(code, now, horizon):
     best={}
     errors=[]
-    for back in range(2,9):
-        cycle=now.replace(minute=0,second=0,microsecond=0)-dt.timedelta(hours=back)
+    for cycle in candidate_cycles(now):
         url=f"{ARCHIVE}/{cycle:%Y/%m/%d}/bufkit/{cycle:%H}/hrrr/hrrr_{code}.buf"
         try:
             profiles=list(parse_bufkit(fetch(url)))
@@ -159,6 +166,11 @@ def station_run(code, now, horizon):
                 except Exception as exc:
                     errors.append(f"{cycle:%HZ} f{lead}: {exc}")
             if len(best)>=horizon:
+                break
+        except urllib.error.HTTPError as exc:
+            errors.append(f"{cycle:%HZ}: {exc}")
+            if exc.code == 429:
+                # Do not hammer the archive; retain previous valid hours on throttling.
                 break
         except Exception as exc:
             errors.append(f"{cycle:%HZ}: {exc}")
@@ -189,7 +201,7 @@ def main():
     path=Path(args.output)
     prior=json.loads(path.read_text()) if path.exists() else {}
     sites={}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         jobs={pool.submit(station_run,k,now,18):k for k,v in STATIONS.items() if distance(*v[1:])<=100}
         for job in concurrent.futures.as_completed(jobs):
             k=jobs[job];name,lat,lon=STATIONS[k]
