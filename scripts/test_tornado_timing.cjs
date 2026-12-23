@@ -6,7 +6,8 @@ const p={time,cycle,screen:'HSLC signal',metrics:{sbcape:206,cin:-46.5,cape03:58
 const data={sites:{ksgf:{hours:[p]}}};
 const e={model:'hrrr',time,source_cycle:cycle,zones:{springfield_area:51,approach_west:61},site_dbz:[21,19]};
 assert.equal(f(data,[e],now).first,Date.parse(time));
-assert.match(f(data,[e],now).timing.label,/FORECAST/);
+assert.equal(f(data,[e],now).timing.label,'POSSIBLE - 7 hr');
+assert.equal(f(data,[e],Date.parse('2026-12-23T01:10:00Z')).timing.label,'POSSIBLE - 6 hr');
 for(const refl of [[],[{...e,time:'2026-12-23T08:00:00Z'}],[{...e,source_cycle:'2026-12-22T21:00:00Z'}],[{...e,zones:{springfield_area:20,approach_west:60}}]])assert.notEqual(f(data,refl,now).status,'possible');
 assert.notEqual(f(null,[e],now).status,'possible');
 assert.notEqual(f({sites:{ksgf:{hours:[{...p,screen:'Screen not met'}]}}},[e],now).status,'possible');
