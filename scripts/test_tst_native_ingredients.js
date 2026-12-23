@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),{compare,firstMatch,supports}=require('./tst_native_ingredients');
+const now=Date.parse('2026-12-23T02:00:00Z'),time='2026-12-23T07:00:00Z',cycle='2026-12-23T00:00:00Z';
+const m={sbcape:390,cin:-7,cape03:66.5,srh01:273,srh03:286};
+const feed={sites:{east:{local:true},upstream:{local:false}},hours:[{time,cycles:[{cycle,sites:{east:m,upstream:m}}]}]};
+const ref={time,model:'hrrr',source_cycle:cycle,zones:{springfield_area:60.9}};
+assert.equal(supports(m),true);assert.equal(supports({...m,sbcape:0}),false);assert.equal(supports({...m,srh01:null}),false);
+assert.equal(compare(feed,[ref],'east',now)[0].dbz,60.9);
+assert.equal(firstMatch(feed,[ref],now).length,1);
+assert.equal(firstMatch(feed,[{...ref,source_cycle:'2026-12-22T23:00:00Z'}],now).length,0);
+assert.equal(firstMatch(feed,[{...ref,zones:{springfield_area:20}}],now).length,0);
+assert.equal(firstMatch(feed,[ref],Date.parse('2026-12-23T07:00:00Z')).length,0);
+console.log('Native ingredients, local/same-cycle echo gate, stale exclusion passed');
