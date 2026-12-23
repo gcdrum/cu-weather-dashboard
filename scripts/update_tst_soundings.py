@@ -190,6 +190,21 @@ def outlook(lat,lon):
         return {"status":"unavailable","error":str(exc)}
 
 
+def retain_recent_hours(previous, incoming, now):
+    """Retain compact, verified cycle-specific metrics without duplicating profiles."""
+    kept={}
+    for r in [*previous.get("recent_hours",[]),*previous.get("hours",[]),*incoming]:
+        try:
+            valid=dt.datetime.fromisoformat(r["time"])
+            cycle=dt.datetime.fromisoformat(r["cycle"])
+            if not now-dt.timedelta(hours=6)<=cycle<=now or not now-dt.timedelta(hours=1)<=valid<=now+dt.timedelta(hours=18):
+                continue
+            if not isinstance(r.get("metrics"),dict):continue
+            kept[(r["time"],r["cycle"])]= {k:r[k] for k in ("time","cycle","lead","screen","metrics","source") if k in r}
+        except (ValueError,KeyError,TypeError):continue
+    return [kept[k] for k in sorted(kept)]
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--as-of", help="Historical UTC time; writes separate file, no current SPC query")
@@ -213,6 +228,7 @@ def main():
                     merged[r["time"]]=r
             d.update(name=name,lat=lat,lon=lon,distance_mi=round(distance(lat,lon)),
                      hours=[merged[t] for t in sorted(merged)],
+                     recent_hours=retain_recent_hours(prior.get("sites",{}).get(k,{}),d["hours"],now),
                      spc={"status":"historical not queried"} if args.as_of else outlook(lat,lon))
             sites[k]=d
     payload={"schema":1,"checked_at":now.isoformat(),"source":"HRRR BUFKIT via IEM MTArchive",
