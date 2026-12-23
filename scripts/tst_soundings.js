@@ -1,11 +1,12 @@
-/* Independent TST-only forecast diagnostics; no shared outage model mutations. */
+/* Shared independent forecast diagnostics; no outage model mutations. */
 (() => {
   'use strict';
+  const env = document.currentScript?.dataset.environment === 'PRD' ? 'PRD' : 'TST';
   const host = document.createElement('section');
   host.id = 'cu-tst-soundings'; host.className = 'panel';
-  host.innerHTML = `<h2>HRRR Soundings &amp; Tornado Environment <span class="pill">TST · experimental</span></h2>
+  host.innerHTML = `<h2>HRRR Soundings &amp; Tornado Environment <span class="pill">${env} · advisory diagnostic</span></h2>
     <p id="ts-status" role="status">Loading hourly model profiles…</p>
-    <p class="muted">Conditional environment screen, not a tornado probability or warning. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
+    <p class="muted">Conditional environment screen, not a tornado probability or warning. The legacy Tornado tile is independent of this sounding panel and may disagree. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
     <div class="controls"><label>Location <select id="ts-site"></select></label><label>Valid hour (Central) <select id="ts-hour"></select></label><button id="ts-reload">Refresh</button></div>
     <p id="ts-meta" class="muted"></p><p id="ts-spc"></p><p id="ts-timing"></p>
     <div id="ts-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px"></div>
@@ -16,7 +17,7 @@
     <h3>Regional hour-by-hour screening</h3><div style="overflow:auto"><table id="ts-table" style="width:100%;text-align:left;border-collapse:collapse"></table></div>
     <p class="muted">HSLC screen: 0 &lt; SBCAPE ≤ 500 J/kg, 0–1 km shear ≥ 15 kt, 0–6 km shear ≥ 35 kt, 0–1 km SRH ≥ 100 m²/s². Other sheared unstable environments are also flagged. Low-level buoyancy is an approximate positive virtual-temperature buoyancy integral through 3 km AGL. Bunkers right-moving storm motion is an estimate, not a QLCS motion prediction. A screen not met does not mean no tornado threat.</p>`;
   document.body.appendChild(host);
-  const jump=document.createElement('a');jump.href='#cu-tst-soundings';jump.textContent='Tornado soundings (TST)';jump.style.color='#85d4fd';jump.style.marginLeft='12px';(document.querySelector('.top')||document.body).append(jump);
+  const jump=document.createElement('a');jump.href='#cu-tst-soundings';jump.textContent='Tornado soundings ('+env+')';jump.style.color='#85d4fd';jump.style.marginLeft='12px';(document.querySelector('.top')||document.body).append(jump);
   const $ = id => host.querySelector('#ts-'+id);
   const central = x => new Date(x).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   const validNum = v => typeof v==='number' && Number.isFinite(v);
