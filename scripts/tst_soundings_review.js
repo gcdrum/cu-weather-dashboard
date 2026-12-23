@@ -6,7 +6,7 @@
   host.id = 'cu-tst-soundings'; host.className = 'panel';
   host.innerHTML = `<h2>HRRR Soundings &amp; Tornado Environment <span class="pill">${env} · advisory diagnostic</span></h2>
     <p id="ts-status" role="status">Loading hourly model profiles…</p>
-    <p class="muted">Conditional environment screen, not a tornado probability or warning. The Tornado tile uses same-cycle, same-hour Springfield-area reflectivity ≥35 dBZ and qualifying local HRRR soundings, including retained cycle evidence when the latest reflectivity still supports local convection; other stations remain contextual. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
+    <p class="muted">Conditional environment screen, not a tornado probability or warning. Official NWS tornado watches and warnings for Greene/Christian counties take priority in the Tornado tile. Model-only timing uses same-cycle, same-hour Springfield-area reflectivity ≥35 dBZ and qualifying local HRRR soundings, including retained cycle evidence when the latest reflectivity still supports local convection; other stations remain contextual. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
     <div class="controls"><label>Location <select id="ts-site"></select></label><label>Valid hour (Central) <select id="ts-hour"></select></label><button id="ts-reload">Refresh</button></div>
     <p id="ts-meta" class="muted"></p><p id="ts-spc"></p><p id="ts-timing"></p>
     <div id="ts-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px"></div>
@@ -56,7 +56,7 @@
     const coverage=new Set(pairs.map(p=>p.ms)).size,complete=coverage>=19;
     return {status:complete?'none':'waiting',timing:{phase:complete?'clear':'unknown',label:complete?'NO MATCH · 18h':coverage?'PARTIAL DATA':'WAITING FOR DATA'},detail:base+coverage+' matched forecast hour(s). '+(complete?'No qualifying overlap in the screened forecast.':'Incomplete same-cycle coverage; cannot rule out a threat.')};
   }
-  window.cuGetTimedTornadoState=()=>tornadoForecastState(data,refl);
+  window.cuGetTimedTornadoState=()=>{const model=tornadoForecastState(data,refl);return window.cuCombineOfficialTornadoState?.(model)||model;};
   function publishTornado(){window.cuApplyTornadoForecastState?.(window.cuGetTimedTornadoState());}
   const labels=[['sbcape','SBCAPE','J/kg'],['cin','SBCIN','J/kg'],['cape03','0–3 km buoyancy','J/kg'],['lcl_m','Surface LCL','m AGL'],['srh01','0–1 km SRH','m²/s²'],['srh03','0–3 km SRH','m²/s²'],['shear01_kt','0–1 km shear','kt'],['shear03_kt','0–3 km shear','kt'],['shear06_kt','0–6 km shear','kt']];
   function line(c,points,color,width=1){if(!points.length)return;c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
