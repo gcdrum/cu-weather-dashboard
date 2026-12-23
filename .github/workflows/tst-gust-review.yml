@@ -1,0 +1,45 @@
+name: TST native HRRR gust cycle review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tst-gust-review.yml'
+      - 'scripts/update_tst_gust_review.py'
+      - 'scripts/tst_outage_review.js'
+      - 'scripts/test_tst_outage_review.js'
+permissions:
+  contents: write
+concurrency:
+  group: cu-tst-gust-review
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install eccodes eccodeslib
+      - run: node scripts/test_tst_outage_review.js
+      - run: python scripts/update_tst_gust_review.py
+      - name: Publish TST-only audit output
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tst_gust_review.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh TST native gust cycle audit'
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep 3
+          done
+          exit 1
