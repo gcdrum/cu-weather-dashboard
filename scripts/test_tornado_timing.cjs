@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const js=fs.readFileSync('scripts/tst_soundings.js','utf8');
+const f=new Function(js.slice(js.indexOf('  function tornadoForecastState('),js.indexOf('  window.cuGetTimedTornadoState='))+'return tornadoForecastState')();
+const now=Date.parse('2026-12-23T00:55:00Z'),cycle='2026-12-22T22:00:00Z',time='2026-12-23T07:00:00Z';
+const p={time,cycle,screen:'HSLC signal',metrics:{sbcape:206,cin:-46.5,cape03:58.3,lcl_m:226.2,srh01:267.6,shear01_kt:33.7,shear06_kt:47.4}};
+const data={sites:{ksgf:{hours:[p]}}};
+const e={model:'hrrr',time,source_cycle:cycle,zones:{springfield_area:51,approach_west:61},site_dbz:[21,19]};
+assert.equal(f(data,[e],now).first,Date.parse(time));
+assert.match(f(data,[e],now).timing.label,/FORECAST/);
+for(const refl of [[],[{...e,time:'2026-12-23T08:00:00Z'}],[{...e,source_cycle:'2026-12-22T21:00:00Z'}],[{...e,zones:{springfield_area:20,approach_west:60}}]])assert.notEqual(f(data,refl,now).status,'possible');
+assert.notEqual(f(null,[e],now).status,'possible');
+assert.notEqual(f({sites:{ksgf:{hours:[{...p,screen:'Screen not met'}]}}},[e],now).status,'possible');
+console.log('Tornado timing gate cases passed');

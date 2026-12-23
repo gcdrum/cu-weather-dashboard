@@ -42,3 +42,6 @@ Paired HRRR CAPE and reflectivity for each valid hour remain available for the p
 
 ## 2026-12-22 PRD sounding promotion
 User approved promotion of the verified sounding panel. index.html now loads the same hourly HRRR BUFKIT feed and shared sounding renderer as TST, with a PRD label. No existing outage logic, forecast inputs, legacy tornado tile thresholds, or QLCS classification were changed. The legacy tornado tile remains independent and may disagree with the advisory diagnostic. Data availability limitations and research-screen caveats above still apply.
+
+## 2026-12-22 Tornado tile timing
+User requested local storm model corroboration, not an immediate environmental alarm. Both TST and PRD now require a fresh KSGF qualifying HRRR sounding and same-hour/same-cycle Springfield-area composite reflectivity ≥35 dBZ. Forecast hours are explicitly labeled FORECAST; current forecast hour MODELED, not observed. Missing pair coverage is incomplete. Dec 22 22Z cycle first qualified at 07Z Dec 23 (1 AM CST), 51 dBZ area maximum with zero CU point samples ≥35 dBZ; this is a regional forecast, not an exact local arrival. Existing outage and other hazard logic unchanged.

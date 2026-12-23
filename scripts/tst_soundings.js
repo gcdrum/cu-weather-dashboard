@@ -6,7 +6,7 @@
   host.id = 'cu-tst-soundings'; host.className = 'panel';
   host.innerHTML = `<h2>HRRR Soundings &amp; Tornado Environment <span class="pill">${env} · advisory diagnostic</span></h2>
     <p id="ts-status" role="status">Loading hourly model profiles…</p>
-    <p class="muted">Conditional environment screen, not a tornado probability or warning. The legacy Tornado tile is independent of this sounding panel and may disagree. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
+    <p class="muted">Conditional environment screen, not a tornado probability or warning. The Tornado tile uses same-cycle, same-hour Springfield-area reflectivity ≥35 dBZ and qualifying local HRRR soundings; other stations remain contextual. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
     <div class="controls"><label>Location <select id="ts-site"></select></label><label>Valid hour (Central) <select id="ts-hour"></select></label><button id="ts-reload">Refresh</button></div>
     <p id="ts-meta" class="muted"></p><p id="ts-spc"></p><p id="ts-timing"></p>
     <div id="ts-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px"></div>
@@ -26,6 +26,29 @@
   const fresh = r => age(r)>=0 && age(r)<=6 && Date.parse(r.time)>=Date.now()-3600000;
   const opts = (sel, entries, previous) => {sel.replaceChildren(...entries.map(([v,l])=>new Option(l,v))); if(entries.some(e=>e[0]===previous))sel.value=previous;};
   let data=null, refl=[];
+  function tornadoForecastState(data, reflectivity, now=Date.now()){
+    const H=3600000,current=Math.floor(now/H)*H,end=now+18*H;
+    const num=v=>typeof v==='number'&&Number.isFinite(v),stamp=v=>Date.parse(v);
+    const cycleOK=v=>Number.isFinite(stamp(v))&&stamp(v)<=now&&now-stamp(v)<=6*H;
+    const hours=(data?.sites?.ksgf?.hours||[]).filter(p=>cycleOK(p.cycle)&&stamp(p.time)>=current&&stamp(p.time)<=end);
+    const echoes=(Array.isArray(reflectivity)?reflectivity:[]).filter(e=>e.model==='hrrr'&&cycleOK(e.source_cycle||e.cycle)&&stamp(e.time)>=current&&stamp(e.time)<=end&&num(e.zones?.springfield_area));
+    const pairs=[];
+    for(const p of hours){
+      const m=p.metrics||{};
+      if(!['sbcape','cin','cape03','lcl_m','srh01','shear01_kt','shear06_kt'].every(k=>num(m[k])))continue;
+      const e=echoes.find(e=>stamp(e.time)===stamp(p.time)&&stamp(e.source_cycle||e.cycle)===stamp(p.cycle));
+      if(!e)continue;
+      pairs.push({ms:stamp(p.time),cycle:p.cycle,m,dbz:e.zones.springfield_area,sites:(e.site_dbz||[]).filter(v=>num(v)&&v>=35).length,qualifies:['HSLC signal','Sheared unstable'].includes(p.screen)&&e.zones.springfield_area>=35});
+    }
+    const hits=pairs.filter(p=>p.qualifies).sort((a,b)=>a.ms-b.ms);
+    const fmt=ms=>new Date(ms).toLocaleString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit',month:'short',day:'numeric'});
+    const base='Conditional tornado environment, not an observation, probability, or warning. Requires qualifying KSGF HRRR sounding plus Springfield-area simulated composite reflectivity ≥35 dBZ at identical valid hour and cycle. Upstream echoes and SPC outlook alone do not activate this light. ';
+    if(hits.length){const p=hits[0],inHour=p.ms===current;return {status:'possible',timing:{phase:inHour?'ongoing':'upcoming',label:(inHour?'MODELED · ':'FORECAST · ')+fmt(p.ms)},detail:base+'First qualifying forecast: '+fmt(p.ms)+' CT; cycle '+p.cycle+'; area maximum '+p.dbz+' dBZ; '+p.sites+'/12 CU sample points ≥35 dBZ. SBCAPE '+p.m.sbcape+' J/kg; 0–1 km SRH '+p.m.srh01+' m²/s²; 0–6 km shear '+p.m.shear06_kt+' kt. '+hits.length+' qualifying hourly interval(s). A zone maximum is not proof of arrival at individual CU assets. Check NWS for official warnings.',first:p.ms};}
+    const coverage=new Set(pairs.map(p=>p.ms)).size,complete=coverage>=19;
+    return {status:complete?'none':'waiting',timing:{phase:complete?'clear':'unknown',label:complete?'NO MATCH · 18h':coverage?'NO MATCH · PARTIAL':'WAITING FOR DATA'},detail:base+coverage+' matched forecast hour(s). '+(complete?'No qualifying overlap in the screened forecast.':'Incomplete same-cycle coverage; cannot rule out a threat.')};
+  }
+  window.cuGetTimedTornadoState=()=>tornadoForecastState(data,refl);
+  function publishTornado(){window.cuApplyTornadoForecastState?.(window.cuGetTimedTornadoState());}
   const labels=[['sbcape','SBCAPE','J/kg'],['cin','SBCIN','J/kg'],['cape03','0–3 km buoyancy','J/kg'],['lcl_m','Surface LCL','m AGL'],['srh01','0–1 km SRH','m²/s²'],['srh03','0–3 km SRH','m²/s²'],['shear01_kt','0–1 km shear','kt'],['shear03_kt','0–3 km shear','kt'],['shear06_kt','0–6 km shear','kt']];
   function line(c,points,color,width=1){if(!points.length)return;c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
   function init(canvas){const c=canvas.getContext('2d');c.fillStyle='#101b23';c.fillRect(0,0,480,470);c.font='12px sans-serif';c.fillStyle='#c3d4dd';return c;}
@@ -84,9 +107,9 @@
       if(d.schema!==1||!d.sites)throw Error('Unexpected sounding schema');data=d;refl=r;
       opts($('site'),Object.entries(data.sites).sort(([a],[b])=>a==='ksgf'?-1:b==='ksgf'?1:a.localeCompare(b)).map(([k,s])=>[k,s.name]),$('site').value||'ksgf');
       $('status').textContent='HRRR / IEM BUFKIT · checked '+central(d.checked_at)+' · '+d.status+' · model profiles older than 6 hours excluded';
-      render();
-    }catch(e){data=null;$('status').textContent='Sounding feed unavailable: '+e.message+'; do not interpret as low risk.';for(const k of ['meta','spc','timing','metrics','table'])$(k).replaceChildren();opts($('site'),[]);opts($('hour'),[]);plot(null);}
+      render();publishTornado();
+    }catch(e){data=null;$('status').textContent='Sounding feed unavailable: '+e.message+'; do not interpret as low risk.';for(const k of ['meta','spc','timing','metrics','table'])$(k).replaceChildren();opts($('site'),[]);opts($('hour'),[]);plot(null);publishTornado();}
   }
   $('site').addEventListener('change',render);$('hour').addEventListener('change',render);$('reload').addEventListener('click',refresh);
-  refresh();setInterval(refresh,600000);
+  publishTornado();refresh();setInterval(refresh,600000);setInterval(publishTornado,60000);
 })();

@@ -603,6 +603,7 @@ function cuPhaseForTime(ms){
  return null;
 }
 function threat(name,status,txt,timing){const rows=[...document.querySelectorAll('.threat-row')];const row=rows.find(r=>r.querySelector('.threat-name')?.dataset.threatKey===name || r.querySelector('.threat-name')?.textContent===name);if(!row)return;row.querySelector('.threat-dot').dataset.status=status;row.querySelector('.threat-tooltip').textContent=txt;const b=row.querySelector('.threat-time');if(b){b.dataset.status=status;if(timing){b.dataset.phase=timing.phase||'unknown';b.textContent=timing.label||'NOT EVALUATED'}else{b.dataset.phase=status==='none'?'clear':'unknown';b.textContent=status==='none'?'CLEAR · 0–48h':'NOT EVALUATED'}}}
+window.cuApplyTornadoForecastState=s=>threat('Tornado',s.status,s.detail,s.timing);
 function cuFirstThreshold(sets,key,threshold){const now=Date.now()-36e5;const a=sets.flatMap(c=>c.rows||[]).filter(r=>Number(r[key])>=threshold).map(r=>({r,ms:cuParseForecastTime(r.time)})).filter(x=>Number.isFinite(x.ms)&&x.ms>=now).sort((a,b)=>a.ms-b.ms);return a[0]||null}
 function updateThreats(){const sets=Object.values(cache).filter(c=>c.rows?.length);if(!sets.length)return;
 const max=Math.max(...sets.flatMap(c=>c.rows.map(r=>r.max)));const exposed=Math.max(...sets.flatMap(c=>c.rows.map(r=>r.p45)));
@@ -1006,8 +1007,8 @@ function cuScreenHazards(){
  set('Ice accretion',first(rows,r=>r.precipMax>=0.05 && r.tempMin<=31 && r.snowMax<0.05),'Automated preliminary ice-accretion environment screen. Possible when liquid precipitation overlaps ≤31°F; this is not an accretion amount forecast.');
  // Straight-line wind and Microburst/downburst are controlled by the V41 centralized
  // convective hazard controller below. They intentionally are not set from profile ingredients alone.
- const tor=first(pr,r=>cape(r)>=1000 && shear(r)>=30);
- set('Tornado',tor,'Broad environmental screen only: Possible when CAPE ≥1000 J/kg and 0–6 km shear ≥30 kt. Low-level SRH/LCL and storm mode are not fully represented, so this is not a tornado forecast.');
+ const tornadoState=window.cuGetTimedTornadoState?.()||{status:'waiting',detail:'Awaiting same-cycle HRRR sounding and local forecast reflectivity.',timing:{phase:'unknown',label:'WAITING FOR DATA'}};
+ threat('Tornado',tornadoState.status,tornadoState.detail,tornadoState.timing);
  const violent=first(pr,r=>cape(r)>=2000 && shear(r)>=45);
  set('Violent tornado',violent,'Very broad environment screen only: CAPE ≥2000 J/kg and 0–6 km shear ≥45 kt. This cannot predict violent tornado occurrence and should defer to SPC/NWS guidance.');
  const hail=first(pr,r=>cape(r)>=1000 && shear(r)>=25);
