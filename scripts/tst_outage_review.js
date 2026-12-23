@@ -1,4 +1,4 @@
-/* Experimental TST only. No inferred tornado gusts or changes to historical fit. */
+/* Reviewed advisory diagnostics. No inferred tornado gusts or changes to historical fit. */
 (function(root){
 'use strict';
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
@@ -44,6 +44,7 @@ function stormRows(soundings,refl,now,assumed=55){
 const api={audit,stormRows,mean,analogue,ms,fresh};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(!root?.document)return;
+const env=root.document.currentScript?.dataset.environment==='PRD'?'PRD':'TST';
 root.cuTstOutageReview=api;
 let native=null, storms={},assumed=55;
 api.gust=(time,raw)=>audit(native?.hours?.find(r=>ms(r.time)===ms(time)),raw,Date.now());
@@ -53,7 +54,7 @@ const fmt=t=>new Date(ms(t)).toLocaleString('en-US',{timeZone:'America/Chicago',
 function setup(){
  const canvas=document.getElementById('live-forecast-chart');if(!canvas)return;
  const host=document.createElement('div');host.id='cu-tst-outage-review';host.style.cssText='margin:8px 0;padding:10px;border:1px solid #385b70;border-radius:8px;background:#102532;color:#dceaf2;font:12px Segoe UI,Arial';
- host.innerHTML='<b style="color:#8fdcff">TST · Outage forecast review</b><div>Magenta: independent model mean (at least 2). Conditional storm curve is excluded from the mean.</div><div>Wind fit unchanged pending historical CU event calibration: 40 mph → 3.1 feeders (target ~5); 55 → 15.5 (~15); 60 → 26.3 (~20), if all sites have the same gust. Storm sensitivity is the historical envelope × sampled echo fraction, not a calibrated forecast; it is drawn as max(baseline, sensitivity), not added.</div><label>Assumed convective gust: <select id="cu-tst-assumption" style="background:#213c4e;color:#fff;border:1px solid #547b91;border-radius:4px"><option>45</option><option selected>55</option><option>60</option><option>65</option></select> mph</label><div id="cu-tst-storm-status" style="color:#f4cf84"></div><div id="cu-tst-native-status"></div><div id="cu-tst-anomaly-status"></div>';
+ host.innerHTML='<b style="color:#8fdcff">'+env+' · Outage forecast review</b><div>Magenta: independent model mean (at least 2). Conditional storm curve is excluded from the mean.</div><div>Wind fit unchanged pending historical CU event calibration: 40 mph → 3.1 feeders (target ~5); 55 → 15.5 (~15); 60 → 26.3 (~20), if all sites have the same gust. Storm sensitivity is the historical envelope × sampled echo fraction, not a calibrated forecast; it is drawn as max(baseline, sensitivity), not added.</div><label>Assumed convective gust: <select id="cu-tst-assumption" style="background:#213c4e;color:#fff;border:1px solid #547b91;border-radius:4px"><option>45</option><option selected>55</option><option>60</option><option>65</option></select> mph</label><div id="cu-tst-storm-status" style="color:#f4cf84"></div><div id="cu-tst-native-status"></div><div id="cu-tst-anomaly-status"></div>';
  canvas.closest('.cu-chart-scroll')?.insertAdjacentElement('beforebegin',host);
  if(!host.isConnected)canvas.parentElement.insertAdjacentElement('beforebegin',host);
  let sounding=null,refl=[];

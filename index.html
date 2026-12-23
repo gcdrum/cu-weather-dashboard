@@ -810,7 +810,7 @@ window.cuV40UpdateOperationalWind=function(){
   }
   return null;
  }
- const usable=data.filter(x=>Number.isFinite(Number(x.max))&&x.t);
+ const usable=data.filter(x=>x.max!=null&&Number.isFinite(Number(x.max))&&x.t&&cuParseForecastTime(x.t)>=Date.now()-15*60000);
  if(!usable.length)return null;
  const latestPeak=usable.reduce((a,b)=>Number(b.max)>Number(a.max)?b:a);
  // A deterministic signature prevents repeated downloads of the same forecast field from becoming fake independent runs.
@@ -832,7 +832,9 @@ window.cuV40UpdateOperationalWind=function(){
  // V44: the newest HRRR snapshot drives the operational state. Older snapshots are
  // retained only as a consistency/trend diagnostic so a stale anomalous run cannot keep
  // the current threat elevated after the newest forecast backs off.
- const operational=usable.map(x=>({t:x.t,max:Number(x.max)}));
+ const audit=usable.map(x=>{const raw=Number(x.max),r=window.cuTstOutageReview?.gust(x.t,raw)||{value:raw,status:'unverified'};return {t:x.t,raw,...r};});
+ window.cuTstGustAudit=audit; window.cuTstOutageReview?.renderAnomalies?.(audit);
+ const operational=audit.map(x=>({t:x.t,max:x.value}));
  const opPeak=operational.reduce((a,b)=>b.max>a.max?b:a);
  const consensusPeak=consensus.length?consensus.reduce((a,b)=>b.max>a.max?b:a):opPeak;
  const spread=Math.abs(Number(latestPeak.max)-Number(consensusPeak.max));
@@ -874,7 +876,7 @@ window.cuV40UpdateOperationalWind=function(){
  const fmtLocal=t=>{try{return new Date(cuParseForecastTime(t)).toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return t}};
  const mins=first30?Math.round((first30.ms-now)/60000):null;
  const delta=mins==null?'—':(mins<0?'now':Math.floor(mins/60)+'h '+String(Math.abs(mins%60)).padStart(2,'0')+'m');
- const source='latest HRRR API snapshot';
+ const source='latest HRRR API snapshot, verified superseded-outlier correction where available';
  const historyLabel=hist.length>=3?'3-snapshot 50/30/20 reference':hist.length===2?'2-snapshot reference':'single snapshot';
  const state={latestPeak:Number(latestPeak.max),latestTime:latestPeak.t,distinctRuns:hist.length,operationalPeak:opPeak.max,operationalPeakTime:opPeak.t,consensusPeak:Number(consensusPeak.max),consistency,first30:hrrrFirst30?.x?.t||(longFirst30?new Date(longFirst30.ms).toISOString():null),timeTo30Minutes:mins,timing,severity,source,historyLabel,signature,hrrrEnd,longRangeFirst:longFirst30,longRangePeak:Number.isFinite(longPeak)?longPeak:null,governingPeak};
  window.cuV40OperationalWind=state;
@@ -885,7 +887,7 @@ window.cuV40UpdateOperationalWind=function(){
  threat('Wind gust',severity,detail,timing);
  if(diag)diag.innerHTML='<b style="color:#8fdcff">HRRR OPERATIONAL WIND</b><br>'+ 
    'Latest: <b>'+state.latestPeak.toFixed(1)+' mph</b> @ '+fmtLocal(state.latestTime)+'<br>'+ 
-   'Distinct forecast snapshots stored: <b>'+state.distinctRuns+'/3</b> · operational source: <b>newest snapshot</b><br>'+ 
+   'Distinct forecast snapshots stored: <b>'+state.distinctRuns+'/3</b> · operational source: <b>reviewed snapshot</b><br>'+ 
    'Operational peak: <b>'+state.operationalPeak.toFixed(1)+' mph</b> @ '+fmtLocal(state.operationalPeakTime)+'<br>'+
    'Recent-snapshot reference: <b>'+state.consensusPeak.toFixed(1)+' mph</b> · consistency: <b>'+state.consistency+'</b><br>'+ 
    (state.first30?'First ≥30 mph across combined horizon: <b>'+fmtLocal(state.first30)+'</b> · time to threshold: <b>'+delta+'</b><br>':'First ≥30 mph across combined horizon: <b>none</b><br>')+
@@ -1349,13 +1351,17 @@ function drawForecast(){
  }
  plotQualifiedArray(qImpact,'#73e6a0',[2,3],3);
  plotQualifiedArray(qIntegrated,'#ff9f43',[8,4],3.5);
- // Display mean of four model curves and two derived convective curves.
- // Derived curves are correlated; this is not independent-model consensus.
+ // Separate conditional HSLC sensitivity, never part of the independent model mean.
+ const hslcRows=times.map(t=>{const q=window.cuTstOutageReview?.storm(t);const base=hByHour.get(t.slice(0,13));return q&&Number.isFinite(q.impact)&&Number.isFinite(base)?{time:t,forecastFeeders:Math.max(base,q.impact)}:null;}).filter(Boolean);
+ const hsMap=new Map(hslcRows.map(r=>[r.time,r.forecastFeeders]));
+ plot(hslcRows,'#f8d36b',[4,3]); ctx.fillStyle='#f8d36b'; times.forEach((t,i)=>{if(hsMap.has(t)){ctx.beginPath();ctx.arc(x(i),y(hsMap.get(t)),3.5,0,Math.PI*2);ctx.fill();}});
+ window.cuTstHslcImpact=hslcRows;
+ // Independent weather-model mean; derived HRRR curves are excluded.
  const sixHourKey=v=>{const raw=String(v||'');const ms=Date.parse(/(?:Z|[+-]\d{2}:\d{2})$/i.test(raw)?raw:raw+'Z');return Number.isFinite(ms)?new Date(ms).toISOString().slice(0,13):null}; const sixSources=[g,n,h,rrfs].map(rows=>new Map(rows.map(r=>[sixHourKey(r.time),r.forecastFeeders]).filter(([k,v])=>k&&Number.isFinite(v))));
  const sixRows=times.map((t,i)=>{
-   const vals=sixSources.map(m=>m.get(sixHourKey(t))).concat([qImpact[i],qIntegrated[i]]);
+   const vals=sixSources.map(m=>m.get(sixHourKey(t)));
    const valid=vals.filter(Number.isFinite);
-   return valid.length?{time:t,forecastFeeders:valid.reduce((a,b)=>a+b,0)/valid.length,modelCount:valid.length,values:vals}:null;
+   return valid.length>=2?{time:t,forecastFeeders:valid.reduce((a,b)=>a+b,0)/valid.length,modelCount:valid.length,values:vals}:null;
  }).filter(Boolean);
  window.cuMainModelAverage=sixRows;
  window.cuAverageSourceRows={gfs:g,nam:n,hrrr:h,rrfs:rrfs,qualified:times.map((t,i)=>({time:t,forecastFeeders:qImpact[i]})),integrated:times.map((t,i)=>({time:t,forecastFeeders:qIntegrated[i]}))};
@@ -1683,7 +1689,7 @@ function drawForecast(){
  ctx.fillStyle='#161b20';ctx.strokeStyle='#68747b';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(legendX-12,legendY-17,legendW+24,62,7);ctx.fill();ctx.stroke();
  const entries=[
   ['GFS feeders','#a6b3bc',true],['NAM feeders','#64a5ff',true],['HRRR feeders','#0dd3de',true],['RRFS compare','#d7a6ff',true],
-  ['Qualified convective','#73e6a0',true],['HRRR integrated','#ff9f43',true],['All available curves (2–6)','#ff35cb',false]
+  ['Qualified convective','#73e6a0',true],['HRRR integrated','#ff9f43',true],['HSLC conditional sensitivity','#f8d36b',true],['Independent models (2–4)','#ff35cb',false]
  ];
  entries.forEach(([label,color,dashed],i)=>{const xx=legendX+(i%4)*205,yy=legendY+Math.floor(i/4)*26;if(color!=='transparent')line(xx,yy,xx+23,yy,color,2.5,dashed?[6,4]:[]);ctx.fillStyle='#e8edf1';ctx.font='11px Segoe UI,Arial';ctx.textAlign='left';ctx.fillText(label,xx+28,yy+4)});
  if(window.cuChartMode==='live'){canvas.style.display='block';document.getElementById('reference-chart').style.display='none'}
@@ -8519,7 +8525,8 @@ window.cuLightningDensityForecasts=[];
 
 
 
-<script defer src="scripts/tst_soundings.js" data-environment="PRD"></script>
+<script defer src="scripts/tst_soundings_review.js" data-environment="PRD"></script>
+<script defer src="scripts/tst_outage_review.js" data-environment="PRD"></script>
 
 
 
@@ -8645,7 +8652,7 @@ window.cuLightningDensityForecasts=[];
    const matches=found.length===row.modelCount&&Number.isFinite(computed)&&Math.abs(computed-row.forecastFeeders)<0.001;
    return '<tr><td>'+row.time.replace('T',' ')+'Z</td>'+vals.map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td>'+row.modelCount+'</td><td>'+fmt(row.forecastFeeders)+'</td><td>'+(found.length===0?'INPUTS UNAVAILABLE':matches?'MATCH':'CHECK INPUTS')+'</td></tr>';
   }).join('');
-  host.innerHTML='<summary style="cursor:pointer;font-weight:700">All-curve average audit · '+rows.length+' hourly points · peak '+fmt(peak.forecastFeeders)+' feeders · '+peak.modelCount+' models</summary><div style="overflow-x:auto;margin-top:8px"><table style="border-collapse:collapse;white-space:nowrap;width:100%;text-align:right"><thead><tr>'+['UTC hour','GFS','NAM','HRRR','RRFS','Qualified','Integrated','Count','Plotted mean','Check'].map(h=>'<th style="padding:5px;border-bottom:1px solid #526a7a">'+h+'</th>').join('')+'</tr></thead><tbody>'+trs+'</tbody></table></div><p>Average = sum of available GFS, NAM, HRRR, RRFS, qualified and integrated feeder-curve values ÷ available input count. A genuine modeled zero counts, while unavailable values are excluded. Qualified and integrated curves share HRRR information, so this is a display average, not an independent-model ensemble.</p>';
+  host.innerHTML='<summary style="cursor:pointer;font-weight:700">Independent-model average audit · '+rows.length+' hourly points · peak '+fmt(peak.forecastFeeders)+' feeders · '+peak.modelCount+' models</summary><div style="overflow-x:auto;margin-top:8px"><table style="border-collapse:collapse;white-space:nowrap;width:100%;text-align:right"><thead><tr>'+['UTC hour','GFS','NAM','HRRR','RRFS','Count','Plotted mean','Check'].map(h=>'<th style="padding:5px;border-bottom:1px solid #526a7a">'+h+'</th>').join('')+'</tr></thead><tbody>'+trs+'</tbody></table></div><p>Average = available GFS, NAM, HRRR and RRFS feeder estimates ÷ available model count (minimum 2). Genuine zeros count; unavailable values are excluded. Derived convective curves are excluded. Uncalibrated model comparison, not a probability-weighted forecast.</p>';
  }
  setInterval(render,2500);window.addEventListener('load',render);
 })();
@@ -8997,9 +9004,9 @@ window.cuLightningDensityForecasts=[];
   const hours=Math.max(0,Math.ceil((onset-now)/3600000));
   const detail=peak?'Verified model lightning density: '+peak.value+' flashes/km²/5 min':signals.length?'Native model lightning guidance; uncalibrated, Possible screening only':verified.length?'Verified forecast below threshold':provisional.length?'No positive lightning signal in the available native HRRR/RRFS forecast hours. Coverage can be incomplete.':'No usable native lightning guidance for upcoming hours.';
   const color={none:'#22c55e',waiting:'#4db8ff',possible:'#eab308',elevated:'#ff9b43',likely:'#ef4444',extreme:'#a855f7'}[level];
-  const display=label+(Number.isFinite(onset)?' · '+hours+' hr':'');
+  const display=label+(Number.isFinite(onset)?' - '+hours+' hr':'');
   if(status.textContent!==display)status.textContent=display;
-  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?'upcoming':level==='none'?'clear':'unknown';status.style.color=color;status.title=detail;
+  status.dataset.status=level;status.dataset.phase=Number.isFinite(onset)?(hours===0?'ongoing':'upcoming'):level==='none'?'clear':'unknown';status.style.color=color;status.title=detail;
   if(dot){dot.dataset.status=level;dot.style.backgroundColor=color;dot.title=detail;}
   const tooltip=row.querySelector('.threat-tooltip');
   if(tooltip&&tooltip.textContent!==detail)tooltip.textContent=detail;
