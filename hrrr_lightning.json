@@ -1,12 +1,26 @@
 {
   "model": "hrrr",
-  "cycle": "2026-12-23T03:00:00+00:00",
+  "cycle": "2026-12-23T08:00:00+00:00",
   "units": "unverified native GRIB field; not yet flashes/km2/5min",
   "status": "validation_required",
   "hours": [
     {
-      "time": "2026-12-23T04:00:00+00:00",
+      "time": "2026-12-23T08:00:00+00:00",
       "peak_raw": 0.0,
+      "field": "LTNG/LITNG",
+      "grib_metadata": {
+        "shortName": "ltng",
+        "name": "Lightning",
+        "units": "dimensionless",
+        "stepType": "instant",
+        "stepRange": "0"
+      },
+      "units_verified": false,
+      "source_cycle": "2026-12-23T08:00:00+00:00"
+    },
+    {
+      "time": "2026-12-23T09:00:00+00:00",
+      "peak_raw": 0.05,
       "field": "LTNG/LITNG",
       "grib_metadata": {
         "shortName": "ltng",
@@ -16,77 +30,7 @@
         "stepRange": "1"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-23T03:00:00+00:00"
-    },
-    {
-      "time": "2026-12-23T05:00:00+00:00",
-      "peak_raw": 0.168,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "2"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-23T03:00:00+00:00"
-    },
-    {
-      "time": "2026-12-23T06:00:00+00:00",
-      "peak_raw": 2.396,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "3"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-23T03:00:00+00:00"
-    },
-    {
-      "time": "2026-12-23T07:00:00+00:00",
-      "peak_raw": 2.15,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "4"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-23T03:00:00+00:00"
-    },
-    {
-      "time": "2026-12-23T08:00:00+00:00",
-      "peak_raw": 0.24,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "5"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-23T03:00:00+00:00"
-    },
-    {
-      "time": "2026-12-23T09:00:00+00:00",
-      "peak_raw": 0.18,
-      "field": "LTNG/LITNG",
-      "grib_metadata": {
-        "shortName": "ltng",
-        "name": "Lightning",
-        "units": "dimensionless",
-        "stepType": "instant",
-        "stepRange": "6"
-      },
-      "units_verified": false,
-      "source_cycle": "2026-12-23T03:00:00+00:00"
+      "source_cycle": "2026-12-23T08:00:00+00:00"
     },
     {
       "time": "2026-12-23T10:00:00+00:00",
@@ -231,22 +175,7 @@
   ],
   "checked_leads": [
     0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16
+    1
   ],
   "note": "Do not use raw values for operational threat classification until field and units are verified."
 }
