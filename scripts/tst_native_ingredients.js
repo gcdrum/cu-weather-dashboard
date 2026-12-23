@@ -1,4 +1,4 @@
-/* TST-only direct NOAA diagnostics, independent of official watch/forecast controllers. */
+/* Direct NOAA diagnostics, independent of official watch/forecast controllers. */
 (function(root){
 'use strict';
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
@@ -27,12 +27,13 @@ function firstMatch(feed,refl,now){
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={compare,firstMatch,supports};
 if(!root?.document)return;
+const env=root.document.currentScript?.dataset.environment==='PRD'?'PRD':'TST';
 const central=x=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(x));
 const fmt=v=>finite(v)?v.toFixed(0):'—';
 let data=null,refl=[];
 function setup(){
  const el=document.createElement('section');el.className='panel';el.id='cu-native-ingredients';
- el.innerHTML='<h2>Native HRRR ingredient fallback <span class="pill">TST · direct NOAA</span></h2><p id="ni-status" class="muted">Waiting for direct NOAA data.</p><div class="controls"><label>Sample location <select id="ni-site"></select></label><button id="ni-refresh">Refresh</button></div><p id="ni-timing" style="color:#f4cf84"></p><div style="overflow:auto"><table id="ni-table" style="width:100%;text-align:left;border-collapse:collapse"></table></div><p class="muted">Native model GRIB parameters, not a reconstructed Skew-T or hodograph. Supporting ingredients = surface CAPE 0–500 J/kg (strictly positive) and 0–1 km SRH ≥100 m²/s². Full HSLC/tornado screening also requires verified bulk shear and sounding information. Reflectivity is the Springfield area maximum, not an echo at the selected point. Nearby regional stations are contextual only. Official NWS alerts and outage calculations are unchanged.</p>';
+ el.innerHTML='<h2>Native HRRR ingredient fallback <span class="pill">'+env+' · direct NOAA</span></h2><p id="ni-status" class="muted">Waiting for direct NOAA data.</p><div class="controls"><label>Sample location <select id="ni-site"></select></label><button id="ni-refresh">Refresh</button></div><p id="ni-timing" style="color:#f4cf84"></p><div style="overflow:auto"><table id="ni-table" style="width:100%;text-align:left;border-collapse:collapse"></table></div><p class="muted">Native model GRIB parameters, not a reconstructed Skew-T or hodograph. Supporting ingredients = surface CAPE 0–500 J/kg (strictly positive) and 0–1 km SRH ≥100 m²/s². Full HSLC/tornado screening also requires verified bulk shear and sounding information. Reflectivity is the Springfield area maximum, not an echo at the selected point. Nearby regional stations are contextual only. Official NWS alerts and outage calculations are unchanged.</p>';
  const sound=document.getElementById('cu-tst-soundings');if(sound)sound.insertAdjacentElement('afterend',el);else document.body.append(el);
  const $=k=>el.querySelector('#ni-'+k);
  function render(){
