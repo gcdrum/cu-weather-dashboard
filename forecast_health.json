@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-24T22:56:21.690604+00:00",
+  "checked_at": "2026-12-25T03:09:13.263909+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-24T22:00:00+00:00",
-      "updated": "2026-12-24T22:51:38.601129+00:00",
-      "age_minutes": 4.7,
-      "hours": 1,
+      "cycle": "2026-12-25T02:00:00+00:00",
+      "updated": "2026-12-25T03:03:41.505283+00:00",
+      "age_minutes": 5.5,
+      "hours": 6,
       "expected_hours": 19,
-      "percent_complete": 5.3,
+      "percent_complete": 31.6,
       "state": "partial",
       "complete": false,
       "errors": [
-        "f09 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261224/conus/hrrr.t22z.wrfsfcf09.grib2.idx",
-        "f10 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261224/conus/hrrr.t22z.wrfsfcf10.grib2.idx",
-        "f11 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261224/conus/hrrr.t22z.wrfsfcf11.grib2.idx"
+        "03Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261225/conus/hrrr.t03z.wrfsfcf00.grib2.idx",
+        "03Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261225/conus/hrrr.t03z.wrfsfcf01.grib2.idx",
+        "03Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261225/conus/hrrr.t03z.wrfsfcf02.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2026-12-24T21:00:00+00:00",
-      "updated": "2026-12-24T22:55:34.922226+00:00",
-      "age_minutes": 0.8,
-      "hours": 18,
-      "expected_hours": 18,
-      "percent_complete": 100.0,
-      "state": "current",
-      "complete": true,
+      "cycle": "2026-12-25T00:00:00+00:00",
+      "updated": "2026-12-25T03:07:13.946954+00:00",
+      "age_minutes": 2.0,
+      "hours": 36,
+      "expected_hours": 60,
+      "percent_complete": 60.0,
+      "state": "partial",
+      "complete": false,
       "errors": []
     }
   }
