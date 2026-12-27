@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-27T07:15:46.586654+00:00",
+  "checked_at": "2026-12-27T14:35:40.474603+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-27T06:00:00+00:00",
-      "updated": "2026-12-27T07:11:36.892483+00:00",
-      "age_minutes": 4.2,
-      "hours": 11,
-      "expected_hours": 49,
-      "percent_complete": 22.4,
+      "cycle": "2026-12-27T13:00:00+00:00",
+      "updated": "2026-12-27T14:32:46.076327+00:00",
+      "age_minutes": 2.9,
+      "hours": 19,
+      "expected_hours": 19,
+      "percent_complete": 63.2,
       "state": "partial",
       "complete": false,
       "errors": [
-        "07Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261227/conus/hrrr.t07z.wrfsfcf00.grib2.idx",
-        "07Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261227/conus/hrrr.t07z.wrfsfcf01.grib2.idx",
-        "07Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261227/conus/hrrr.t07z.wrfsfcf02.grib2.idx"
+        "14Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261227/conus/hrrr.t14z.wrfsfcf00.grib2.idx",
+        "14Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261227/conus/hrrr.t14z.wrfsfcf01.grib2.idx",
+        "14Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261227/conus/hrrr.t14z.wrfsfcf02.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2026-12-27T03:00:00+00:00",
-      "updated": "2026-12-27T07:14:16.750208+00:00",
+      "cycle": "2026-12-27T12:00:00+00:00",
+      "updated": "2026-12-27T14:34:10.402701+00:00",
       "age_minutes": 1.5,
-      "hours": 18,
-      "expected_hours": 18,
-      "percent_complete": 100.0,
-      "state": "current",
-      "complete": true,
+      "hours": 31,
+      "expected_hours": 60,
+      "percent_complete": 51.7,
+      "state": "partial",
+      "complete": false,
       "errors": []
     }
   }
