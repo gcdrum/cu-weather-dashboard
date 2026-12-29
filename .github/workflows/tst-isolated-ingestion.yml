@@ -1,0 +1,51 @@
+name: TST isolated HRRR and RRFS ingestion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tst-isolated-ingestion.yml'
+      - 'scripts/tst_ingestion/**'
+  schedule:
+    - cron: '27,57 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: cu-tst-isolated-ingestion
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: timeout 180s python -m pip install --only-binary=:all: --retries 3 --timeout 20 requests numpy eccodes eccodeslib
+      - name: Validate isolated model code
+        run: |
+          python scripts/tst_ingestion/test_forecast_coverage.py
+          python scripts/tst_ingestion/test_forecast_ingestion.py
+          python -m py_compile scripts/tst_ingestion/*.py
+          node --check scripts/tst_ingestion_feed.js
+          node scripts/tst_ingestion/test_feed.cjs
+          python scripts/tst_ingestion/test_run_models.py
+      - name: Retrieve isolated HRRR and RRFS data
+        run: python scripts/tst_ingestion/run_models.py
+      - name: Publish only isolated test files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- tst-data/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh isolated TST HRRR and RRFS data'
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep 3
+          done
+          exit 1
