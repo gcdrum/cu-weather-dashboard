@@ -7,7 +7,8 @@ on:
       - '.github/workflows/tst-isolated-ingestion.yml'
       - 'scripts/tst_ingestion/**'
   schedule:
-    - cron: '27,57 * * * *'
+    - cron: '27 * * * *'
+    - cron: '57 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -33,9 +34,15 @@ jobs:
           python -m py_compile scripts/tst_ingestion/*.py
           node --check scripts/tst_ingestion_feed.js
           node scripts/tst_ingestion/test_feed.cjs
+          node scripts/test_tst_tornado_coverage.cjs
           python scripts/tst_ingestion/test_run_models.py
       - name: Retrieve isolated HRRR and RRFS data
         run: python scripts/tst_ingestion/run_models.py
+      - name: Refresh isolated full HRRR soundings
+        continue-on-error: true
+        run: |
+          timeout 120s python -m pip install 'metpy==1.7.1' 'numpy>=2,<3'
+          python scripts/tst_ingestion/refresh_soundings.py
       - name: Publish only isolated test files
         run: |
           git config user.name 'github-actions[bot]'
