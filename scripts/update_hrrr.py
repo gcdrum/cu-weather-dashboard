@@ -5,6 +5,7 @@ Requires: requests, numpy, eccodes, system libeccodes.
 import json, re, tempfile, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from forecast_coverage import lead_order, rows_for_cycle, wind_ok, samples_ok, gap_times, backfill_candidates, utc
 import numpy as np
 import requests
 from eccodes import (codes_grib_new_from_file, codes_get_array, codes_release, codes_get,
@@ -57,8 +58,8 @@ def get(url,**kw):
     for attempt in range(3):
         try:
             r=S.get(url,timeout=50,**kw);r.raise_for_status();return r
-        except (requests.RequestException,ValueError):
-            if attempt==2:raise
+        except (requests.RequestException,ValueError) as exc:
+            if getattr(getattr(exc,'response',None),'status_code',None)==404 or attempt==2:raise
             time.sleep(2*(attempt+1))
 def index_fields(root):
     lines=get(root+'.idx').text.splitlines();out=[]
@@ -116,7 +117,8 @@ def read_field_metadata(root,span):
 
 def reflectivity(lat,lon,v):
     valid=(lat>=35.5)&(lat<=39)&(lon>=-95.5)&(lon<=-91.5)&np.isfinite(v)&(v>=-35)&(v<=90)
-    # Negative dBZ denotes weak/no echoes, not a missing GRIB grid.\n    if not np.any(valid):raise ValueError('No valid regional REFC grid cells')
+    # Negative dBZ denotes weak/no echoes, not a missing GRIB grid.
+    if not np.any(valid):raise ValueError('No valid regional REFC grid cells')
     ids=np.flatnonzero(valid);peak=ids[int(np.argmax(v[valid]))]
     zones={}
     for name,(w,e,s,n) in ZONES.items():
@@ -135,25 +137,27 @@ def sample(lat,lon,v):
 def cycle_root(cycle,lead):
     return f'{ROOT}/hrrr.{cycle:%Y%m%d}/conus/hrrr.t{cycle:%H}z.wrfsfcf{lead:02d}.grib2'
 
-def process(cycle,lead):
+def process_wind(cycle,lead):
+    """Wind decoding is independent of REFC; do not fetch the same grid twice."""
     root=cycle_root(cycle,lead);fields=index_fields(root)
-    ref=choose(fields,'REFC');gust=choose(fields,'GUST');u=next((choose(fields,'UGRD') for _ in [0]),None);v=choose(fields,'VGRD')
-    # Disambiguate 10-m winds from other levels.
+    gust=choose(fields,'GUST')
     def wind_span(var):
-        for i,(start,line) in enumerate(fields):
-            if f':{var}:10 m above ground:' in line:
-                return start,fields[i+1][0]-1 if i+1<len(fields) else None
-        return None
+        return next(((start,fields[i+1][0]-1) for i,(start,line) in enumerate(fields[:-1]) if f':{var}:10 m above ground:' in line),None)
     u=wind_span('UGRD');v=wind_span('VGRD')
-    if not ref or not gust or not u or not v:raise ValueError('Missing REFC/GUST/10-m UGRD/VGRD in HRRR index')
-    a,b,c=read_field(root,ref);rf=reflectivity(a,b,c)
-    a,b,g=read_field(root,gust);gusts=sample(a,b,g)
-    a,b,uu=read_field(root,u);upts=sample(a,b,uu)
-    a,b,vv=read_field(root,v);vpts=sample(a,b,vv)
+    if not gust or not u or not v:raise ValueError('Missing GUST/10-m UGRD/VGRD in HRRR index')
+    a,b,g=read_field(root,gust); gusts=sample(a,b,g)
+    a,b,uu=read_field(root,u); upts=sample(a,b,uu)
+    a,b,vv=read_field(root,v); vpts=sample(a,b,vv)
     winds=[round((x*x+y*y)**.5,2) if x is not None and y is not None else None for x,y in zip(upts,vpts)]
-    valid=cycle+timedelta(hours=lead)
-    return ({'model':'hrrr','time':valid.isoformat(),'dbz':rf['dbz'],'zone':'regional','zones':rf['zones'],'peak':rf['peak'],'site_dbz':rf['site_dbz'],'cycle':cycle.isoformat(),'lead':lead},
-            {'time':valid.strftime('%Y-%m-%dT%H:%M'),'gust_ms':gusts,'wind_ms':winds})
+    row={'time':(cycle+timedelta(hours=lead)).strftime('%Y-%m-%dT%H:%M'),'gust_ms':gusts,'wind_ms':winds,'source_cycle':cycle.isoformat()}
+    if not wind_ok(row):raise ValueError('Incomplete 12-site wind samples')
+    return row
+
+def process(cycle,lead):
+    return process_reflectivity(cycle,lead),process_wind(cycle,lead)
+
+def ref_ok(row):
+    return samples_ok(row.get('site_dbz')) and all(isinstance(row.get('zones',{}).get(k),(int,float)) and np.isfinite(row['zones'][k]) for k in ZONES)
 
 def read_qlcs_cape(root, fields):
     """Optional native elevated CAPE at the central Springfield sounding point."""
@@ -186,6 +190,7 @@ def process_reflectivity(cycle, lead):
             'dbz':rf['dbz'],'zone':'regional','zones':rf['zones'],
             'peak':rf['peak'],'site_dbz':rf['site_dbz'],
             'cycle':cycle.isoformat(),'lead':lead}
+    if not ref_ok(row):raise ValueError('Incomplete 12-site / regional reflectivity samples')
     if rf['zones']['springfield_area'] is not None and rf['zones']['springfield_area'] >= 35:
         try:
             cape = read_qlcs_cape(root, fields)
@@ -265,21 +270,16 @@ def main():
         return
     candidate_path=Path('hrrr_reflectivity_pending.json')
     candidate=json.loads(candidate_path.read_text()) if candidate_path.exists() else {}
-    same=[r for r in old if r.get('cycle')==chosen.isoformat()]
-    if not same and candidate.get('cycle')==chosen.isoformat():
-        same=candidate.get('records',[])
+    same=[r for r in old if r.get('source_cycle',r.get('cycle'))==chosen.isoformat() and ref_ok(r)]
+    if candidate.get('cycle')==chosen.isoformat():
+        same=[r for r in candidate.get('records',[]) if r.get('cycle')==chosen.isoformat() and ref_ok(r)]+same
     bylead={int(r['lead']):r for r in same if isinstance(r.get('lead'),int)}
     bylead[first_lead]=first
     maxlead=48 if chosen.hour%6==0 else 18
-    # Bound per-run work: publish the first new hours quickly, fill remaining hours next run.
-    missing=[lead for lead in range(1,maxlead+1) if lead not in bylead]
-    # Prioritize the actual overnight Springfield storm window instead of
-    # spending the entire incremental budget on early forecast hours.
-    target_start=(hour+timedelta(days=1)).replace(hour=7)
-    target_end=(hour+timedelta(days=1)).replace(hour=14)
-    missing.sort(key=lambda lead:(0 if target_start<=chosen+timedelta(hours=lead)<=target_end else 1,lead))
-    # Try the prioritized leads, but do not let one unpublished hour block the cycle.
-    for lead in missing[:18]:
+    order=lead_order(chosen,now,maxlead)
+    missing=[lead for lead in order if lead not in bylead]
+    # Try consecutive valid hours, but do not let one unpublished hour block the cycle.
+    for lead in missing[:19]:
         try:
             bylead[lead]=process_reflectivity(chosen,lead)
             print(f'HRRR {chosen:%HZ} f{lead:02d}: REFC decoded',flush=True)
@@ -310,7 +310,17 @@ def main():
             else:
                 row.pop('qlcs_recent', None)
             merged[stamp] = row
+    # Repair missing/stale near-term valid hours from recent runs, bounded to six gaps.
+    for valid in gap_times(now,merged,ref_ok)[:6]:
+        for cycle,lead in list(backfill_candidates(chosen,valid,now,'hrrr'))[:2]:
+            try:
+                row=process_reflectivity(cycle,lead)
+                row['source_cycle']=cycle.isoformat()
+                merged[row['time']]=row
+                break
+            except Exception as exc:errors.append(f'backfill {cycle:%HZ} f{lead:02d} REFC: {exc}')
     cutoff=(now-timedelta(hours=1)).isoformat()
+    reflectivity_gaps=gap_times(now,merged,ref_ok)
     retained=[merged[k] for k in sorted(merged) if k>=cutoff]
     combined=sorted(others+retained,key=lambda r:(r['time'],r['model']))
     atomic_json(dest,combined)
@@ -322,34 +332,22 @@ def main():
     prior=json.loads(windpath.read_text()) if windpath.exists() else {}
     pending_path=Path('hrrr_pending.json')
     pending=json.loads(pending_path.read_text()) if pending_path.exists() else {}
-    source=prior if prior.get('cycle')==chosen.isoformat() else pending if pending.get('cycle')==chosen.isoformat() else {}
-    wind_hours={h['time']:h for h in source.get('hours',[]) if isinstance(h,dict) and 'time' in h}
-    # Wind is independent of REFC. Prioritize overnight coverage before
-    # filling early hours so a fresh cycle cannot leave the next storm window blank.
-    # Short cycles extend through f18; 00/06/12/18Z cycles extend through f48.
-    available_leads=range(0,maxlead+1)
-    missing_wind=[]
-    for lead in available_leads:
-        stamp=(chosen+timedelta(hours=lead)).strftime('%Y-%m-%dT%H:%M')
-        if stamp not in wind_hours: missing_wind.append(lead)
-    # Prioritize storm-window valid times through 13Z tomorrow, then near-term.
-    storm_start=(hour+timedelta(days=1)).replace(hour=7)
-    storm_end=(hour+timedelta(days=1)).replace(hour=13)
-    wind_leads=sorted(missing_wind,key=lambda lead:(0 if storm_start<=chosen+timedelta(hours=lead)<=storm_end else 1,lead))
-    # Probe additional leads when a preferred storm-window hour is unavailable.
+    wind_hours=rows_for_cycle(chosen,pending,prior,valid=wind_ok)
+    wind_leads=[lead for lead in order if (chosen+timedelta(hours=lead)).strftime('%Y-%m-%dT%H:%M') not in wind_hours]
     wind_successes=0
     for lead in wind_leads:
         try:
-            _,wind=process(chosen,lead)
+            wind=process_wind(chosen,lead)
             wind_hours[wind['time']]=wind
             wind_successes+=1
             print(f'HRRR {chosen:%HZ} f{lead:02d}: 12-site wind decoded',flush=True)
-            if wind_successes>=12: break
+            if wind_successes>=19: break
         except Exception as exc:
             errors.append(f'f{lead:02d} wind: {exc}')
             print('WARNING',errors[-1],flush=True)
             continue
-    if wind_hours:
+    wind_gaps=gap_times(now,{},wind_ok)
+    if wind_hours or prior.get('hours') or chosen:
         atomic_json('hrrr_pending.json',{'model':'hrrr','cycle':chosen.isoformat(),
             'updated':now.isoformat(),'hours':[wind_hours[k] for k in sorted(wind_hours)]})
         payload={'model':'hrrr','cycle':chosen.isoformat(),'updated':now.isoformat(),
@@ -365,39 +363,28 @@ def main():
         for row in payload['hours']:
             if isinstance(row,dict) and row.get('time'):
                 merged[row['time']]=dict(row,source_cycle=chosen.isoformat())
-        # Short HRRR cycles stop at f18. Fill the overnight window from the
-        # latest available 00/06/12/18Z extended cycle, without overwriting
-        # newer-cycle values already decoded for the same valid hour.
-        long_cycle=chosen.replace(hour=(chosen.hour//6)*6)
-        if long_cycle==chosen:
-            long_cycle-=timedelta(hours=6)
-        target_start=(now+timedelta(days=1)).replace(hour=7,minute=0,second=0,microsecond=0)
-        target_end=target_start+timedelta(hours=6)
-        for offset in range(7):
-            valid=target_start+timedelta(hours=offset)
-            stamp=valid.strftime('%Y-%m-%dT%H:%M')
-            lead=int((valid-long_cycle).total_seconds()//3600)
-            if stamp in merged or not 0<=lead<=48: continue
-            try:
-                _,wind=process(long_cycle,lead)
-                merged[stamp]=dict(wind,source_cycle=long_cycle.isoformat())
-                print(f'HRRR extended {long_cycle:%HZ} f{lead:02d}: overnight wind decoded',flush=True)
-            except Exception as exc:
-                errors.append(f'extended f{lead:02d} wind: {exc}')
-                print('WARNING',errors[-1],flush=True)
-                break
+        # Backfill the rolling 18-hour horizon, never relabeling the source cycle.
+        for valid in gap_times(now,merged,wind_ok)[:6]:
+            for cycle,lead in list(backfill_candidates(chosen,valid,now,'hrrr'))[:2]:
+                try:
+                    wind=process_wind(cycle,lead)
+                    merged[wind['time']]=wind
+                    break
+                except Exception as exc:errors.append(f'backfill {cycle:%HZ} f{lead:02d} wind: {exc}')
+        wind_gaps=gap_times(now,merged,wind_ok)
         cutoff=(now-timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M')
         payload['hours']=[merged[k] for k in sorted(merged) if k>=cutoff]
         payload['coverage_policy']='latest available value for each valid hour; source_cycle per hour'
         atomic_json(windpath,payload)
-    update_lightning_density(chosen, bylead.keys())
     atomic_json('hrrr_status.json',{'cycle':chosen.isoformat(),'updated':now.isoformat(),
                 'hours':len(records),'expected_hours':maxlead+1,
                 'last_lead':max(bylead),'wind_hours':len(wind_hours),
                 'complete':len(records)==maxlead+1 and len(wind_hours)==maxlead+1,
                 'reflectivity_complete':len(records)==maxlead+1,
                 'wind_complete':len(wind_hours)==maxlead+1,
-                'percent_complete':round(100*min(len(records),len(wind_hours))/(maxlead+1),1),'errors':errors})
+                'percent_complete':round(100*min(len(records),len(wind_hours))/(maxlead+1),1),
+                'rolling_18h':{'expected':19,'reflectivity_hours':19-len(reflectivity_gaps),'wind_hours':19-len(wind_gaps),'both_fields_hours':19-len(set(reflectivity_gaps+wind_gaps)), 'reflectivity_missing':[t.isoformat() for t in reflectivity_gaps],'wind_missing':[t.isoformat() for t in wind_gaps]},'errors':errors})
+    update_lightning_density(chosen, bylead.keys())
 
 
 def update_lightning_density(cycle, leads, output='hrrr_lightning.json'):

@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
+from forecast_coverage import lead_order, rows_for_cycle, rrfs_ok, wind_ok, samples_ok, gap_times, backfill_candidates, utc
 import requests
 import numpy as np
 from eccodes import codes_grib_new_from_file, codes_get_array, codes_release, codes_get
@@ -18,8 +19,8 @@ def fetch(url,**kw):
     for n in range(3):
         try:
             r=S.get(url,timeout=45,**kw);r.raise_for_status();return r
-        except requests.RequestException:
-            if n==2:raise
+        except requests.RequestException as exc:
+            if getattr(getattr(exc,'response',None),'status_code',None)==404 or n==2:raise
             time.sleep(2+n*2)
 def candidates(cycle,lead):
     d=cycle.strftime("%Y%m%d");h=cycle.strftime("%H")
@@ -179,6 +180,16 @@ def rrfs_lightning_diagnostic(cycle, indexed_urls):
     atomic('rrfs_lightning.json',result)
     print('RRFS LTNGSD: '+result['status'],flush=True)
 
+def decode_hour(cycle,lead,url,rows):
+    gust=sample(decode(url,span(rows,"GUST")))
+    ref=sample(decode(url,span(rows,"REFC")))
+    u=sample(decode(url,span(rows,"UGRD","10 m above ground")))
+    v=sample(decode(url,span(rows,"VGRD","10 m above ground")))
+    wind=[round((a*a+b*b)**.5,2) if a is not None and b is not None else None for a,b in zip(u,v)] if u and v else None
+    row={"time":(cycle+timedelta(hours=lead)).strftime("%Y-%m-%dT%H:%M"),"lead":lead,"gust_ms":gust,"wind_ms":wind,"site_dbz":ref,"source_cycle":cycle.isoformat()}
+    if not rrfs_ok(row):raise ValueError("Incomplete 12-site GUST/REFC/10-m U/V; retain prior complete hour instead")
+    return row
+
 def main():
     now=datetime.now(timezone.utc);hour=now.replace(minute=0,second=0,microsecond=0)
     errors=[];chosen=None;first_url=None
@@ -201,19 +212,17 @@ def main():
     # without replacing the active forecast prematurely.
     pending_path=Path("rrfs_pending.json")
     pending=json.loads(pending_path.read_text()) if pending_path.exists() else {}
-    source=old if old.get("cycle")==chosen.isoformat() else pending if pending.get("cycle")==chosen.isoformat() else {}
-    hours={r["time"]:r for r in source.get("hours",[]) if isinstance(r,dict) and "time" in r}
+    hours=rows_for_cycle(chosen,pending,old,valid=rrfs_ok)
     # RRFS 3-km 2dfld intermediate 3-hour cycles commonly expose an
     # 18-hour forecast; do not claim 60 missing hours for those cycles.
     maxlead=60 if chosen.hour%6==0 else 18
     newly_decoded = 0
-    missing_streak = 0
     # Probe indexes in parallel so unpublished hours do not consume minutes.
-    # Prioritize the near-term 24h forecast before the extended horizon.
-    missing_leads=[lead for lead in range(1,maxlead+1)
+    # Prioritize consecutive valid hours from now before historical cycle hours.
+    missing_leads=[lead for lead in lead_order(chosen,now,maxlead,first=1)
                    if (chosen+timedelta(hours=lead)).strftime("%Y-%m-%dT%H:%M") not in hours]
-    def probe(lead):
-        for candidate in candidates(chosen,lead):
+    def probe(lead,cycle=chosen):
+        for candidate in candidates(cycle,lead):
             try:
                 response=requests.get(candidate+'.idx',timeout=7,headers={'User-Agent':'CU-Weather-Dashboard/1.0'})
                 if response.status_code!=200:continue
@@ -231,52 +240,27 @@ def main():
         for future in as_completed(futures):
             lead,url,rows=future.result()
             if url:indexed[lead]=(url,rows)
-    # Lightning must probe all available leads, including wind hours already decoded.
-    lightning_indexed={1:(first_url,fields(first_url)),**indexed}
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        futures=[pool.submit(probe,lead) for lead in range(2,maxlead+1) if lead not in lightning_indexed]
-        for future in as_completed(futures):
-            lead,url,rows=future.result()
-            if url:lightning_indexed[lead]=(url,rows)
-    rrfs_lightning_diagnostic(chosen,lightning_indexed)
     print(f'RRFS index probe: {len(indexed)}/{min(36,len(missing_leads))} missing leads available',flush=True)
     if missing_leads and not indexed:errors.append('No newly published RRFS hours in current probe window')
     # Keep manual runs bounded, but allow useful catch-up without waiting for
     # several additional dispatches when the NOAA cycle is already published.
     max_new_per_run = 36
-    for lead in sorted(indexed):
-        stamp=(chosen+timedelta(hours=lead)).strftime("%Y-%m-%dT%H:%M")
-        if stamp in hours:continue
+    for lead in missing_leads:
+        if lead not in indexed:continue
         try:
-            url,rows=indexed.get(lead,(None,None))
-            if not url:
-                errors.append(f'f{lead:03d}: no published RRFS index at any supported path')
-                print('RRFS waiting:', errors[-1], flush=True)
-                # A missing lead may be a publication gap; try subsequent hours
-                # before concluding the entire forecast cycle is exhausted.
-                missing_streak += 1
-                if missing_streak < 2:
-                    continue
-                print('RRFS stopping after two consecutive unpublished forecast hours', flush=True)
-                break
-            gust=sample(decode(url,span(rows,"GUST")))
-            ref=sample(decode(url,span(rows,"REFC")))
-            u=sample(decode(url,span(rows,"UGRD","10 m above ground")))
-            v=sample(decode(url,span(rows,"VGRD","10 m above ground")))
-            wind=[round((a*a+b*b)**.5,2) if a is not None and b is not None else None for a,b in zip(u,v)] if u and v else None
-            if gust is None and ref is None and wind is None:raise ValueError("Required fields absent")
-            hours[stamp]={"time":stamp,"lead":lead,"gust_ms":gust,"wind_ms":wind,"site_dbz":ref}
-            missing_streak = 0
+            url,rows=indexed[lead]
+            row=decode_hour(chosen,lead,url,rows)
+            hours[row['time']]=row
             newly_decoded += 1
             print(f"RRFS {chosen:%HZ} f{lead:03d} decoded",flush=True)
         except Exception as exc:
             errors.append(f"f{lead:03d}: {exc}")
             print('RRFS decode warning:', errors[-1], flush=True)
-            break
-        # Bound each run's new decoding work while allowing incremental catch-up.
+            continue
         if newly_decoded >= max_new_per_run:break
     print(f"RRFS {chosen:%HZ}: {len(hours)}/{maxlead} hours available; {newly_decoded} newly decoded; errors={errors[:2]}", flush=True)
-    if hours:
+    gaps=gap_times(now,{},rrfs_ok)
+    if hours or old.get('hours') or chosen:
         atomic("rrfs_pending.json",{"model":"rrfs","cycle":chosen.isoformat(),"updated":now.isoformat(),
              "hours":[hours[k] for k in sorted(hours)]})
         payload={"model":"rrfs","cycle":chosen.isoformat(),"updated":now.isoformat(),
@@ -291,6 +275,16 @@ def main():
         for row in payload['hours']:
             if isinstance(row,dict) and row.get('time'):
                 merged[row['time']]=dict(row,source_cycle=chosen.isoformat())
+        for valid in gap_times(now,merged,rrfs_ok)[:6]:
+            for cycle,lead in list(backfill_candidates(chosen,valid,now,'rrfs'))[:2]:
+                try:
+                    _,url,rows=probe(lead,cycle)
+                    if not url:continue
+                    row=decode_hour(cycle,lead,url,rows)
+                    merged[row['time']]=row
+                    break
+                except Exception as exc:errors.append(f'backfill {cycle:%HZ} f{lead:03d}: {exc}')
+        gaps=gap_times(now,merged,rrfs_ok)
         cutoff=(now-timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M')
         payload['hours']=[merged[k] for k in sorted(merged) if k>=cutoff]
         payload['coverage_policy']='latest available value per valid hour; source_cycle per hour'
@@ -301,7 +295,7 @@ def main():
         refl=[]
         for row in payload['hours']:
             samples=row.get('site_dbz')
-            if not isinstance(samples,list) or not any(isinstance(v,(int,float)) for v in samples):
+            if not samples_ok(samples):
                 continue
             valid=[float(v) for v in samples if isinstance(v,(int,float))]
             refl.append({'model':'rrfs','time':row['time'],
@@ -314,5 +308,15 @@ def main():
             'points':payload['points'],'hours':refl})
         print(f'RRFS reflectivity: {len(refl)} valid CU-sampled forecast hours',flush=True)
 
-    atomic("rrfs_status.json",{"status":"partial" if hours else "unavailable","cycle":chosen.isoformat(),"updated":now.isoformat(),"hours":sum(1 for k in hours if chosen.strftime("%Y-%m-%d") and 1 <= round((datetime.fromisoformat(k)-chosen.replace(tzinfo=None)).total_seconds()/3600) <= maxlead),"expected_hours":maxlead,"percent_complete":round(100*min(maxlead,sum(1 for k in hours if 1 <= round((datetime.fromisoformat(k)-chosen.replace(tzinfo=None)).total_seconds()/3600) <= maxlead))/maxlead,1),"complete":sum(1 for k in hours if 1 <= round((datetime.fromisoformat(k)-chosen.replace(tzinfo=None)).total_seconds()/3600) <= maxlead)>=maxlead,"errors":errors})
+    count=sum(1 for k in hours if 1<=int((utc(k)-chosen).total_seconds()/3600)<=maxlead)
+    atomic("rrfs_status.json",{"status":"available" if count==maxlead else "partial" if count else "unavailable","cycle":chosen.isoformat(),"updated":now.isoformat(),"hours":count,"wind_hours":count,"expected_hours":maxlead,"percent_complete":round(100*count/maxlead,1),"complete":count==maxlead,"rolling_18h":{"expected":19,"matched_hours":19-len(gaps),"missing":[t.isoformat() for t in gaps]},"errors":errors})
+    # Lightning is a separate diagnostic; publish wind/reflectivity/status first.
+    # Lightning must probe all available leads, including wind hours already decoded.
+    lightning_indexed={1:(first_url,fields(first_url)),**indexed}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures=[pool.submit(probe,lead) for lead in range(2,maxlead+1) if lead not in lightning_indexed]
+        for future in as_completed(futures):
+            lead,url,rows=future.result()
+            if url:lightning_indexed[lead]=(url,rows)
+    rrfs_lightning_diagnostic(chosen,lightning_indexed)
 if __name__=="__main__":main()

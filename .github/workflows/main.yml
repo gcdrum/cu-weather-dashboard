@@ -6,6 +6,10 @@ on:
       - '.github/workflows/main.yml'
       - 'scripts/install_health_banner.py'
       - 'scripts/update_rrfs.py'
+      - 'scripts/update_hrrr.py'
+      - 'scripts/forecast_coverage.py'
+      - 'scripts/test_forecast_coverage.py'
+      - 'scripts/test_forecast_ingestion.py'
       - 'scripts/update_nam_reflectivity.py'
       - 'scripts/test_lightning_browser.cjs'
   workflow_dispatch:
@@ -13,6 +17,7 @@ on:
     # Off-hour, quarter-hour cadence to reduce GitHub scheduler congestion.
     # GitHub scheduled Actions are best-effort and may still be delayed or skipped.
     - cron: '17 * * * *'
+    - cron: '47 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -37,8 +42,12 @@ jobs:
           from eccodes import codes_grib_new_from_file, codes_get_array, codes_release, codes_get
           print('GRIB decoder import and Python dependencies verified')
           PY
+      - name: Validate forecast coverage and cycle provenance
+        run: |
+          python scripts/test_forecast_coverage.py
+          python scripts/test_forecast_ingestion.py
       - name: Refresh GFS every 3 hours (retain previous output on failure)
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '17 * * * *')
         run: |
           if [ $((10#$(date -u +%H) % 3)) -eq 0 ]; then python scripts/update_reflectivity.py || echo "GFS refresh failed; retaining previously published GFS data and continuing"; else echo "GFS skipped (3-hour cadence)"; fi
       - name: Refresh HRRR incrementally (latest REFC first)
