@@ -2,7 +2,7 @@ name: TST HRRR sounding and tornado environment
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 * * * *'
+    - cron: '37,57 * * * *'
   push:
     branches: [main]
     paths:
