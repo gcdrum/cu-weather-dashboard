@@ -24,7 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: timeout 180s python -m pip install --only-binary=:all: --retries 3 --timeout 20 requests numpy eccodes eccodeslib
+      - run: |
+          timeout 180s python -m pip install --only-binary=:all: --retries 3 --timeout 20 requests numpy eccodes eccodeslib
       - name: Validate isolated model code
         run: |
           python scripts/tst_ingestion/test_forecast_coverage.py
