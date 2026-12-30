@@ -26,7 +26,7 @@
   const fresh = r => age(r)>=0 && age(r)<=6 && Date.parse(r.time)>=Date.now()-3600000;
   const opts = (sel, entries, previous) => {sel.replaceChildren(...entries.map(([v,l])=>new Option(l,v))); if(entries.some(e=>e[0]===previous))sel.value=previous;};
   let data=null, refl=[], native=null, rrfs=null;
-  function tornadoForecastState(data, reflectivity, now=Date.now(), nativeData=null, rrfsData=null){
+  function tornadoForecastState(data, reflectivity, now=Date.now(), nativeData=null, rrfsData=null, allowNativeQuiet=false){
     const H=3600000,current=Math.floor(now/H)*H,end=now+18*H;
     const num=v=>typeof v==='number'&&Number.isFinite(v),stamp=v=>Date.parse(v);
     const cycleOK=v=>Number.isFinite(stamp(v))&&stamp(v)<=now&&now-stamp(v)<=6*H;
@@ -108,11 +108,25 @@
     // hour. A supportive or contradictory field anywhere blocks this shortcut.
     // The positive path above is unchanged. Never bridge a missing valid hour.
     const negativeHours=new Set();
+    const nativeQuietHours=new Set();
     for(const p of profiles){
       const t=stamp(p.time),e=echoByHour.get(t);
       if(!e||!['Strong shear; surface stable','Screen not met'].includes(p.screen)||e.zones.springfield_area>=35)continue;
-      if(Math.abs(stamp(p.cycle)-stamp(e.source_cycle||e.cycle))>H)continue;
-      negativeHours.add(t);
+      const pc=stamp(p.cycle),ec=stamp(e.source_cycle||e.cycle);
+      if(Math.abs(pc-ec)<=H){negativeHours.add(t);continue;}
+      // TST: a two-hour BUFKIT publication lag can be bridged only by
+      // fully numeric, fresh native HRRR zero SBCAPE + zero 0–3 km CAPE
+      // and independent RRFS quiet echoes in the identical valid hour.
+      // No relaxation of the positive tornado pathway.
+      if(!allowNativeQuiet||!noSignal||!nativeFresh||ec<pc||ec-pc>2*H||!rrfsByHour.has(t))continue;
+      if(!num(e.zones?.upstream_west)||!num(e.zones?.approach_west)||e.zones.upstream_west>=35||e.zones.approach_west>=35||
+         !Array.isArray(e.site_dbz)||e.site_dbz.length!==12||!e.site_dbz.every(num)||Math.max(...e.site_dbz)>=35)continue;
+      const candidates=(nativeData.hours||[]).find(x=>stamp(x.time)===t)?.cycles||[];
+      const near=candidates.filter(r=>cycleOK(r.cycle)&&stamp(r.cycle)>=pc&&Math.abs(stamp(r.cycle)-ec)<=H&&
+          ['sbcape','cin','cape03','srh01','srh03'].every(k=>num(r.sites?.ksgf?.[k]))).sort((a,b)=>stamp(b.cycle)-stamp(a.cycle));
+      const m=near[0]?.sites.ksgf;
+      if(!m||m.sbcape!==0||m.cape03!==0||p.metrics.sbcape!==0)continue;
+      nativeQuietHours.add(t);negativeHours.add(t);
     }
     let last=null;
     for(let t=current;t<=current+18*H;t+=H){if(!negativeHours.has(t))break;last=t;}
@@ -125,13 +139,13 @@
     const limitedClear=noSignal&&screenedHours>=6&&!adjacentComplete&&!complete;
     const clear=complete||adjacentComplete||limitedClear;
     const label=clear?'BELOW THRESHOLD':!usable?'WAITING FOR DATA':'INCOMPLETE DATA';
-    const horizon=contiguous+'/19 consecutive current/forward valid hours independently below threshold (full sounding and HRRR echo from cycles no more than one hour apart). ';
+    const horizon=contiguous+'/19 consecutive current/forward valid hours independently below threshold'+(nativeQuietHours.size?' (including '+nativeQuietHours.size+' hours corroborated by fresh zero-CAPE native HRRR and quiet HRRR/RRFS echoes; full profile lag up to two hours)':' (full sounding and HRRR echo from cycles no more than one hour apart)')+'. ';
     const outcome=complete?'No qualifying overlap in the screened HRRR forecast.':adjacentComplete?horizon+'Full screening window covered; no qualifying signal.':limitedClear?horizon+'Below threshold through '+fmt(last)+' CT only. Later hours remain unassessed; this is not a guarantee of tornado absence.':noSignal?'No qualifying signal in available fresh fields, but insufficient consecutive coverage for the preparation window.':'Incomplete or contradictory evidence; cannot rule out a threat.';
     return {status:clear?'none':'waiting',timing:{phase:clear?'clear':'unknown',label},detail:base+details+outcome};
   }
   // Independent model timing: official alerts remain separate context, never
   // promote, suppress, or replace the operational model-screen countdown.
-  window.cuGetTimedTornadoState=()=>tornadoForecastState(data,refl,Date.now(),native,rrfs);
+  window.cuGetTimedTornadoState=()=>tornadoForecastState(data,refl,Date.now(),native,rrfs,env==='TST');
   function publishTornado(){window.cuApplyTornadoForecastState?.(window.cuGetTimedTornadoState());}
   const labels=[['sbcape','SBCAPE','J/kg'],['cin','SBCIN','J/kg'],['cape03','0–3 km buoyancy','J/kg'],['lcl_m','Surface LCL','m AGL'],['srh01','0–1 km SRH','m²/s²'],['srh03','0–3 km SRH','m²/s²'],['shear01_kt','0–1 km shear','kt'],['shear03_kt','0–3 km shear','kt'],['shear06_kt','0–6 km shear','kt']];
   function line(c,points,color,width=1){if(!points.length)return;c.strokeStyle=color;c.lineWidth=width;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
