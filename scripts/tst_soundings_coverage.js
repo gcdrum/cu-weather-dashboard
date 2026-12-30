@@ -6,7 +6,7 @@
   host.id = 'cu-tst-soundings'; host.className = 'panel';
   host.innerHTML = `<h2>HRRR Soundings &amp; Tornado Environment <span class="pill">${env} · advisory diagnostic</span></h2>
     <p id="ts-status" role="status">Loading hourly model profiles…</p>
-    <p class="muted">Conditional environment screen, not a tornado probability or warning. The Tornado tile is independent model screening: qualifying local HRRR soundings plus Springfield-area reflectivity ≥35 dBZ at the same valid hour. Partial status separately reports fresh HRRR native fields and RRFS sampled echo coverage. A below-threshold label with an hour count applies only to the consecutive screened forecast window; adjacent cycles may be used for mutually negative evidence. Exact cycle preferred; newer-cycle native CAPE/SRH may corroborate a qualifying sounding within 2 hours. Other stations remain contextual. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
+    <p class="muted">Conditional environment screen, not a tornado probability or warning. The Tornado tile is independent model screening: qualifying local HRRR soundings plus Springfield-area reflectivity ≥35 dBZ at the same valid hour. Partial status separately reports fresh HRRR native fields and RRFS sampled echo coverage. The below-threshold coverage window is in the information tooltip; adjacent cycles may be used for mutually negative evidence. Exact cycle preferred; newer-cycle native CAPE/SRH may corroborate a qualifying sounding within 2 hours. Other stations remain contextual. <a href="https://www.weather.gov/sgf/">NWS Springfield</a> · <a href="https://www.spc.noaa.gov/products/outlook/">SPC official outlooks</a></p>
     <div class="controls"><label>Location <select id="ts-site"></select></label><label>Valid hour (Central) <select id="ts-hour"></select></label><button id="ts-reload">Refresh</button></div>
     <p id="ts-meta" class="muted"></p><p id="ts-spc"></p><p id="ts-timing"></p>
     <div id="ts-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px"></div>
@@ -124,7 +124,7 @@
     const adjacentComplete=noSignal&&contiguous===19;
     const limitedClear=noSignal&&screenedHours>=6&&!adjacentComplete&&!complete;
     const clear=complete||adjacentComplete||limitedClear;
-    const label=complete||adjacentComplete?'BELOW THRESHOLD':limitedClear?'BELOW THRESHOLD · '+screenedHours+'h':!usable?'WAITING FOR DATA':'INCOMPLETE DATA';
+    const label=clear?'BELOW THRESHOLD':!usable?'WAITING FOR DATA':'INCOMPLETE DATA';
     const horizon=contiguous+'/19 consecutive current/forward valid hours independently below threshold (full sounding and HRRR echo from cycles no more than one hour apart). ';
     const outcome=complete?'No qualifying overlap in the screened HRRR forecast.':adjacentComplete?horizon+'Full screening window covered; no qualifying signal.':limitedClear?horizon+'Below threshold through '+fmt(last)+' CT only. Later hours remain unassessed; this is not a guarantee of tornado absence.':noSignal?'No qualifying signal in available fresh fields, but insufficient consecutive coverage for the preparation window.':'Incomplete or contradictory evidence; cannot rule out a threat.';
     return {status:clear?'none':'waiting',timing:{phase:clear?'clear':'unknown',label},detail:base+details+outcome};

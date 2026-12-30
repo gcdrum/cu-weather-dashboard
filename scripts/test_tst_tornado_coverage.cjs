@@ -29,7 +29,7 @@ const negativeEchoes=full.map(time=>({...ref,time,source_cycle:newCycle}));
 const limited=negativeProfiles.slice(0,15),limitedEcho=negativeEchoes.slice(0,15);
 let result=f({sites:{ksgf:{hours:limited}}},limitedEcho,now,nat,rr);
 assert.equal(result.status,'none');
-assert.equal(result.timing.label,'BELOW THRESHOLD · 13h');
+assert.equal(result.timing.label,'BELOW THRESHOLD');
 assert.equal(result.detail.includes('Later hours remain unassessed'),true);
 assert.equal(f({sites:{ksgf:{hours:negativeProfiles}}},negativeEchoes,now,nat,rr).timing.label,'BELOW THRESHOLD');
 assert.equal(f({sites:{ksgf:{hours:limited}}},limitedEcho.filter((x,i)=>i!==1),now,nat,rr).timing.label,'INCOMPLETE DATA');
