@@ -103,7 +103,7 @@
     const usable=!!(echoByHour.size||profiles.length||nativeHours.length||rrfsByHour.size);
     const noSignal=usable&&!hEcho&&!rEcho&&!profileSignal&&!nativeSignal;
     const details=coverage+'/19 exact/retained-cycle full-profile matches; '+profiles.length+'/19 fresh full sounding hours; '+nativeHours.length+'/19 fresh native CAPE/SRH hours; '+echoByHour.size+'/19 HRRR reflectivity hours; '+rrfsByHour.size+'/19 RRFS 12-site echo hours. RRFS '+(rrfsByHour.size?(rEcho?'has sampled ≥35 dBZ echoes':'has no sampled ≥35 dBZ echoes'):'unavailable')+'; no RRFS vertical profile is used. ';
-    const label=complete?'NO MATCH · 18h':!usable?'WAITING FOR DATA':noSignal?'NO SIGNAL - PARTIAL':'PARTIAL DATA';
+    const label=complete?'BELOW THRESHOLD':!usable?'WAITING FOR DATA':'INCOMPLETE DATA';
     return {status:complete?'none':'waiting',timing:{phase:complete?'clear':'unknown',label},detail:base+details+(complete?'No qualifying overlap in the screened HRRR forecast.':noSignal?'No qualifying signal in available fresh fields; incomplete coverage cannot rule out a threat.':'Incomplete same-cycle coverage; cannot rule out a threat.')};
   }
   // Independent model timing: official alerts remain separate context, never
