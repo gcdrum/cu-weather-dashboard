@@ -1,7 +1,7 @@
 {
   "model": "hrrr",
   "cycle": "2026-12-30T17:00:00+00:00",
-  "updated": "2026-12-30T18:39:19.542218+00:00",
+  "updated": "2026-12-30T18:45:53.577570+00:00",
   "source": "NOAA HRRR wrfsfc GRIB2, 10-m U/V and surface gust (m/s)",
   "points": [
     {
