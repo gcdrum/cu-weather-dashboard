@@ -21,4 +21,19 @@ assert.equal(f({sites:{ksgf:{hours:[p]}}},[high],now,nat,rr).status,'possible');
 assert.equal(f({sites:{ksgf:{hours:[p]}}},[high],now,nat,rr).timing.label,'POSSIBLE - 1 hr');
 const full=Array.from({length:19},(_,i)=>new Date(Date.parse('2026-12-29T22:00:00Z')+i*3600000).toISOString());
 assert.equal(f({sites:{ksgf:{hours:full.map(time=>({...profile,time}))}}},full.map(time=>({...ref,time})),now,nat,rr).timing.label,'BELOW THRESHOLD');
+// One-hour cycle drift is accepted ONLY when both fields are negative,
+// no contradictory data exists, and coverage is contiguous from now.
+const newCycle='2026-12-29T21:00:00Z';
+const negativeProfiles=full.map(time=>({...profile,time}));
+const negativeEchoes=full.map(time=>({...ref,time,source_cycle:newCycle}));
+const limited=negativeProfiles.slice(0,15),limitedEcho=negativeEchoes.slice(0,15);
+let result=f({sites:{ksgf:{hours:limited}}},limitedEcho,now,nat,rr);
+assert.equal(result.status,'none');
+assert.equal(result.timing.label,'BELOW THRESHOLD · 13h');
+assert.equal(result.detail.includes('Later hours remain unassessed'),true);
+assert.equal(f({sites:{ksgf:{hours:negativeProfiles}}},negativeEchoes,now,nat,rr).timing.label,'BELOW THRESHOLD');
+assert.equal(f({sites:{ksgf:{hours:limited}}},limitedEcho.filter((x,i)=>i!==1),now,nat,rr).timing.label,'INCOMPLETE DATA');
+assert.equal(f({sites:{ksgf:{hours:limited}}},limitedEcho.map(x=>({...x,source_cycle:'2026-12-29T22:00:00Z'})),now,nat,rr).timing.label,'INCOMPLETE DATA');
+assert.equal(f({sites:{ksgf:{hours:limited}}},limitedEcho,now,nat,{hours:[{...rr.hours[0],site_dbz:Array(12).fill(50)}]}).timing.label,'INCOMPLETE DATA');
+assert.equal(f({sites:{ksgf:{hours:limited}}},[...limitedEcho,{...high,time:full[16]}],now,nat,rr).timing.label,'INCOMPLETE DATA');
 console.log('TST tornado positive gate, independent partial evidence, RRFS contextual echo, stale data and complete coverage tests passed');
