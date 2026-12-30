@@ -8,6 +8,8 @@ on:
       - 'scripts/update_rrfs.py'
       - 'scripts/update_nam_reflectivity.py'
       - 'scripts/test_lightning_browser.cjs'
+      - 'scripts/publish_forecast_changes.sh'
+      - 'scripts/test_publish_forecast_changes.sh'
   workflow_dispatch:
   schedule:
     # Off-hour, quarter-hour cadence to reduce GitHub scheduler congestion.
@@ -37,6 +39,8 @@ jobs:
           from eccodes import codes_grib_new_from_file, codes_get_array, codes_release, codes_get
           print('GRIB decoder import and Python dependencies verified')
           PY
+      - name: Verify concurrent forecast publication (local test only)
+        run: bash scripts/test_publish_forecast_changes.sh
       - name: Refresh GFS every 3 hours (retain previous output on failure)
         if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: |
@@ -132,6 +136,17 @@ jobs:
           Path('forecast_health.json').write_text(json.dumps(result, indent=2) + chr(10))
           print(json.dumps(result, indent=2))
           PYHEALTH
+      - name: Publish validated forecast JSON independently of browser integration test
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for f in reflectivity.json reflectivity_status.json hrrr_wind.json hrrr_pending.json hrrr_reflectivity_pending.json hrrr_status.json hrrr_lightning.json hrrr_lightning_extended.json rrfs_wind.json rrfs_reflectivity.json rrfs_pending.json rrfs_status.json rrfs_lightning.json forecast_health.json model_winds.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update NOAA GFS and HRRR numerical forecasts'
+            bash scripts/publish_forecast_changes.sh json
+          fi
       - name: Install dashboard freshness banner
         run: python scripts/install_health_banner.py
       - name: Guard absent RRFS diagnostic controls
@@ -210,23 +225,6 @@ jobs:
           }
           console.log('PASS all Lightning threat classifications; synthetic data never written to forecast JSON');
           JSLIGHT
-      - name: Publish validated forecast JSON independently of browser integration test
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for f in reflectivity.json reflectivity_status.json hrrr_wind.json hrrr_pending.json hrrr_reflectivity_pending.json hrrr_status.json hrrr_lightning.json hrrr_lightning_extended.json rrfs_wind.json rrfs_reflectivity.json rrfs_pending.json rrfs_status.json rrfs_lightning.json forecast_health.json model_winds.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update NOAA GFS and HRRR numerical forecasts'
-            for attempt in 1 2 3 4 5; do
-              if git push; then break; fi
-              git fetch origin main
-              git rebase -X ours origin/main || { git rebase --abort; exit 1; }
-              if [ "$attempt" -eq 5 ]; then echo 'Push retries exhausted'; exit 1; fi
-              sleep 3
-            done
-          fi
       - name: Browser smoke test lightning feed and threat classification
         if: github.event_name != 'schedule'
         run: |
@@ -244,13 +242,7 @@ jobs:
           git add index.html
           if ! git diff --cached --quiet; then
             git commit -m 'Publish browser-tested dashboard HTML'
-            for attempt in 1 2 3 4 5; do
-              if git push; then break; fi
-              git fetch origin main
-              git rebase -X ours origin/main || { git rebase --abort; exit 1; }
-              if [ "$attempt" -eq 5 ]; then echo 'Dashboard publish push retries exhausted'; exit 1; fi
-              sleep 3
-            done
+            bash scripts/publish_forecast_changes.sh html
           fi
       - name: Diagnose generated HTML runtime error locations
         if: failure()
