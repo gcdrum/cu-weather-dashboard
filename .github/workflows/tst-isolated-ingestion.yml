@@ -39,8 +39,12 @@ jobs:
           python -m py_compile scripts/tst_ingestion/*.py
           node --check scripts/tst_ingestion_feed.js
           node scripts/tst_ingestion/test_feed.cjs
+          node scripts/tst_ingestion/test_threat_repair.cjs
           node scripts/test_tst_tornado_coverage.cjs
           python scripts/tst_ingestion/test_run_models.py
+      - name: Refresh independent TST surface threat guidance
+        continue-on-error: true
+        run: python scripts/tst_ingestion/surface_threats.py
       - name: Retrieve isolated HRRR and RRFS data
         run: python scripts/tst_ingestion/run_models.py
       - name: Refresh isolated full HRRR soundings

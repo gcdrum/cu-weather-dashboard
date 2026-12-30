@@ -493,7 +493,7 @@ function compute(arr){const timeline=arr[0].time;const rows=[];for(let i=0;i<tim
 const valid=arr.filter(a=>a.time[i]===timeline[i]&&Number.isFinite(a.gust[i]));
 if(!valid.length)continue;
 const gusts=valid.map(a=>a.gust[i]),winds=valid.map(a=>a.wind[i]);
-rows.push({time:timeline[i],forecastFeeders:valid.reduce((sum,a)=>{const x=Math.max(0,(a.gust[i]-15)/5);return sum+Math.max(0,0.2431*(Math.exp(0.5216*x)-1))},0)/valid.length,max:Math.max(...gusts),mean:gusts.reduce((a,b)=>a+b,0)/gusts.length,wind:Math.max(...winds),p35:gusts.filter(v=>v>=35).length,p45:gusts.filter(v=>v>=45).length,p55:gusts.filter(v=>v>=55).length,count:valid.length,tempMin:Math.min(...valid.map(a=>Number(a.temp?.[i])).filter(Number.isFinite)),tempMax:Math.max(...valid.map(a=>Number(a.temp?.[i])).filter(Number.isFinite)),precipMax:Math.max(0,...valid.map(a=>Number(a.precip?.[i])).filter(Number.isFinite)),snowMax:Math.max(0,...valid.map(a=>Number(a.snow?.[i])).filter(Number.isFinite)),stormSites:valid.filter(a=>Number(a.code?.[i])>=95&&Number(a.code?.[i])<=99).length,precipCount:valid.filter(a=>Number.isFinite(Number(a.precip?.[i]))).length,
+rows.push({time:timeline[i],forecastFeeders:valid.reduce((sum,a)=>{const x=Math.max(0,(a.gust[i]-15)/5);return sum+Math.max(0,0.2431*(Math.exp(0.5216*x)-1))},0)/valid.length,max:Math.max(...gusts),mean:gusts.reduce((a,b)=>a+b,0)/gusts.length,wind:Math.max(...winds),p35:gusts.filter(v=>v>=35).length,p45:gusts.filter(v=>v>=45).length,p55:gusts.filter(v=>v>=55).length,count:valid.length,tempMin:Math.min(...valid.map(a=>a.temp?.[i]).filter(Number.isFinite)),tempMax:Math.max(...valid.map(a=>a.temp?.[i]).filter(Number.isFinite)),precipMax:valid.some(a=>Number.isFinite(a.precip?.[i]))?Math.max(...valid.map(a=>a.precip?.[i]).filter(Number.isFinite)):null,snowMax:Math.max(0,...valid.map(a=>a.snow?.[i]).filter(Number.isFinite)),stormSites:valid.filter(a=>Number(a.code?.[i])>=95&&Number(a.code?.[i])<=99).length,precipCount:valid.filter(a=>Number.isFinite(a.precip?.[i])).length,
  coverage35:gusts.filter(v=>v>=35).length/valid.length,
  coverage45:gusts.filter(v=>v>=45).length/valid.length,
  coverage55:gusts.filter(v=>v>=55).length/valid.length,
@@ -605,6 +605,8 @@ function cuPhaseForTime(ms){
 }
 function threat(name,status,txt,timing){const rows=[...document.querySelectorAll('.threat-row')];const row=rows.find(r=>r.querySelector('.threat-name')?.dataset.threatKey===name || r.querySelector('.threat-name')?.textContent===name);if(!row)return;row.querySelector('.threat-dot').dataset.status=status;row.querySelector('.threat-tooltip').textContent=txt;const b=row.querySelector('.threat-time');if(b){b.dataset.status=status;if(timing){b.dataset.phase=timing.phase||'unknown';b.textContent=timing.label||'NOT EVALUATED'}else{b.dataset.phase=status==='none'?'clear':'unknown';b.textContent=status==='none'?'CLEAR · 0–48h':'NOT EVALUATED'}}}
 window.cuApplyTornadoForecastState=s=>threat('Tornado',s.status,s.detail,s.timing);
+window.cuTstApplyThreat=threat;
+window.cuTstThreatTime={parse:cuParseForecastTime,phase:cuPhaseForTime};
 function cuFirstThreshold(sets,key,threshold){const now=Date.now()-36e5;const a=sets.flatMap(c=>c.rows||[]).filter(r=>Number(r[key])>=threshold).map(r=>({r,ms:cuParseForecastTime(r.time)})).filter(x=>Number.isFinite(x.ms)&&x.ms>=now).sort((a,b)=>a.ms-b.ms);return a[0]||null}
 function updateThreats(){const sets=Object.values(cache).filter(c=>c.rows?.length);if(!sets.length)return;
 const max=Math.max(...sets.flatMap(c=>c.rows.map(r=>r.max)));const exposed=Math.max(...sets.flatMap(c=>c.rows.map(r=>r.p45)));
@@ -903,12 +905,14 @@ window.cuV40UpdateOperationalWind=function(){
 window.cuV41UpdateConvectiveHazards=function(){
  const qs=window.cuHRRRConvectiveQualificationState||null;
  if(!qs || qs.state==='loading' || qs.state==='idle'){
+   if(window.cuTstThreatRepair?.convective())return null;
    const why=qs?.reason||'Waiting for HRRR 15-minute convective qualification data.';
    threat('Straight-line wind','waiting',why,{phase:'waiting',label:'WAITING FOR HRRR'});
    threat('Microburst / downburst','waiting',why,{phase:'waiting',label:'WAITING FOR HRRR'});
    return null;
  }
  if(qs.state!=='ready'){
+   if(window.cuTstThreatRepair?.convective())return null;
    const why=qs.reason||'Required HRRR/CAPE/DCAPE fields are unavailable.';
    threat('Straight-line wind','unknown',why,{phase:'unknown',label:'DATA UNAVAILABLE'});
    threat('Microburst / downburst','unknown',why,{phase:'unknown',label:'DATA UNAVAILABLE'});
@@ -2818,6 +2822,9 @@ result.innerHTML=parts.map(x=>'<p style="margin:7px 0">'+x+'</p>').join('');
 (function(){
 'use strict';
 const VERSION='V46';
+const threat=(...args)=>window.cuTstApplyThreat(...args);
+const cuParseForecastTime=t=>window.cuTstThreatTime.parse(t);
+const cuPhaseForTime=t=>window.cuTstThreatTime.phase(t);
 let timer=null;
 function fmtTime(ms){
  if(!Number.isFinite(ms))return 'unknown time';
@@ -2827,7 +2834,7 @@ function getFloodState(){
  const c=window.cuSurfaceWindCache||{};
  const modelSets=Object.entries(c).filter(([k,v])=>Array.isArray(v?.rows)&&v.rows.length);
  const all=modelSets.flatMap(([model,v])=>v.rows.map(r=>({...r,_model:model.toUpperCase()})));
- const usable=all.filter(r=>Number(r.precipCount)>=10&&Number.isFinite(Number(r.precipMax)));
+ const usable=all.filter(r=>Number(r.precipCount)>=10&&Number.isFinite(r.precipMax));
  const models=[...new Set(usable.map(r=>r._model))];
  if(!modelSets.length)return {state:'waiting',reason:'No surface-model rows have loaded yet.',models:[],usable:0,total:0};
  if(!usable.length)return {state:'failed',reason:'Surface forecasts loaded, but no hourly precipitation row has usable coverage at ≥10 of 12 sampled sites.',models:[],usable:0,total:all.length};
@@ -2836,6 +2843,9 @@ function getFloodState(){
  if(!future.length)return {state:'failed',reason:'Precipitation fields exist, but no usable current/future hourly rows were found.',models,usable:usable.length,total:all.length};
  const peak=future.reduce((a,b)=>b.p>a.p?b:a,future[0]);
  const hit=future.find(x=>x.p>=0.50)||null;
+ const firstHour=Math.floor(Date.now()/3600000)*3600000;
+ const sufficient=models.some(model=>{const times=new Set(future.filter(x=>x.r._model===model).map(x=>x.ms));return Array.from({length:6},(_,i)=>firstHour+i*3600000).every(t=>times.has(t));});
+ if(!hit&&!sufficient)return {state:'failed',reason:'No model has six consecutive current/forecast hours with at least 10/12 precipitation samples.',models,usable:usable.length,total:all.length};
  return {state:'ready',models,usable:usable.length,total:all.length,peak,hit};
 }
 function renderFloodDiagnostic(st){
@@ -2846,12 +2856,13 @@ function renderFloodDiagnostic(st){
  else{
    h+='<b>Status:</b> READY · models: '+st.models.join(' / ')+'<br>';
    h+='<b>Usable hourly rows:</b> '+st.usable+' / '+st.total+' (each requires ≥10/12 sites with precipitation)<br>';
-   h+='<b>Maximum modeled 1-hour precipitation:</b> '+st.peak.p.toFixed(2)+' in · '+st.peak.r._model+' @ '+fmtTime(st.peak.ms)+' CDT<br>';
-   h+='<b>First ≥0.50 in/hr:</b> '+(st.hit?st.hit.r._model+' @ '+fmtTime(st.hit.ms)+' CDT':'none in current forecast window');
+   h+='<b>Maximum modeled 1-hour precipitation:</b> '+st.peak.p.toFixed(2)+' in · '+st.peak.r._model+' @ '+fmtTime(st.peak.ms)+' CT<br>';
+   h+='<b>First ≥0.50 in/hr:</b> '+(st.hit?st.hit.r._model+' @ '+fmtTime(st.hit.ms)+' CT':'none in current forecast window');
  }
  el.innerHTML=h;
 }
 function updateFlooding(){
+ const repaired=window.cuTstThreatRepair?.flood();if(repaired)return repaired;
  const st=getFloodState();
  renderFloodDiagnostic(st);
  if(st.state==='waiting'){
@@ -2860,7 +2871,7 @@ function updateFlooding(){
    threat('Flooding','unknown',VERSION+' authoritative flooding controller: '+st.reason,{phase:'unknown',label:'DATA INCOMPLETE'});
  }else if(st.hit){
    const timing=cuPhaseForTime(st.hit.ms)||{phase:'unknown',label:'NOT EVALUATED'};
-   threat('Flooding','possible',VERSION+' rainfall-rate screen. Maximum sampled 1-hour precipitation '+st.peak.p.toFixed(2)+' in. First ≥0.50 in/hr is '+st.hit.r._model+' at '+fmtTime(st.hit.ms)+' CDT. This does not include soil saturation, antecedent rainfall, drainage, or flash-flood guidance.',timing);
+   threat('Flooding','possible',VERSION+' rainfall-rate screen. Maximum sampled 1-hour precipitation '+st.peak.p.toFixed(2)+' in. First ≥0.50 in/hr is '+st.hit.r._model+' at '+fmtTime(st.hit.ms)+' CT. This does not include soil saturation, antecedent rainfall, drainage, or flash-flood guidance.',timing);
  }else{
    threat('Flooding','none',VERSION+' rainfall-rate screen. Usable precipitation data are present. Maximum sampled 1-hour precipitation '+st.peak.p.toFixed(2)+' in; no sampled point reaches the 0.50 in/hr screening threshold. This does not include soil saturation, antecedent rainfall, drainage, or flash-flood guidance.',{phase:'clear',label:'BELOW THRESHOLD'});
  }
@@ -7986,76 +7997,7 @@ window.cuLightningDensityForecasts=[];
 })();
 </script>
 
-<script id="cu-freezing-temperature-light">
-(()=>{
- const KEY='Ambient below 32°F';
- let current=null, low=null, lowTime='', updated=0, source='Open-Meteo forecast, central Springfield';
- function render(){
-  const anchor=document.querySelector('[data-threat-key="Extreme heat"]')||
-               document.querySelector('[data-threat-key="Lightning"]');
-  const host=anchor?.closest('.threat-row');
-  if(!host)return;
-  let row=document.getElementById('cu-freezing-temp-row');
-  if(!row){
-   row=host.cloneNode(true);row.id='cu-freezing-temp-row';
-   row.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-   const heading=row.querySelector('[data-threat-key]');
-   if(!heading)return;
-   heading.textContent=KEY;heading.setAttribute('data-threat-key',KEY);
-   host.parentElement.insertBefore(row,host.nextSibling);
-  }
-  const status=row.querySelector('.threat-time'),dot=row.querySelector('.threat-dot');
-  const fresh=Date.now()-updated<30*60000&&updated>0;
-  const actual=fresh&&Number.isFinite(current)?current:null;
-  const forecast=fresh&&Number.isFinite(low)?low:null;
-  const lowest=[actual,forecast].filter(Number.isFinite);
-  const min=lowest.length?Math.min(...lowest):null;
-  const extreme=min!==null&&min<10,severe=min!==null&&min<20,freezing=min!==null&&min<32;
-  const level=min===null?'waiting':extreme?'extreme':severe?'likely':freezing?'elevated':'none';
-  const color=min===null?'#4db8ff':extreme?'#a855f7':severe?'#ef4444':freezing?'#ff9b43':'#22c55e';
-  const upcoming=freezing&&(actual===null||actual>=32);
-  const state=min===null?'WAITING':upcoming?(extreme?'UPCOMING EXTREME COLD':severe?'UPCOMING HARD':'UPCOMING'):extreme?'EXTREME':severe?'LIKELY':freezing?'FREEZING NOW':'BELOW THRESHOLD';
-  const detail='Current: '+(actual===null?'unavailable':actual.toFixed(1)+'°F')+
-    ' | Forecast low through 8 AM: '+(forecast===null?'unavailable':forecast.toFixed(1)+'°F'+(lowTime?' at '+lowTime:''))+
-    ' | Source: '+source+' | Thresholds: below 32°F elevated, below 20°F likely, below 10°F extreme. Forecast is not an observed temperature.';
-  if(status){status.textContent=state+(forecast!==null?' · '+forecast.toFixed(0)+'°F LOW':'');
-   status.dataset.status=level;status.style.color=color;status.title=detail;}
-  if(dot){dot.dataset.status=level;dot.style.backgroundColor=color;dot.title=detail;}
-  const info=row.querySelector('.threat-info, .info-btn, button[aria-label*="info" i], button');
-  if(info){info.title=detail;info.setAttribute('aria-label','Ambient freezing details: '+detail);
-   if(!info.dataset.cuFreezeBound){info.dataset.cuFreezeBound='1';info.addEventListener('click',e=>{
-    e.preventDefault();e.stopImmediatePropagation();window.alert(detail);
-   },true);}}
- }
- async function update(){
-  try{
-   const url='https://api.open-meteo.com/v1/forecast?latitude=37.209&longitude=-93.292&current=temperature_2m&hourly=temperature_2m&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=2';
-   const response=await fetch(url,{cache:'no-store'});
-   if(!response.ok)throw Error('temperature HTTP '+response.status);
-   const data=await response.json();
-   if(data.current_units?.temperature_2m!=='°F'||data.hourly_units?.temperature_2m!=='°F')throw Error('Unexpected temperature units');
-   const observed=Number(data.current?.temperature_2m);
-   const localNow=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-   const parts=Object.fromEntries(localNow.map(p=>[p.type,p.value]));
-   const today=parts.year+'-'+parts.month+'-'+parts.day;
-   const start=Number(parts.hour)<8?today+'T00:00':today+'T'+String(parts.hour).padStart(2,'0')+':00';
-   const endDay=new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)+(Number(parts.hour)<8?0:1))).toISOString().slice(0,10);
-   const end=endDay+'T08:00';
-   let best=null,when='';
-   (data.hourly?.time||[]).forEach((t,i)=>{
-    if(t<start||t>end)return;
-    const v=data.hourly.temperature_2m?.[i];
-    if(typeof v==='number'&&Number.isFinite(v)&&(best===null||v<best)){best=v;when=t;}
-   });
-   if(!Number.isFinite(observed)&&best===null)throw Error('No usable temperature values');
-   current=Number.isFinite(observed)?observed:null;low=best;lowTime=when?when.slice(11,16)+' CT':'';
-   updated=Date.now();
-  }catch(e){console.warn('Ambient freeze forecast',e);current=null;low=null;updated=0;}
-  render();
- }
- render();update();setInterval(update,10*60000);setInterval(render,5000);
-})();
-</script>
+<script defer src="scripts/tst_threat_repair.js?v=1"></script>
 <script defer src="scripts/tst_soundings_coverage.js?v=4"></script>
 <script defer src="scripts/tst_outage_passage.js?v=2"></script>
 <script defer src="scripts/tst_native_ingredients.js?v=1"></script>
