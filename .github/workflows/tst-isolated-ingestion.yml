@@ -1,6 +1,10 @@
 name: TST isolated HRRR and RRFS ingestion
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['NOAA Reflectivity and HRRR Wind Update']
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -16,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 23
     steps:
