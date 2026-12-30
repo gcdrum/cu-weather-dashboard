@@ -1,10 +1,10 @@
 {
   "status": "partial",
-  "cycle": "2026-12-30T12:00:00+00:00",
-  "updated": "2026-12-30T15:09:16.622374+00:00",
-  "hours": 36,
-  "expected_hours": 60,
-  "percent_complete": 60.0,
+  "cycle": "2026-12-30T15:00:00+00:00",
+  "updated": "2026-12-30T16:35:07.438076+00:00",
+  "hours": 8,
+  "expected_hours": 18,
+  "percent_complete": 44.4,
   "complete": false,
   "errors": []
 }
