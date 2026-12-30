@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T11:23:15.169328+00:00",
+  "checked_at": "2026-12-30T16:41:45.998083+00:00",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-30T10:00:00+00:00",
-      "updated": "2026-12-30T11:22:01.896182+00:00",
-      "hours": 16,
+      "cycle": "2026-12-30T15:00:00+00:00",
+      "updated": "2026-12-30T16:40:03.727375+00:00",
+      "hours": 19,
       "expected_hours": 19,
-      "last_lead": 16,
-      "wind_hours": 17,
-      "complete": false,
-      "reflectivity_complete": false,
-      "wind_complete": false,
-      "percent_complete": 84.2,
+      "last_lead": 18,
+      "wind_hours": 19,
+      "complete": true,
+      "reflectivity_complete": true,
+      "wind_complete": true,
+      "percent_complete": 100.0,
       "rolling_18h": {
         "expected": 19,
         "reflectivity_hours": 19,
@@ -22,32 +22,29 @@
         "wind_missing": []
       },
       "errors": [
-        "11Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t11z.wrfsfcf00.grib2.idx",
-        "11Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t11z.wrfsfcf01.grib2.idx",
-        "11Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t11z.wrfsfcf02.grib2.idx",
-        "11Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t11z.wrfsfcf03.grib2.idx",
-        "f12 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t10z.wrfsfcf12.grib2.idx",
-        "f17 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t10z.wrfsfcf17.grib2.idx",
-        "f18 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t10z.wrfsfcf18.grib2.idx",
-        "f12 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t10z.wrfsfcf12.grib2.idx",
-        "f18 wind: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t10z.wrfsfcf18.grib2.idx"
+        "16Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf00.grib2.idx",
+        "16Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf01.grib2.idx",
+        "16Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf02.grib2.idx",
+        "16Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf03.grib2.idx"
       ],
       "source": "TST native update",
       "attempt": "completed"
     },
     "rrfs": {
-      "status": "available",
-      "cycle": "2026-12-30T09:00:00+00:00",
-      "updated": "2026-12-30T11:23:03.761441+00:00",
-      "hours": 18,
-      "wind_hours": 18,
+      "status": "partial",
+      "cycle": "2026-12-30T15:00:00+00:00",
+      "updated": "2026-12-30T16:41:05.542714+00:00",
+      "hours": 12,
+      "wind_hours": 12,
       "expected_hours": 18,
-      "percent_complete": 100.0,
-      "complete": true,
+      "percent_complete": 66.7,
+      "complete": false,
       "rolling_18h": {
         "expected": 19,
-        "matched_hours": 19,
-        "missing": []
+        "matched_hours": 18,
+        "missing": [
+          "2026-12-31T10:00:00+00:00"
+        ]
       },
       "errors": [],
       "source": "TST native update",
@@ -71,7 +68,7 @@
     "forecast_health.json": true
   },
   "soundings": {
-    "checked_at": "2026-12-30T11:23:29.089672+00:00",
+    "checked_at": "2026-12-30T16:41:59.350743+00:00",
     "status": "partial",
     "attempt": "completed"
   }
