@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T16:41:45.998083+00:00",
+  "checked_at": "2026-12-30T18:40:30.756395+00:00",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-30T15:00:00+00:00",
-      "updated": "2026-12-30T16:40:03.727375+00:00",
+      "cycle": "2026-12-30T17:00:00+00:00",
+      "updated": "2026-12-30T18:39:19.542218+00:00",
       "hours": 19,
       "expected_hours": 19,
       "last_lead": 18,
@@ -15,35 +15,41 @@
       "percent_complete": 100.0,
       "rolling_18h": {
         "expected": 19,
-        "reflectivity_hours": 19,
-        "wind_hours": 19,
-        "both_fields_hours": 19,
-        "reflectivity_missing": [],
-        "wind_missing": []
+        "reflectivity_hours": 18,
+        "wind_hours": 18,
+        "both_fields_hours": 18,
+        "reflectivity_missing": [
+          "2026-12-31T12:00:00+00:00"
+        ],
+        "wind_missing": [
+          "2026-12-31T12:00:00+00:00"
+        ]
       },
       "errors": [
-        "16Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf00.grib2.idx",
-        "16Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf01.grib2.idx",
-        "16Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf02.grib2.idx",
-        "16Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t16z.wrfsfcf03.grib2.idx"
+        "18Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t18z.wrfsfcf00.grib2.idx",
+        "18Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t18z.wrfsfcf01.grib2.idx",
+        "18Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t18z.wrfsfcf02.grib2.idx",
+        "18Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261230/conus/hrrr.t18z.wrfsfcf03.grib2.idx"
       ],
       "source": "TST native update",
       "attempt": "completed"
     },
     "rrfs": {
-      "status": "partial",
+      "status": "available",
       "cycle": "2026-12-30T15:00:00+00:00",
-      "updated": "2026-12-30T16:41:05.542714+00:00",
-      "hours": 12,
-      "wind_hours": 12,
+      "updated": "2026-12-30T18:40:09.570071+00:00",
+      "hours": 18,
+      "wind_hours": 18,
       "expected_hours": 18,
-      "percent_complete": 66.7,
-      "complete": false,
+      "percent_complete": 100.0,
+      "complete": true,
       "rolling_18h": {
         "expected": 19,
-        "matched_hours": 18,
+        "matched_hours": 16,
         "missing": [
-          "2026-12-31T10:00:00+00:00"
+          "2026-12-31T10:00:00+00:00",
+          "2026-12-31T11:00:00+00:00",
+          "2026-12-31T12:00:00+00:00"
         ]
       },
       "errors": [],
@@ -52,23 +58,23 @@
     }
   },
   "files": {
-    "hrrr_reflectivity_pending.json": true,
-    "hrrr_lightning_extended.json": true,
-    "hrrr_lightning.json": true,
-    "rrfs_status.json": true,
     "tst_soundings.json": true,
-    "reflectivity.json": true,
-    "hrrr_wind.json": true,
-    "rrfs_wind.json": true,
     "rrfs_reflectivity.json": true,
-    "hrrr_status.json": true,
-    "rrfs_lightning.json": true,
-    "hrrr_pending.json": true,
     "rrfs_pending.json": true,
-    "forecast_health.json": true
+    "hrrr_reflectivity_pending.json": true,
+    "forecast_health.json": true,
+    "hrrr_wind.json": true,
+    "hrrr_lightning_extended.json": true,
+    "rrfs_lightning.json": true,
+    "hrrr_status.json": true,
+    "rrfs_status.json": true,
+    "reflectivity.json": true,
+    "hrrr_lightning.json": true,
+    "rrfs_wind.json": true,
+    "hrrr_pending.json": true
   },
   "soundings": {
-    "checked_at": "2026-12-30T16:41:59.350743+00:00",
+    "checked_at": "2026-12-30T18:40:41.719239+00:00",
     "status": "partial",
     "attempt": "completed"
   }
