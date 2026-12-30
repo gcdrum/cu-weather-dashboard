@@ -1,12 +1,12 @@
 {
-  "status": "partial",
+  "status": "available",
   "cycle": "2026-12-30T00:00:00+00:00",
-  "updated": "2026-12-30T02:54:42.218715+00:00",
-  "hours": 36,
-  "wind_hours": 36,
+  "updated": "2026-12-30T03:06:12.791407+00:00",
+  "hours": 60,
+  "wind_hours": 60,
   "expected_hours": 60,
-  "percent_complete": 60.0,
-  "complete": false,
+  "percent_complete": 100.0,
+  "complete": true,
   "rolling_18h": {
     "expected": 19,
     "matched_hours": 19,
