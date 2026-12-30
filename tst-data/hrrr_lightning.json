@@ -195,10 +195,10 @@
         "name": "Lightning",
         "units": "dimensionless",
         "stepType": "instant",
-        "stepRange": "16"
+        "stepRange": "14"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-30T18:00:00+00:00"
+      "source_cycle": "2026-12-30T20:00:00+00:00"
     },
     {
       "time": "2026-12-31T11:00:00+00:00",
@@ -209,10 +209,10 @@
         "name": "Lightning",
         "units": "dimensionless",
         "stepType": "instant",
-        "stepRange": "17"
+        "stepRange": "15"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-30T18:00:00+00:00"
+      "source_cycle": "2026-12-30T20:00:00+00:00"
     },
     {
       "time": "2026-12-31T12:00:00+00:00",
@@ -223,10 +223,10 @@
         "name": "Lightning",
         "units": "dimensionless",
         "stepType": "instant",
-        "stepRange": "18"
+        "stepRange": "16"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-30T18:00:00+00:00"
+      "source_cycle": "2026-12-30T20:00:00+00:00"
     },
     {
       "time": "2026-12-31T13:00:00+00:00",
@@ -237,10 +237,10 @@
         "name": "Lightning",
         "units": "dimensionless",
         "stepType": "instant",
-        "stepRange": "19"
+        "stepRange": "17"
       },
       "units_verified": false,
-      "source_cycle": "2026-12-30T18:00:00+00:00"
+      "source_cycle": "2026-12-30T20:00:00+00:00"
     },
     {
       "time": "2026-12-31T14:00:00+00:00",
@@ -313,7 +313,11 @@
     10,
     11,
     12,
-    13
+    13,
+    14,
+    15,
+    16,
+    17
   ],
   "note": "Do not use raw values for operational threat classification until field and units are verified."
 }
