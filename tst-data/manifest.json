@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T15:54:23.319758+00:00",
+  "checked_at": "2026-12-31T16:38:55.442697+00:00",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-31T14:00:00+00:00",
-      "updated": "2026-12-31T15:52:53.532570+00:00",
+      "cycle": "2026-12-31T15:00:00+00:00",
+      "updated": "2026-12-31T16:37:43.239669+00:00",
       "hours": 19,
       "expected_hours": 19,
       "last_lead": 18,
@@ -22,23 +22,23 @@
         "wind_missing": []
       },
       "errors": [
-        "15Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t15z.wrfsfcf00.grib2.idx",
-        "15Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t15z.wrfsfcf01.grib2.idx",
-        "15Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t15z.wrfsfcf02.grib2.idx",
-        "15Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t15z.wrfsfcf03.grib2.idx"
+        "16Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t16z.wrfsfcf00.grib2.idx",
+        "16Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t16z.wrfsfcf01.grib2.idx",
+        "16Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t16z.wrfsfcf02.grib2.idx",
+        "16Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t16z.wrfsfcf03.grib2.idx"
       ],
       "source": "TST native update",
       "attempt": "completed"
     },
     "rrfs": {
-      "status": "available",
-      "cycle": "2026-12-31T12:00:00+00:00",
-      "updated": "2026-12-31T15:53:14.368245+00:00",
-      "hours": 60,
-      "wind_hours": 60,
-      "expected_hours": 60,
-      "percent_complete": 100.0,
-      "complete": true,
+      "status": "partial",
+      "cycle": "2026-12-31T15:00:00+00:00",
+      "updated": "2026-12-31T16:38:33.451748+00:00",
+      "hours": 10,
+      "wind_hours": 10,
+      "expected_hours": 18,
+      "percent_complete": 55.6,
+      "complete": false,
       "rolling_18h": {
         "expected": 19,
         "matched_hours": 19,
@@ -67,7 +67,7 @@
     "tst_soundings.json": true
   },
   "soundings": {
-    "checked_at": "2026-12-31T15:54:37.809884+00:00",
+    "checked_at": "2026-12-31T16:39:06.334226+00:00",
     "status": "partial",
     "attempt": "completed"
   }
