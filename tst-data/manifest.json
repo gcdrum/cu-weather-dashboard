@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T15:52:04.374948+00:00",
+  "checked_at": "2026-12-31T15:54:23.319758+00:00",
   "models": {
     "hrrr": {
       "cycle": "2026-12-31T14:00:00+00:00",
-      "updated": "2026-12-31T15:49:25.032153+00:00",
+      "updated": "2026-12-31T15:52:53.532570+00:00",
       "hours": 19,
       "expected_hours": 19,
       "last_lead": 18,
@@ -31,14 +31,14 @@
       "attempt": "completed"
     },
     "rrfs": {
-      "status": "partial",
+      "status": "available",
       "cycle": "2026-12-31T12:00:00+00:00",
-      "updated": "2026-12-31T15:50:29.002958+00:00",
-      "hours": 40,
-      "wind_hours": 40,
+      "updated": "2026-12-31T15:53:14.368245+00:00",
+      "hours": 60,
+      "wind_hours": 60,
       "expected_hours": 60,
-      "percent_complete": 66.7,
-      "complete": false,
+      "percent_complete": 100.0,
+      "complete": true,
       "rolling_18h": {
         "expected": 19,
         "matched_hours": 19,
@@ -50,24 +50,24 @@
     }
   },
   "files": {
-    "tst_soundings.json": true,
-    "rrfs_reflectivity.json": true,
-    "rrfs_pending.json": true,
-    "hrrr_reflectivity_pending.json": true,
-    "forecast_health.json": true,
-    "hrrr_wind.json": true,
-    "hrrr_lightning_extended.json": true,
     "rrfs_lightning.json": true,
-    "hrrr_status.json": true,
+    "rrfs_pending.json": true,
+    "hrrr_lightning.json": true,
+    "hrrr_reflectivity_pending.json": true,
     "surface_threats.json": true,
     "rrfs_status.json": true,
+    "hrrr_status.json": true,
+    "forecast_health.json": true,
+    "hrrr_wind.json": true,
+    "hrrr_pending.json": true,
     "reflectivity.json": true,
-    "hrrr_lightning.json": true,
+    "hrrr_lightning_extended.json": true,
+    "rrfs_reflectivity.json": true,
     "rrfs_wind.json": true,
-    "hrrr_pending.json": true
+    "tst_soundings.json": true
   },
   "soundings": {
-    "checked_at": "2026-12-31T15:52:15.766343+00:00",
+    "checked_at": "2026-12-31T15:54:37.809884+00:00",
     "status": "partial",
     "attempt": "completed"
   }
