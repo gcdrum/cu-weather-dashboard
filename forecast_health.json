@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-31T02:42:46.811215+00:00",
+  "checked_at": "2026-12-31T10:52:21.124312+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2026-12-31T01:00:00+00:00",
-      "updated": "2026-12-31T02:40:01.465038+00:00",
-      "age_minutes": 2.8,
+      "cycle": "2026-12-31T09:00:00+00:00",
+      "updated": "2026-12-31T10:50:31.562101+00:00",
+      "age_minutes": 1.8,
       "hours": 19,
       "expected_hours": 19,
       "percent_complete": 63.2,
       "state": "partial",
       "complete": false,
       "errors": [
-        "02Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t02z.wrfsfcf00.grib2.idx",
-        "02Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t02z.wrfsfcf01.grib2.idx",
-        "02Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t02z.wrfsfcf02.grib2.idx"
+        "10Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t10z.wrfsfcf00.grib2.idx",
+        "10Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t10z.wrfsfcf01.grib2.idx",
+        "10Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261231/conus/hrrr.t10z.wrfsfcf02.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2026-12-31T00:00:00+00:00",
-      "updated": "2026-12-31T02:41:25.479043+00:00",
-      "age_minutes": 1.4,
-      "hours": 36,
-      "expected_hours": 60,
-      "percent_complete": 60.0,
-      "state": "partial",
-      "complete": false,
+      "cycle": "2026-12-31T09:00:00+00:00",
+      "updated": "2026-12-31T10:51:41.932310+00:00",
+      "age_minutes": 0.7,
+      "hours": 18,
+      "expected_hours": 18,
+      "percent_complete": 100.0,
+      "state": "current",
+      "complete": true,
       "errors": []
     }
   }
