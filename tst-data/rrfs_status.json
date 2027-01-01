@@ -1,7 +1,7 @@
 {
   "status": "available",
   "cycle": "2026-12-31T21:00:00+00:00",
-  "updated": "2026-12-31T22:47:34.731459+00:00",
+  "updated": "2027-01-01T00:38:19.788635+00:00",
   "hours": 18,
   "wind_hours": 18,
   "expected_hours": 18,
@@ -9,8 +9,12 @@
   "complete": true,
   "rolling_18h": {
     "expected": 19,
-    "matched_hours": 19,
-    "missing": []
+    "matched_hours": 16,
+    "missing": [
+      "2027-01-01T16:00:00+00:00",
+      "2027-01-01T17:00:00+00:00",
+      "2027-01-01T18:00:00+00:00"
+    ]
   },
   "errors": []
 }
