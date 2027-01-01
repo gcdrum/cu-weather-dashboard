@@ -1,9 +1,9 @@
 {
   "status": "error",
   "errors": [
+    "2026-12-31T18:00:00+00:00 f000: No valid dBZ values in requested region",
     "2026-12-31T12:00:00+00:00 f000: No valid dBZ values in requested region",
-    "2026-12-31T06:00:00+00:00 f000: No valid dBZ values in requested region",
-    "2026-12-31T00:00:00+00:00 f000: No valid dBZ values in requested region"
+    "2026-12-31T06:00:00+00:00 f000: No valid dBZ values in requested region"
   ],
-  "updated": "2026-12-31T18:43:36.642330+00:00"
+  "updated": "2027-01-01T00:31:53.547930+00:00"
 }
