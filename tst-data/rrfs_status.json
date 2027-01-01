@@ -1,11 +1,11 @@
 {
   "status": "partial",
-  "cycle": "2027-01-01T06:00:00+00:00",
-  "updated": "2027-01-01T08:20:06.338263+00:00",
-  "hours": 36,
-  "wind_hours": 36,
-  "expected_hours": 60,
-  "percent_complete": 60.0,
+  "cycle": "2027-01-01T09:00:00+00:00",
+  "updated": "2027-01-01T10:22:15.049228+00:00",
+  "hours": 2,
+  "wind_hours": 2,
+  "expected_hours": 18,
+  "percent_complete": 11.1,
   "complete": false,
   "rolling_18h": {
     "expected": 19,
