@@ -1,29 +1,29 @@
 {
-  "checked_at": "2027-01-01T14:22:43.398732+00:00",
+  "checked_at": "2027-01-01T16:46:37.030733+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2027-01-01T13:00:00+00:00",
-      "updated": "2027-01-01T14:19:49.873036+00:00",
-      "age_minutes": 2.9,
-      "hours": 16,
+      "cycle": "2027-01-01T15:00:00+00:00",
+      "updated": "2027-01-01T16:44:28.856993+00:00",
+      "age_minutes": 2.1,
+      "hours": 19,
       "expected_hours": 19,
       "percent_complete": 63.2,
       "state": "partial",
       "complete": false,
       "errors": [
-        "14Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270101/conus/hrrr.t14z.wrfsfcf00.grib2.idx",
-        "14Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270101/conus/hrrr.t14z.wrfsfcf01.grib2.idx",
-        "14Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270101/conus/hrrr.t14z.wrfsfcf02.grib2.idx"
+        "16Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270101/conus/hrrr.t16z.wrfsfcf00.grib2.idx",
+        "16Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270101/conus/hrrr.t16z.wrfsfcf01.grib2.idx",
+        "16Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270101/conus/hrrr.t16z.wrfsfcf02.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2027-01-01T12:00:00+00:00",
-      "updated": "2027-01-01T14:21:36.079301+00:00",
-      "age_minutes": 1.1,
-      "hours": 23,
-      "expected_hours": 60,
-      "percent_complete": 38.3,
+      "cycle": "2027-01-01T15:00:00+00:00",
+      "updated": "2027-01-01T16:45:50.786998+00:00",
+      "age_minutes": 0.8,
+      "hours": 17,
+      "expected_hours": 18,
+      "percent_complete": 94.4,
       "state": "partial",
       "complete": false,
       "errors": []
