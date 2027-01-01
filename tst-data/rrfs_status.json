@@ -1,21 +1,16 @@
 {
-  "status": "available",
-  "cycle": "2027-01-01T09:00:00+00:00",
-  "updated": "2027-01-01T13:04:23.232110+00:00",
-  "hours": 18,
-  "wind_hours": 18,
-  "expected_hours": 18,
-  "percent_complete": 100.0,
-  "complete": true,
+  "status": "partial",
+  "cycle": "2027-01-01T12:00:00+00:00",
+  "updated": "2027-01-01T14:24:55.044597+00:00",
+  "hours": 25,
+  "wind_hours": 25,
+  "expected_hours": 60,
+  "percent_complete": 41.7,
+  "complete": false,
   "rolling_18h": {
     "expected": 19,
-    "matched_hours": 15,
-    "missing": [
-      "2027-01-02T04:00:00+00:00",
-      "2027-01-02T05:00:00+00:00",
-      "2027-01-02T06:00:00+00:00",
-      "2027-01-02T07:00:00+00:00"
-    ]
+    "matched_hours": 19,
+    "missing": []
   },
   "errors": []
 }
