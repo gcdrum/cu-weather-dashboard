@@ -1,31 +1,31 @@
 {
-  "checked_at": "2027-01-02T11:29:47.410604+00:00",
+  "checked_at": "2027-01-02T15:34:48.000587+00:00",
   "overall": "partial",
   "models": {
     "hrrr": {
-      "cycle": "2027-01-02T10:00:00+00:00",
-      "updated": "2027-01-02T11:28:00.280070+00:00",
-      "age_minutes": 1.8,
-      "hours": 19,
+      "cycle": "2027-01-02T14:00:00+00:00",
+      "updated": "2027-01-02T15:30:57.825627+00:00",
+      "age_minutes": 3.8,
+      "hours": 17,
       "expected_hours": 19,
       "percent_complete": 63.2,
       "state": "partial",
       "complete": false,
       "errors": [
-        "11Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf00.grib2.idx",
-        "11Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf01.grib2.idx",
-        "11Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf02.grib2.idx"
+        "15Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t15z.wrfsfcf00.grib2.idx",
+        "15Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t15z.wrfsfcf01.grib2.idx",
+        "15Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t15z.wrfsfcf02.grib2.idx"
       ]
     },
     "rrfs": {
-      "cycle": "2027-01-02T09:00:00+00:00",
-      "updated": "2027-01-02T11:29:08.680507+00:00",
-      "age_minutes": 0.6,
-      "hours": 18,
-      "expected_hours": 18,
-      "percent_complete": 100.0,
-      "state": "current",
-      "complete": true,
+      "cycle": "2027-01-02T12:00:00+00:00",
+      "updated": "2027-01-02T15:32:36.415203+00:00",
+      "age_minutes": 2.2,
+      "hours": 36,
+      "expected_hours": 60,
+      "percent_complete": 60.0,
+      "state": "partial",
+      "complete": false,
       "errors": []
     }
   }
