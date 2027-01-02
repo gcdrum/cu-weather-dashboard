@@ -1,13 +1,10 @@
 {
   "status": "partial",
   "model": "gfs",
-  "cycle": "2027-01-02T06:00:00+00:00",
-  "updated": "2027-01-02T15:30:48.671481+00:00",
-  "record_count": 37,
+  "cycle": "2027-01-02T12:00:00+00:00",
+  "updated": "2027-01-02T18:22:07.607193+00:00",
+  "record_count": 40,
   "errors": [
-    "f051: No valid dBZ values in requested region",
-    "f114: No valid dBZ values in requested region",
-    "f117: No valid dBZ values in requested region",
     "f120: No valid dBZ values in requested region"
   ]
 }
