@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-02T09:30:38.588979+00:00",
-  "overall": "partial",
+  "checked_at": "2027-01-02T11:31:55.518118+00:00",
+  "overall": "current",
   "models": {
     "hrrr": {
-      "cycle": "2027-01-02T08:00:00+00:00",
-      "updated": "2027-01-02T09:27:36.801016+00:00",
+      "cycle": "2027-01-02T10:00:00+00:00",
+      "updated": "2027-01-02T11:30:06.159715+00:00",
       "hours": 19,
       "expected_hours": 19,
       "last_lead": 18,
@@ -22,25 +22,25 @@
         "wind_missing": []
       },
       "errors": [
-        "09Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t09z.wrfsfcf00.grib2.idx",
-        "09Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t09z.wrfsfcf01.grib2.idx",
-        "09Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t09z.wrfsfcf02.grib2.idx",
-        "09Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t09z.wrfsfcf03.grib2.idx"
+        "11Z f00 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf00.grib2.idx",
+        "11Z f01 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf01.grib2.idx",
+        "11Z f02 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf02.grib2.idx",
+        "11Z f03 REFC: 404 Client Error: Not Found for url: https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20270102/conus/hrrr.t11z.wrfsfcf03.grib2.idx"
       ],
       "source": "TST native update",
       "attempt": "completed",
-      "age_minutes": 3.0,
+      "age_minutes": 1.8,
       "state": "current"
     },
     "rrfs": {
-      "status": "partial",
-      "cycle": "2027-01-02T06:00:00+00:00",
-      "updated": "2027-01-02T09:28:46.453427+00:00",
-      "hours": 36,
-      "wind_hours": 36,
-      "expected_hours": 60,
-      "percent_complete": 60.0,
-      "complete": false,
+      "status": "available",
+      "cycle": "2027-01-02T09:00:00+00:00",
+      "updated": "2027-01-02T11:31:11.091163+00:00",
+      "hours": 18,
+      "wind_hours": 18,
+      "expected_hours": 18,
+      "percent_complete": 100.0,
+      "complete": true,
       "rolling_18h": {
         "expected": 19,
         "matched_hours": 19,
@@ -49,8 +49,8 @@
       "errors": [],
       "source": "TST native update",
       "attempt": "completed",
-      "age_minutes": 1.9,
-      "state": "partial"
+      "age_minutes": 0.7,
+      "state": "current"
     }
   }
 }
