@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "checked_at": "2027-01-02T18:28:56.880104+00:00",
+  "checked_at": "2027-01-02T18:35:45.897012+00:00",
   "models": {
     "hrrr": {
       "cycle": "2027-01-02T17:00:00+00:00",
-      "updated": "2027-01-02T18:28:15.473564+00:00",
+      "updated": "2027-01-02T18:35:19.557852+00:00",
       "hours": 19,
       "expected_hours": 19,
       "last_lead": 18,
@@ -37,7 +37,7 @@
     "rrfs": {
       "status": "available",
       "cycle": "2027-01-02T15:00:00+00:00",
-      "updated": "2027-01-02T18:28:50.432298+00:00",
+      "updated": "2027-01-02T18:35:34.442139+00:00",
       "hours": 18,
       "wind_hours": 18,
       "expected_hours": 18,
@@ -75,7 +75,7 @@
     "tst_soundings.json": true
   },
   "soundings": {
-    "checked_at": "2027-01-02T18:29:09.101562+00:00",
+    "checked_at": "2027-01-02T18:35:59.189762+00:00",
     "status": "partial",
     "attempt": "completed"
   }

@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-02T18:28:56.880104+00:00",
+  "checked_at": "2027-01-02T18:35:45.897012+00:00",
   "overall": "current",
   "models": {
     "hrrr": {
       "cycle": "2027-01-02T17:00:00+00:00",
-      "updated": "2027-01-02T18:28:15.473564+00:00",
+      "updated": "2027-01-02T18:35:19.557852+00:00",
       "hours": 19,
       "expected_hours": 19,
       "last_lead": 18,
@@ -33,13 +33,13 @@
       ],
       "source": "TST native update",
       "attempt": "completed",
-      "age_minutes": 0.7,
+      "age_minutes": 0.4,
       "state": "current"
     },
     "rrfs": {
       "status": "available",
       "cycle": "2027-01-02T15:00:00+00:00",
-      "updated": "2027-01-02T18:28:50.432298+00:00",
+      "updated": "2027-01-02T18:35:34.442139+00:00",
       "hours": 18,
       "wind_hours": 18,
       "expected_hours": 18,
@@ -57,7 +57,7 @@
       "errors": [],
       "source": "TST native update",
       "attempt": "completed",
-      "age_minutes": 0.1,
+      "age_minutes": 0.2,
       "state": "current"
     }
   }
